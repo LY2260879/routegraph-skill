@@ -104,6 +104,7 @@ Read only the resource needed for the task:
 - `assets/templates/continuous_arrow_regression.ps1`: focused regression deck for straight, elbow, multi-bend dashed, and true-branch routes.
 - `assets/style_presets/manuscript_clean.json`: restrained manuscript-style colors and typography.
 - `assets/examples/`: lightweight examples for expected use cases.
+- `assets/examples/photonion_exterior/`: complete instrument exterior example with editable PPTX, preview, scene, palette, validation and reproduction commands.
 
 ## Output Contract
 

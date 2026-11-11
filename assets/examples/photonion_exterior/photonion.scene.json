@@ -1,0 +1,4336 @@
+{
+  "schema_version": "routegraph.instrument.v1",
+  "canvas": [
+    720,
+    640
+  ],
+  "font": "Arial",
+  "projection": {
+    "type": "oblique",
+    "ellipse_ratio": 0.44,
+    "x_basis": [
+      1,
+      0
+    ],
+    "depth_basis": [
+      1,
+      -0.6
+    ],
+    "vertical_basis": [
+      0,
+      1
+    ]
+  },
+  "references": [
+    {
+      "reference_id": "photo03",
+      "kind": "user_instrument_photo",
+      "sha256": "d57f9f76c3cdfb5acae852d106ce09ea29055860ff37bee9acb44afefba1c49e",
+      "pixel_size": [
+        1190,
+        604
+      ],
+      "target_roi_pixels": [
+        43,
+        14,
+        414,
+        526
+      ],
+      "original_scientific_image_available": true,
+      "source_note": "Source photograph retained in the original local project. This example renders from the bundled scene and material palette."
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "photonion",
+      "note": "Photo exterior only, dimensions in drawing points; no measured physical dimensions"
+    }
+  ],
+  "components": [
+    {
+      "component_id": "ground_shadow",
+      "component_type": "ground_shadow",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 412,
+        "height": 25,
+        "features": [
+          {
+            "name": "soft_outer",
+            "kind": "ellipse",
+            "box": [
+              0,
+              0,
+              412,
+              24
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "soft_inner",
+            "kind": "ellipse",
+            "box": [
+              26,
+              5,
+              360,
+              13
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          145,
+          558
+        ]
+      },
+      "rotation": 0,
+      "z_order": 0,
+      "material": "shadow",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 1,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Drawing convention for ground contact, not an instrument component"
+      },
+      "bounding_box": [
+        145.0,
+        558.0,
+        412.0,
+        25.0
+      ]
+    },
+    {
+      "component_id": "caster_left",
+      "component_type": "caster_left",
+      "geometry_type": "Cylinder",
+      "geometry_parameters": {
+        "length": 10,
+        "radius": 14
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          168,
+          551
+        ]
+      },
+      "rotation": 0,
+      "z_order": 1,
+      "material": "rubber",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.82,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible caster approximated as a short cylinder; hidden wheel count unknown",
+        "region_pixels": [
+          61,
+          506,
+          27,
+          29
+        ],
+        "bounding_box": [
+          162,
+          537,
+          27,
+          29
+        ]
+      },
+      "bounding_box": [
+        161.84,
+        537.0,
+        22.319999999999993,
+        28.0
+      ]
+    },
+    {
+      "component_id": "caster_mount_left",
+      "component_type": "caster_mount_left",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 19,
+        "height": 19,
+        "depth": 4
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          164,
+          526
+        ]
+      },
+      "rotation": 0,
+      "z_order": 2,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        164.0,
+        523.6,
+        23.0,
+        21.399999999999977
+      ]
+    },
+    {
+      "component_id": "caster_fork_left",
+      "component_type": "caster_fork_left",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 4,
+        "height": 20,
+        "depth": 2
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          178,
+          540
+        ]
+      },
+      "rotation": 0,
+      "z_order": 3,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        178.0,
+        538.8,
+        6.0,
+        21.200000000000045
+      ]
+    },
+    {
+      "component_id": "caster_right",
+      "component_type": "caster_right",
+      "geometry_type": "Cylinder",
+      "geometry_parameters": {
+        "length": 10,
+        "radius": 14
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          515,
+          551
+        ]
+      },
+      "rotation": 0,
+      "z_order": 1,
+      "material": "rubber",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.82,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible caster approximated as a short cylinder; hidden wheel count unknown",
+        "region_pixels": [
+          408,
+          506,
+          27,
+          29
+        ],
+        "bounding_box": [
+          509,
+          537,
+          27,
+          29
+        ]
+      },
+      "bounding_box": [
+        508.84,
+        537.0,
+        22.319999999999993,
+        28.0
+      ]
+    },
+    {
+      "component_id": "caster_mount_right",
+      "component_type": "caster_mount_right",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 19,
+        "height": 19,
+        "depth": 4
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          511,
+          526
+        ]
+      },
+      "rotation": 0,
+      "z_order": 2,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        511.0,
+        523.6,
+        23.0,
+        21.399999999999977
+      ]
+    },
+    {
+      "component_id": "caster_fork_right",
+      "component_type": "caster_fork_right",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 4,
+        "height": 20,
+        "depth": 2
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          525,
+          540
+        ]
+      },
+      "rotation": 0,
+      "z_order": 3,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        525.0,
+        538.8,
+        6.0,
+        21.200000000000045
+      ]
+    },
+    {
+      "component_id": "monitor_pedestal",
+      "component_type": "monitor_pedestal",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 12,
+        "height": 40,
+        "depth": 4
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          255,
+          158
+        ]
+      },
+      "rotation": 0,
+      "z_order": 5,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        255.0,
+        155.6,
+        16.0,
+        42.400000000000006
+      ]
+    },
+    {
+      "component_id": "monitor_foot",
+      "component_type": "monitor_foot",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 72,
+        "height": 4,
+        "depth": 6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          227,
+          197
+        ]
+      },
+      "rotation": 0,
+      "z_order": 6,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        227.0,
+        193.4,
+        78.0,
+        7.599999999999994
+      ]
+    },
+    {
+      "component_id": "monitor",
+      "component_type": "monitor",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 125,
+        "height": 75,
+        "features": [
+          {
+            "name": "unlit_screen",
+            "kind": "rectangle",
+            "box": [
+              4,
+              4,
+              117,
+              64
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "status_indicator",
+            "kind": "ellipse",
+            "box": [
+              118,
+              70,
+              2,
+              1.5
+            ],
+            "tone": "indicator_blue"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          205,
+          88
+        ]
+      },
+      "rotation": 0,
+      "z_order": 7,
+      "material": "screen",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          104,
+          57,
+          125,
+          75
+        ],
+        "bounding_box": [
+          205,
+          88,
+          125,
+          75
+        ]
+      },
+      "bounding_box": [
+        205.0,
+        88.0,
+        125.0,
+        75.0
+      ]
+    },
+    {
+      "component_id": "tower_enclosure",
+      "component_type": "tower_enclosure",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 203,
+        "height": 469,
+        "depth": 23
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          330,
+          60
+        ]
+      },
+      "rotation": 0,
+      "z_order": 10,
+      "material": "coated_gray",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.88,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible tall enclosure; right-side depth simplified consistently, not measured",
+        "region_pixels": [
+          229,
+          14,
+          226,
+          486
+        ],
+        "bounding_box": [
+          330,
+          45,
+          226,
+          486
+        ]
+      },
+      "bounding_box": [
+        330.0,
+        46.2,
+        226.0,
+        482.8
+      ]
+    },
+    {
+      "component_id": "low_enclosure",
+      "component_type": "low_enclosure",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 184,
+        "height": 324,
+        "depth": 12
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          146,
+          205
+        ]
+      },
+      "rotation": 0,
+      "z_order": 11,
+      "material": "coated_gray",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible lower cabinet; top/side depth simplified",
+        "region_pixels": [
+          45,
+          164,
+          194,
+          337
+        ],
+        "bounding_box": [
+          146,
+          195,
+          194,
+          337
+        ]
+      },
+      "bounding_box": [
+        146.0,
+        197.8,
+        196.0,
+        331.2
+      ]
+    },
+    {
+      "component_id": "left_rack_recess",
+      "component_type": "left_rack_recess",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 164,
+        "height": 162,
+        "features": []
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          165,
+          355
+        ]
+      },
+      "rotation": 0,
+      "z_order": 20,
+      "material": "rack_dark",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "occludes",
+          "target": "low_enclosure"
+        }
+      ],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          64,
+          324,
+          164,
+          162
+        ],
+        "bounding_box": [
+          165,
+          355,
+          164,
+          162
+        ]
+      },
+      "bounding_box": [
+        165.0,
+        355.0,
+        164.0,
+        162.0
+      ]
+    },
+    {
+      "component_id": "right_rack_recess",
+      "component_type": "right_rack_recess",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 160,
+        "height": 162,
+        "features": []
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          352,
+          355
+        ]
+      },
+      "rotation": 0,
+      "z_order": 20,
+      "material": "rack_dark",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "occludes",
+          "target": "tower_enclosure"
+        }
+      ],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          251,
+          324,
+          160,
+          162
+        ],
+        "bounding_box": [
+          352,
+          355,
+          160,
+          162
+        ]
+      },
+      "bounding_box": [
+        352.0,
+        355.0,
+        160.0,
+        162.0
+      ]
+    },
+    {
+      "component_id": "left_gray_cover",
+      "component_type": "left_gray_cover",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 160,
+        "height": 139,
+        "features": [
+          {
+            "name": "upper_left_fastener",
+            "kind": "ellipse",
+            "box": [
+              7,
+              17,
+              3,
+              3
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "upper_right_fastener",
+            "kind": "ellipse",
+            "box": [
+              151,
+              17,
+              3,
+              3
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "lower_left_fastener",
+            "kind": "ellipse",
+            "box": [
+              7,
+              121,
+              3,
+              3
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "lower_right_fastener",
+            "kind": "ellipse",
+            "box": [
+              151,
+              121,
+              3,
+              3
+            ],
+            "tone": "rim"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          167,
+          215
+        ]
+      },
+      "rotation": 0,
+      "z_order": 21,
+      "material": "coated_gray",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "occludes",
+          "target": "low_enclosure"
+        }
+      ],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          66,
+          184,
+          160,
+          139
+        ],
+        "bounding_box": [
+          167,
+          215,
+          160,
+          139
+        ]
+      },
+      "bounding_box": [
+        167.0,
+        215.0,
+        160.0,
+        139.0
+      ]
+    },
+    {
+      "component_id": "upper_red_cover",
+      "component_type": "upper_red_cover",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 156,
+        "height": 54,
+        "features": [
+          {
+            "name": "fastener_tl",
+            "kind": "ellipse",
+            "box": [
+              3,
+              8,
+              4,
+              4
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "fastener_tr",
+            "kind": "ellipse",
+            "box": [
+              148,
+              8,
+              4,
+              4
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "fastener_bl",
+            "kind": "ellipse",
+            "box": [
+              3,
+              40,
+              4,
+              4
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "fastener_br",
+            "kind": "ellipse",
+            "box": [
+              148,
+              40,
+              4,
+              4
+            ],
+            "tone": "rim"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          354,
+          73
+        ]
+      },
+      "rotation": 0,
+      "z_order": 21,
+      "material": "red_coating",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "occludes",
+          "target": "tower_enclosure"
+        }
+      ],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          253,
+          42,
+          156,
+          54
+        ],
+        "bounding_box": [
+          354,
+          73,
+          156,
+          54
+        ]
+      },
+      "bounding_box": [
+        354.0,
+        73.0,
+        156.0,
+        54.0
+      ]
+    },
+    {
+      "component_id": "main_gray_door",
+      "component_type": "main_gray_door",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 155,
+        "height": 207,
+        "features": [
+          {
+            "name": "door_latch",
+            "kind": "ellipse",
+            "box": [
+              4,
+              88,
+              4.5,
+              4.5
+            ],
+            "tone": "rim"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          354,
+          144
+        ]
+      },
+      "rotation": 0,
+      "z_order": 21,
+      "material": "coated_gray",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "occludes",
+          "target": "tower_enclosure"
+        }
+      ],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          253,
+          113,
+          155,
+          207
+        ],
+        "bounding_box": [
+          354,
+          144,
+          155,
+          207
+        ]
+      },
+      "bounding_box": [
+        354.0,
+        144.0,
+        155.0,
+        207.0
+      ]
+    },
+    {
+      "component_id": "brand_nameplate",
+      "component_type": "brand_nameplate",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 147,
+        "height": 39,
+        "features": [
+          {
+            "name": "red_brand_dot",
+            "kind": "ellipse",
+            "box": [
+              102,
+              5,
+              6,
+              6
+            ],
+            "tone": "indicator_red"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          357,
+          177
+        ]
+      },
+      "rotation": 0,
+      "z_order": 22,
+      "material": "brand_plate",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph",
+        "region_pixels": [
+          256,
+          146,
+          147,
+          39
+        ],
+        "bounding_box": [
+          357,
+          177,
+          147,
+          39
+        ]
+      },
+      "bounding_box": [
+        357.0,
+        177.0,
+        147.0,
+        39.0
+      ]
+    },
+    {
+      "component_id": "left_upper_visible_panel",
+      "component_type": "left_upper_visible_panel",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 148,
+        "height": 35,
+        "features": [
+          {
+            "name": "dark_slot_a",
+            "kind": "rectangle",
+            "box": [
+              13,
+              7,
+              29,
+              6
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "dark_slot_b",
+            "kind": "rectangle",
+            "box": [
+              49,
+              7,
+              35,
+              6
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "dark_slot_c",
+            "kind": "rectangle",
+            "box": [
+              93,
+              7,
+              31,
+              6
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "round_control",
+            "kind": "ellipse",
+            "box": [
+              120,
+              21,
+              7,
+              7
+            ],
+            "tone": "rim"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          173,
+          364
+        ]
+      },
+      "rotation": 0,
+      "z_order": 23,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.67,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible dark panel blocks, control shapes only; functions and small text unknown"
+      },
+      "bounding_box": [
+        173.0,
+        364.0,
+        148.0,
+        35.0
+      ]
+    },
+    {
+      "component_id": "left_vented_panel",
+      "component_type": "left_vented_panel",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 148,
+        "height": 28,
+        "features": [
+          {
+            "name": "vent_00",
+            "kind": "rectangle",
+            "box": [
+              8.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_01",
+            "kind": "rectangle",
+            "box": [
+              13.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_02",
+            "kind": "rectangle",
+            "box": [
+              19.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_03",
+            "kind": "rectangle",
+            "box": [
+              24.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_04",
+            "kind": "rectangle",
+            "box": [
+              30.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_05",
+            "kind": "rectangle",
+            "box": [
+              35.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_06",
+            "kind": "rectangle",
+            "box": [
+              41.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_07",
+            "kind": "rectangle",
+            "box": [
+              46.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_08",
+            "kind": "rectangle",
+            "box": [
+              52.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_09",
+            "kind": "rectangle",
+            "box": [
+              57.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_10",
+            "kind": "rectangle",
+            "box": [
+              63.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_11",
+            "kind": "rectangle",
+            "box": [
+              68.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_12",
+            "kind": "rectangle",
+            "box": [
+              74.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_13",
+            "kind": "rectangle",
+            "box": [
+              79.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_14",
+            "kind": "rectangle",
+            "box": [
+              85.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_15",
+            "kind": "rectangle",
+            "box": [
+              90.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_16",
+            "kind": "rectangle",
+            "box": [
+              96.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_17",
+            "kind": "rectangle",
+            "box": [
+              101.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_18",
+            "kind": "rectangle",
+            "box": [
+              107.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_19",
+            "kind": "rectangle",
+            "box": [
+              112.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_20",
+            "kind": "rectangle",
+            "box": [
+              118.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_21",
+            "kind": "rectangle",
+            "box": [
+              123.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_22",
+            "kind": "rectangle",
+            "box": [
+              129.0,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_23",
+            "kind": "rectangle",
+            "box": [
+              134.5,
+              4,
+              2,
+              12
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "lower_opening",
+            "kind": "rectangle",
+            "box": [
+              18,
+              20,
+              108,
+              3
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          173,
+          406
+        ]
+      },
+      "rotation": 0,
+      "z_order": 23,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.7,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Dense visible grille simplified as evenly spaced slots; slot count not a measured instrument specification"
+      },
+      "bounding_box": [
+        173.0,
+        406.0,
+        148.0,
+        28.0
+      ]
+    },
+    {
+      "component_id": "left_lower_visible_panel",
+      "component_type": "left_lower_visible_panel",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 148,
+        "height": 67,
+        "features": [
+          {
+            "name": "vent_0_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_0_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              13,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_1_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              17,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_2_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              21,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_3_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              25,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_4_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              29,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_5_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              33,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_6_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              37,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_7_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              41,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_0",
+            "kind": "rectangle",
+            "box": [
+              23.0,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_1",
+            "kind": "rectangle",
+            "box": [
+              28.3,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_2",
+            "kind": "rectangle",
+            "box": [
+              33.6,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_3",
+            "kind": "rectangle",
+            "box": [
+              38.9,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_4",
+            "kind": "rectangle",
+            "box": [
+              44.2,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_5",
+            "kind": "rectangle",
+            "box": [
+              49.5,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_6",
+            "kind": "rectangle",
+            "box": [
+              54.8,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_7",
+            "kind": "rectangle",
+            "box": [
+              60.1,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_8",
+            "kind": "rectangle",
+            "box": [
+              65.4,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_9",
+            "kind": "rectangle",
+            "box": [
+              70.69999999999999,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_10",
+            "kind": "rectangle",
+            "box": [
+              76.0,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_11",
+            "kind": "rectangle",
+            "box": [
+              81.3,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_12",
+            "kind": "rectangle",
+            "box": [
+              86.6,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_13",
+            "kind": "rectangle",
+            "box": [
+              91.89999999999999,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_14",
+            "kind": "rectangle",
+            "box": [
+              97.2,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_15",
+            "kind": "rectangle",
+            "box": [
+              102.5,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "vent_8_16",
+            "kind": "rectangle",
+            "box": [
+              107.8,
+              45,
+              2.3,
+              1.8
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "seam",
+            "kind": "rectangle",
+            "box": [
+              0,
+              3,
+              148,
+              1
+            ],
+            "tone": "dark"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          173,
+          442
+        ]
+      },
+      "rotation": 0,
+      "z_order": 23,
+      "material": "rack_dark",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.65,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible perforated dark surface simplified; no hidden electronics"
+      },
+      "bounding_box": [
+        173.0,
+        442.0,
+        148.0,
+        67.0
+      ]
+    },
+    {
+      "component_id": "right_upper_visible_panel",
+      "component_type": "right_upper_visible_panel",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 146,
+        "height": 52,
+        "features": [
+          {
+            "name": "opening_0_0",
+            "kind": "rectangle",
+            "box": [
+              9,
+              6,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_0_1",
+            "kind": "rectangle",
+            "box": [
+              31,
+              6,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_0_2",
+            "kind": "rectangle",
+            "box": [
+              53,
+              6,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_0_3",
+            "kind": "rectangle",
+            "box": [
+              75,
+              6,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_0_4",
+            "kind": "rectangle",
+            "box": [
+              97,
+              6,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_0_5",
+            "kind": "rectangle",
+            "box": [
+              119,
+              6,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_1_0",
+            "kind": "rectangle",
+            "box": [
+              9,
+              24,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_1_1",
+            "kind": "rectangle",
+            "box": [
+              31,
+              24,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_1_2",
+            "kind": "rectangle",
+            "box": [
+              53,
+              24,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_1_3",
+            "kind": "rectangle",
+            "box": [
+              75,
+              24,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_1_4",
+            "kind": "rectangle",
+            "box": [
+              97,
+              24,
+              10,
+              9
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "opening_1_5",
+            "kind": "rectangle",
+            "box": [
+              119,
+              24,
+              10,
+              9
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          358,
+          362
+        ]
+      },
+      "rotation": 0,
+      "z_order": 23,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.72,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible dark rectangular apertures; exact count and function not inferred"
+      },
+      "bounding_box": [
+        358.0,
+        362.0,
+        146.0,
+        52.0
+      ]
+    },
+    {
+      "component_id": "right_middle_visible_panel",
+      "component_type": "right_middle_visible_panel",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 146,
+        "height": 34,
+        "features": [
+          {
+            "name": "small_window",
+            "kind": "rectangle",
+            "box": [
+              13,
+              7,
+              12,
+              7
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "unreadable_blue_display",
+            "kind": "rectangle",
+            "box": [
+              46,
+              7,
+              19,
+              7
+            ],
+            "tone": "indicator_blue"
+          },
+          {
+            "name": "round_control",
+            "kind": "ellipse",
+            "box": [
+              99,
+              5,
+              14,
+              14
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "control_centre",
+            "kind": "ellipse",
+            "box": [
+              103,
+              9,
+              6,
+              6
+            ],
+            "tone": "rim"
+          },
+          {
+            "name": "small_switch",
+            "kind": "rectangle",
+            "box": [
+              71,
+              20,
+              9,
+              5
+            ],
+            "tone": "indicator_off"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          358,
+          420
+        ]
+      },
+      "rotation": 0,
+      "z_order": 23,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.72,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible controls approximated; display has no fabricated readout"
+      },
+      "bounding_box": [
+        358.0,
+        420.0,
+        146.0,
+        34.0
+      ]
+    },
+    {
+      "component_id": "right_lower_visible_panel",
+      "component_type": "right_lower_visible_panel",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 146,
+        "height": 48,
+        "features": [
+          {
+            "name": "dark_screen_upper",
+            "kind": "rectangle",
+            "box": [
+              10,
+              8,
+              66,
+              10
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "dark_screen_lower",
+            "kind": "rectangle",
+            "box": [
+              10,
+              25,
+              66,
+              10
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "unreadable_indicator_0_0",
+            "kind": "rectangle",
+            "box": [
+              95,
+              5,
+              8,
+              2.2
+            ],
+            "tone": "indicator_red"
+          },
+          {
+            "name": "unreadable_indicator_0_1",
+            "kind": "rectangle",
+            "box": [
+              117,
+              5,
+              8,
+              2.2
+            ],
+            "tone": "indicator_red"
+          },
+          {
+            "name": "unreadable_indicator_1_0",
+            "kind": "rectangle",
+            "box": [
+              95,
+              16,
+              8,
+              2.2
+            ],
+            "tone": "indicator_red"
+          },
+          {
+            "name": "unreadable_indicator_1_1",
+            "kind": "rectangle",
+            "box": [
+              117,
+              16,
+              8,
+              2.2
+            ],
+            "tone": "indicator_red"
+          },
+          {
+            "name": "unreadable_indicator_2_0",
+            "kind": "rectangle",
+            "box": [
+              95,
+              27,
+              8,
+              2.2
+            ],
+            "tone": "indicator_red"
+          },
+          {
+            "name": "unreadable_indicator_2_1",
+            "kind": "rectangle",
+            "box": [
+              117,
+              27,
+              8,
+              2.2
+            ],
+            "tone": "indicator_red"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          358,
+          461
+        ]
+      },
+      "rotation": 0,
+      "z_order": 23,
+      "material": "rack_dark",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.75,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Red illuminated areas represented as unlabelled marks, not numeric readings"
+      },
+      "bounding_box": [
+        358.0,
+        461.0,
+        146.0,
+        48.0
+      ]
+    },
+    {
+      "component_id": "frame_left_outer",
+      "component_type": "frame_left_outer",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 20,
+        "height": 324,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          146,
+          205
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        146.0,
+        204.04,
+        21.599999999999994,
+        324.96000000000004
+      ]
+    },
+    {
+      "component_id": "frame_centre",
+      "component_type": "frame_centre",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 469,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          330,
+          60
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        330.0,
+        59.04,
+        23.600000000000023,
+        469.96
+      ]
+    },
+    {
+      "component_id": "frame_right_outer",
+      "component_type": "frame_right_outer",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 469,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          511,
+          60
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        511.0,
+        59.04,
+        23.600000000000023,
+        469.96
+      ]
+    },
+    {
+      "component_id": "frame_tower_top",
+      "component_type": "frame_tower_top",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 203,
+        "height": 10,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          330,
+          60
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        330.0,
+        59.04,
+        204.60000000000002,
+        10.96
+      ]
+    },
+    {
+      "component_id": "frame_tower_red_lower",
+      "component_type": "frame_tower_red_lower",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 159,
+        "height": 11,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          352,
+          130
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        352.0,
+        129.04,
+        160.60000000000002,
+        11.960000000000008
+      ]
+    },
+    {
+      "component_id": "frame_tower_door_lower",
+      "component_type": "frame_tower_door_lower",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 159,
+        "height": 9,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          352,
+          351
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        352.0,
+        350.04,
+        160.60000000000002,
+        9.95999999999998
+      ]
+    },
+    {
+      "component_id": "frame_left_top",
+      "component_type": "frame_left_top",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 184,
+        "height": 12,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          146,
+          201
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        146.0,
+        200.04,
+        185.60000000000002,
+        12.960000000000008
+      ]
+    },
+    {
+      "component_id": "frame_left_cover_lower",
+      "component_type": "frame_left_cover_lower",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 164,
+        "height": 8,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          166,
+          354
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        166.0,
+        353.04,
+        165.60000000000002,
+        8.95999999999998
+      ]
+    },
+    {
+      "component_id": "frame_bottom_base",
+      "component_type": "frame_bottom_base",
+      "geometry_type": "Cuboid",
+      "geometry_parameters": {
+        "width": 387,
+        "height": 18,
+        "depth": 1.6
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          146,
+          517
+        ]
+      },
+      "rotation": 0,
+      "z_order": 30,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.9,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "visible",
+        "note": "Visible exterior feature in the user photograph"
+      },
+      "bounding_box": [
+        146.0,
+        516.04,
+        388.6,
+        18.960000000000036
+      ]
+    },
+    {
+      "component_id": "door_hinge_1",
+      "component_type": "door_hinge_1",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 11,
+        "features": [
+          {
+            "name": "screw_a",
+            "kind": "ellipse",
+            "box": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "screw_b",
+            "kind": "ellipse",
+            "box": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          498,
+          159
+        ]
+      },
+      "rotation": 0,
+      "z_order": 32,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "assembled_with",
+          "target": "main_gray_door"
+        }
+      ],
+      "confidence": 0.85,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible hinge silhouette and fasteners; exact hardware model unknown"
+      },
+      "bounding_box": [
+        498.0,
+        159.0,
+        22.0,
+        11.0
+      ]
+    },
+    {
+      "component_id": "door_hinge_2",
+      "component_type": "door_hinge_2",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 11,
+        "features": [
+          {
+            "name": "screw_a",
+            "kind": "ellipse",
+            "box": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "screw_b",
+            "kind": "ellipse",
+            "box": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          498,
+          247
+        ]
+      },
+      "rotation": 0,
+      "z_order": 32,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "assembled_with",
+          "target": "main_gray_door"
+        }
+      ],
+      "confidence": 0.85,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible hinge silhouette and fasteners; exact hardware model unknown"
+      },
+      "bounding_box": [
+        498.0,
+        247.0,
+        22.0,
+        11.0
+      ]
+    },
+    {
+      "component_id": "door_hinge_3",
+      "component_type": "door_hinge_3",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 11,
+        "features": [
+          {
+            "name": "screw_a",
+            "kind": "ellipse",
+            "box": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "screw_b",
+            "kind": "ellipse",
+            "box": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          498,
+          337
+        ]
+      },
+      "rotation": 0,
+      "z_order": 32,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "assembled_with",
+          "target": "main_gray_door"
+        }
+      ],
+      "confidence": 0.85,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible hinge silhouette and fasteners; exact hardware model unknown"
+      },
+      "bounding_box": [
+        498.0,
+        337.0,
+        22.0,
+        11.0
+      ]
+    },
+    {
+      "component_id": "door_hinge_4",
+      "component_type": "door_hinge_4",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 11,
+        "features": [
+          {
+            "name": "screw_a",
+            "kind": "ellipse",
+            "box": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "screw_b",
+            "kind": "ellipse",
+            "box": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          498,
+          392
+        ]
+      },
+      "rotation": 0,
+      "z_order": 32,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "assembled_with",
+          "target": "main_gray_door"
+        }
+      ],
+      "confidence": 0.85,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible hinge silhouette and fasteners; exact hardware model unknown"
+      },
+      "bounding_box": [
+        498.0,
+        392.0,
+        22.0,
+        11.0
+      ]
+    },
+    {
+      "component_id": "door_hinge_5",
+      "component_type": "door_hinge_5",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 22,
+        "height": 11,
+        "features": [
+          {
+            "name": "screw_a",
+            "kind": "ellipse",
+            "box": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "screw_b",
+            "kind": "ellipse",
+            "box": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          498,
+          500
+        ]
+      },
+      "rotation": 0,
+      "z_order": 32,
+      "material": "frame_aluminum",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [
+        {
+          "type": "assembled_with",
+          "target": "main_gray_door"
+        }
+      ],
+      "confidence": 0.85,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Visible hinge silhouette and fasteners; exact hardware model unknown"
+      },
+      "bounding_box": [
+        498.0,
+        500.0,
+        22.0,
+        11.0
+      ]
+    },
+    {
+      "component_id": "right_side_visible_vents",
+      "component_type": "right_side_visible_vents",
+      "geometry_type": "Panel",
+      "geometry_parameters": {
+        "width": 14,
+        "height": 35,
+        "features": [
+          {
+            "name": "slot_a",
+            "kind": "rectangle",
+            "box": [
+              2,
+              2,
+              2,
+              19
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "slot_b",
+            "kind": "rectangle",
+            "box": [
+              6,
+              2,
+              2,
+              19
+            ],
+            "tone": "inside"
+          },
+          {
+            "name": "slot_c",
+            "kind": "rectangle",
+            "box": [
+              10,
+              2,
+              2,
+              19
+            ],
+            "tone": "inside"
+          }
+        ]
+      },
+      "relative_position": {
+        "frame": "photonion",
+        "origin": [
+          537,
+          159
+        ]
+      },
+      "rotation": 0,
+      "z_order": 25,
+      "material": "rack_panel",
+      "label": "",
+      "label_anchor": null,
+      "relationships": [],
+      "confidence": 0.6,
+      "source_reference": {
+        "reference_id": "photo03",
+        "evidence": "simplified",
+        "note": "Only the visible small side grille is represented; no hidden connection inferred"
+      },
+      "bounding_box": [
+        537.0,
+        159.0,
+        14.0,
+        35.0
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "photonion_brand",
+      "text": "photonion",
+      "box": [
+        358,
+        184,
+        150,
+        32
+      ],
+      "font_size": 26,
+      "bold": true
+    }
+  ],
+  "uncertainties": [
+    "Hidden depth and rear surfaces are not measured",
+    "Dark rack details simplified; no instrument readings generated",
+    "Only two visible front casters drawn",
+    "No internal optical, ionization or mass-spectrometer structures inferred"
+  ],
+  "excluded_objects": [
+    "laboratory background",
+    "yellow work barrier",
+    "chair",
+    "gas cylinders",
+    "separate black analyzer behind cabinet",
+    "external hoses",
+    "tabletop clutter"
+  ],
+  "repair_history": [
+    {
+      "source_scene_sha256": "1f00edc72b03d3afd4e11bb2daab9fde868e5fa370d7b3af8e861d26d64ecbe6",
+      "changes": [
+        {
+          "component_id": "monitor_pedestal",
+          "reason": "Rendered preview shows the monitor base floating above the low cabinet; align the visible support and foot with its top surface",
+          "set": {
+            "geometry_parameters": {
+              "width": 12,
+              "height": 38,
+              "depth": 4
+            },
+            "relative_position": {
+              "frame": "photonion",
+              "origin": [
+                255,
+                158
+              ]
+            },
+            "bounding_box": [
+              255.0,
+              155.6,
+              16.0,
+              40.400000000000006
+            ]
+          }
+        },
+        {
+          "component_id": "monitor_foot",
+          "reason": "Rendered preview shows the monitor base floating above the low cabinet; align the visible support and foot with its top surface",
+          "set": {
+            "geometry_parameters": {
+              "width": 72,
+              "height": 4,
+              "depth": 6
+            },
+            "relative_position": {
+              "frame": "photonion",
+              "origin": [
+                227,
+                195
+              ]
+            },
+            "bounding_box": [
+              227.0,
+              191.4,
+              78.0,
+              7.599999999999994
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source_scene_sha256": "563ed5f542d19f3cfbde846783f67ca95e74505f53590bea6898c786b1ebd960",
+      "changes": [
+        {
+          "component_id": "monitor_pedestal",
+          "reason": "Second preview: align the foot lower edge exactly to the cabinet top/front rail at source y=170; remove remaining two-point contact gap",
+          "set": {
+            "geometry_parameters": {
+              "width": 12,
+              "height": 40,
+              "depth": 4
+            },
+            "relative_position": {
+              "frame": "photonion",
+              "origin": [
+                255,
+                158
+              ]
+            },
+            "bounding_box": [
+              255.0,
+              155.6,
+              16.0,
+              42.400000000000006
+            ]
+          }
+        },
+        {
+          "component_id": "monitor_foot",
+          "reason": "Second preview: align the foot lower edge exactly to the cabinet top/front rail at source y=170; remove remaining two-point contact gap",
+          "set": {
+            "geometry_parameters": {
+              "width": 72,
+              "height": 4,
+              "depth": 6
+            },
+            "relative_position": {
+              "frame": "photonion",
+              "origin": [
+                227,
+                197
+              ]
+            },
+            "bounding_box": [
+              227.0,
+              193.4,
+              78.0,
+              7.599999999999994
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

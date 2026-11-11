@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "counts": {
+    "slides": 1,
+    "groups": 37,
+    "native_shapes": 313,
+    "connectors": 0,
+    "text_shapes": 1,
+    "pictures": 0,
+    "graphic_frames": 0,
+    "media_files": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "reference_comparison": [
+    {
+      "id": "caster_left",
+      "center_shift_pt": 2.55,
+      "relative_size_change": 0.1733
+    },
+    {
+      "id": "caster_right",
+      "center_shift_pt": 2.55,
+      "relative_size_change": 0.1733
+    },
+    {
+      "id": "monitor",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    },
+    {
+      "id": "tower_enclosure",
+      "center_shift_pt": 0.4,
+      "relative_size_change": 0.0066
+    },
+    {
+      "id": "low_enclosure",
+      "center_shift_pt": 1.005,
+      "relative_size_change": 0.0172
+    },
+    {
+      "id": "left_rack_recess",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    },
+    {
+      "id": "right_rack_recess",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    },
+    {
+      "id": "left_gray_cover",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    },
+    {
+      "id": "main_gray_door",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    },
+    {
+      "id": "upper_red_cover",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    },
+    {
+      "id": "brand_nameplate",
+      "center_shift_pt": 0.0,
+      "relative_size_change": 0.0
+    }
+  ],
+  "dimensions": {
+    "scientific_structure": "photo exterior interpreted by Agent; no internal structure or physical dimensions verified",
+    "editability": "native OOXML inspected; no raster/SVG/OLE allowed",
+    "visual_style": "geometry uses a shared style preset; requires rendered preview review",
+    "reference_similarity": "component bounds against manually identified photo regions; no pixel score"
+  }
+}

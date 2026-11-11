@@ -1,0 +1,114 @@
+{
+  "id": "scientific_metallic",
+  "status": "implemented",
+  "materials": {
+    "steel": {
+      "base": "A9AFB3",
+      "light": "E5E9EC",
+      "dark": "6B747B",
+      "rim": "BEC6CB",
+      "inside": "59646C",
+      "bore": "252E35"
+    },
+    "gray_polymer": {
+      "base": "7A807D",
+      "light": "979E99",
+      "dark": "535C56",
+      "rim": "838E87",
+      "inside": "3F4D46",
+      "bore": "25312B"
+    },
+    "blue_polymer": {
+      "base": "168FAC",
+      "light": "46B4CE",
+      "dark": "076980",
+      "rim": "35A8C3",
+      "inside": "145264",
+      "bore": "09323D"
+    },
+    "coated_gray": {
+      "base": "ADB0A6",
+      "light": "BFC3B9",
+      "dark": "858B81",
+      "rim": "DFE2DA",
+      "inside": "979C93",
+      "bore": "737A71"
+    },
+    "frame_aluminum": {
+      "base": "BDC3BF",
+      "light": "E6EBE7",
+      "dark": "87918C",
+      "rim": "E6EBE7",
+      "inside": "7D8981",
+      "bore": "53615A"
+    },
+    "red_coating": {
+      "base": "B52B36",
+      "light": "CC3E46",
+      "dark": "861A24",
+      "rim": "DADDD8",
+      "inside": "69151B",
+      "bore": "7D1F27"
+    },
+    "rack_panel": {
+      "base": "283334",
+      "light": "344041",
+      "dark": "1B2527",
+      "rim": "697674",
+      "inside": "111B1E",
+      "bore": "0A1316",
+      "indicator_red": "DD4557",
+      "indicator_blue": "78A9BD",
+      "indicator_off": "45534F"
+    },
+    "rack_dark": {
+      "base": "182225",
+      "light": "223033",
+      "dark": "10181B",
+      "rim": "61716D",
+      "inside": "0C1417",
+      "bore": "091114",
+      "indicator_red": "CC364B",
+      "indicator_blue": "659BAF",
+      "indicator_off": "394A45"
+    },
+    "screen": {
+      "base": "1A2329",
+      "light": "283339",
+      "dark": "11191E",
+      "rim": "677775",
+      "inside": "080F14",
+      "bore": "070D11",
+      "indicator_blue": "699CAE"
+    },
+    "rubber": {
+      "base": "303939",
+      "light": "45514E",
+      "dark": "151E1C",
+      "rim": "728079",
+      "inside": "18221E",
+      "bore": "121B18"
+    },
+    "brand_plate": {
+      "base": "C4C6BA",
+      "light": "CDD0C3",
+      "dark": "A2A79A",
+      "rim": "A0A99D",
+      "inside": "7D897C",
+      "bore": "667360",
+      "indicator_red": "BC3D48"
+    },
+    "shadow": {
+      "base": "FFFFFF",
+      "light": "FFFFFF",
+      "dark": "FFFFFF",
+      "rim": "F3F5F3",
+      "inside": "E7EBE7",
+      "bore": "D9DFDA"
+    }
+  },
+  "reserved_styles": {
+    "scientific_flat": "Phase 4: same geometry, solid material fills and clear outlines",
+    "anime_tech": "Design only: shared geometry, discrete shading and stronger outlines"
+  }
+}

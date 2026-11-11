@@ -12,6 +12,16 @@ It is designed for scientific and engineering workflows where the final output s
 
 This example shows the reference-to-output workflow, including local correction after review. Text, panels and arrows are native editable objects. Reading the reference and checking its scientific meaning remain Agent tasks.
 
+## Scientific instrument example
+
+![Editable Photonion instrument exterior](assets/examples/photonion_exterior/preview.png)
+
+[Download the editable PowerPoint](assets/examples/photonion_exterior/photonion.pptx) · [View the scene, materials and reproduction commands](assets/examples/photonion_exterior/)
+
+This Photonion exterior illustration contains 39 named components, including the cabinets, monitor, red upper panel, rack panels, hinges and visible casters. The PowerPoint contains editable native shapes and text. The example includes its scene JSON, material palette and structural validation report.
+
+Exterior proportions and small panel features are illustrative. The original photograph supplied the visual reference, and scientific interpretation was reviewed by the Agent.
+
 ## What It Does
 
 - Guides the Agent to identify panel structure, text, components and arrows from an input figure or description; this is not an automatic OCR or segmentation engine.
@@ -99,6 +109,7 @@ The templates cast PowerPoint COM line weights and freeform coordinates to `[sin
 - `scripts/render_instrument.ps1`: native COM renderer for compiled instrument scenes.
 - `tests/`: unit tests and Windows/PowerPoint integration regressions.
 - `assets/examples/instrument_reconstruction/`: source-labelled migration of the previous editable instrument output, plus a review patch.
+- `assets/examples/photonion_exterior/`: editable instrument exterior, preview, scene, materials and reproduction commands.
 
 ## Scientific Figure Reconstruction
 
@@ -147,7 +158,7 @@ This update is intended for v0.3.0. The core instrument scene compiler, four geo
 
 There are 26 standard-library unit tests. GitHub Actions runs these on Python 3.10 and 3.12; it does not validate PowerPoint rendering. The separate Windows desktop regression command above exercises COM rendering, old arrow geometry and native editing. The Phase 1 acceptance report is a historical snapshot; later local photo tests and an optical diagram reconstruction do not replace the original paper-reference verification that remains outstanding.
 
-User photographs and case-specific output decks are not bundled. The small bundled native PPTX is a generated migration fixture, not the original paper figure. See [reference reconstruction guidance](references/reference_reconstruction.md) for photographic insets, transparency and editable-object claims.
+Bundled example decks include the technical-route workflow, Photonion exterior and the generated instrument migration fixture. The Photonion scene records the source photograph's checksum and manually reviewed component evidence. See [reference reconstruction guidance](references/reference_reconstruction.md) for photographic insets, transparency and editable-object claims.
 
 ## Notes
 

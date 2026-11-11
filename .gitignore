@@ -1,6 +1,7 @@
 *.pptx
 !assets/examples/instrument_reconstruction/legacy_reference.pptx
 !assets/examples/reconstruction_workflow/workflow.pptx
+!assets/examples/photonion_exterior/photonion.pptx
 *.tmp
 *.log
 __pycache__/

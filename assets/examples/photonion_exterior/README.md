@@ -24,6 +24,23 @@ python scripts/reconstruction/verify.py build/photonion-example/photonion.pptx -
 
 Rendering also exports `photonion.png` and `photonion.render.json` beside the generated PPTX. The scene and palette contain all geometry and styling needed to reproduce the illustration.
 
+## Sequential COM construction (逐组件动画展示)
+
+Watch this Photonion instrument build up in a new PowerPoint slide. PowerPoint COM adds one native component group or shape at each step, following the source slide's object order. `--batch-size 1` keeps each component group and its complete text together.
+
+Use Windows with Microsoft PowerPoint installed and a logged-in desktop session. Run from the repository root. Install the playback dependency once, then start the live demonstration.
+
+```powershell
+python -m pip install pywin32
+python scripts/progressive_pptx.py --source-pptx assets/examples/photonion_exterior/photonion.pptx --output-dir build/photonion-progressive-001 --mode progressive --batch-size 1 --duration 30 --live-only
+```
+
+`--duration 30` sets the construction pacing target in seconds. COM copying and saving can add time. Choose a new output directory for each run, such as `build/photonion-progressive-002` on the next run. PowerPoint remains open for editing when construction finishes.
+
+The output directory contains the editable `progressive.pptx`, a clean `final.png`, the execution report `process.json` and the construction schedule `schedule.json`. To also export intermediate PNG frames and `build.gif`, install Pillow with `python -m pip install Pillow` and remove `--live-only`.
+
+[Playback parameters and behavior](../../../references/progressive_pptx.md)
+
 ## Reference and review
 
 The scene records the original photograph's SHA256, image dimensions, instrument region and per-component evidence. The photograph remains in the original local project. The downloadable example renders from the bundled scene and palette.

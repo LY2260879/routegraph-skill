@@ -22,6 +22,23 @@ This Photonion exterior illustration contains 39 named components, including the
 
 Exterior proportions and small panel features are illustrative. The original photograph supplied the visual reference, and scientific interpretation was reviewed by the Agent.
 
+### Sequential COM construction (逐组件动画展示)
+
+Watch this Photonion instrument build up in a new PowerPoint slide. PowerPoint COM adds one native component group or shape at each step, following the source slide's object order. `--batch-size 1` keeps each component group and its complete text together.
+
+Use Windows with Microsoft PowerPoint installed and a logged-in desktop session. Run from the repository root. Install the playback dependency once, then start the live demonstration.
+
+```powershell
+python -m pip install pywin32
+python scripts/progressive_pptx.py --source-pptx assets/examples/photonion_exterior/photonion.pptx --output-dir build/photonion-progressive-001 --mode progressive --batch-size 1 --duration 30 --live-only
+```
+
+`--duration 30` sets the construction pacing target in seconds. COM copying and saving can add time. Choose a new output directory for each run, such as `build/photonion-progressive-002` on the next run. PowerPoint remains open for editing when construction finishes.
+
+The output directory contains the editable `progressive.pptx`, a clean `final.png`, the execution report `process.json` and the construction schedule `schedule.json`. To also export intermediate PNG frames and `build.gif`, install Pillow with `python -m pip install Pillow` and remove `--live-only`.
+
+[Playback parameters and behavior](references/progressive_pptx.md)
+
 ## What It Does
 
 - Guides the Agent to identify panel structure, text, components and arrows from an input figure or description; this is not an automatic OCR or segmentation engine.
@@ -156,7 +173,7 @@ See [photo exterior workflow](references/photo_exterior.md). A photo-specific pa
 
 This update is intended for v0.3.0. The core instrument scene compiler, four geometry types, metallic palette, local patches, native renderer and verifier are implemented. Diagram Graph, automatic reference recognition, Scientific Flat and Anime Tech remain future work. Complex optical/flow diagrams currently use Agent-authored native COM scripts through the existing workflow; they do not yet use a general diagram compiler.
 
-There are 26 standard-library unit tests. GitHub Actions runs these on Python 3.10 and 3.12; it does not validate PowerPoint rendering. The separate Windows desktop regression command above exercises COM rendering, old arrow geometry and native editing. The Phase 1 acceptance report is a historical snapshot; later local photo tests and an optical diagram reconstruction do not replace the original paper-reference verification that remains outstanding.
+There are 38 standard-library unit tests covering reconstruction and playback. GitHub Actions runs these on Python 3.10 and 3.12. Windows desktop regressions exercise PowerPoint rendering. The separate Windows desktop regression command above exercises COM rendering, old arrow geometry and native editing. The Phase 1 acceptance report is a historical snapshot; later local photo tests and an optical diagram reconstruction do not replace the original paper-reference verification that remains outstanding.
 
 Bundled example decks include the technical-route workflow, Photonion exterior and the generated instrument migration fixture. The Photonion scene records the source photograph's checksum and manually reviewed component evidence. See [reference reconstruction guidance](references/reference_reconstruction.md) for photographic insets, transparency and editable-object claims.
 

@@ -1,6 +1,6 @@
 # RouteGraph Skill
 
-RouteGraph is a Codex skill for turning technical route diagrams, paper figures, screenshots, sketches, or structured descriptions into editable PowerPoint diagrams.
+RouteGraph is an Agent Skill for turning technical route diagrams, paper figures, screenshots, sketches, or structured descriptions into editable PowerPoint diagrams.
 
 It is designed for scientific and engineering workflows where the final output should be native PowerPoint shapes, text boxes, and connectors rather than a flattened screenshot.
 
@@ -54,14 +54,14 @@ The output directory contains the editable `progressive.pptx`, a clean `final.pn
 - Windows
 - Microsoft PowerPoint installed
 - PowerShell
-- Codex with local skill support
+- An agent that can load local skills and run PowerShell scripts
 - Python 3.10+ (standard library only, for instrument reconstruction and tests)
 
 PowerPoint COM automation is Windows-specific. The generated diagrams are intended to be opened and edited in PowerPoint.
 
 ## Installation
 
-Copy this folder into your Codex skills directory:
+Install the repository as a `routegraph` folder in your agent’s skills directory. For Codex on Windows, run the following from the repository root:
 
 ```powershell
 $target = "$env:USERPROFILE\.codex\skills\routegraph"
@@ -69,11 +69,11 @@ New-Item -ItemType Directory -Force -Path $target
 Copy-Item -Recurse -Force .\* $target
 ```
 
-Restart Codex or reload skills if your environment requires it.
+Reload skills or restart your agent if required.
 
 ## Typical Use
 
-Ask Codex to use RouteGraph on an image or route description:
+Ask your agent to use RouteGraph on an image or route description:
 
 ```text
 Use routegraph to convert this technical route diagram into an editable PowerPoint.

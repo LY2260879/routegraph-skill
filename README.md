@@ -184,3 +184,8 @@ RouteGraph intentionally avoids pasting the source image as the final slide back
 ## License
 
 MIT
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=LY2260879/routegraph-skill&type=Date)](https://www.star-history.com/#LY2260879/routegraph-skill&Date)
+

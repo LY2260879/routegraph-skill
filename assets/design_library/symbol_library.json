@@ -1,0 +1,119 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "symbol",
+  "name": "Scientific Symbol & Native Vector Icon Library",
+  "name_zh": "科研符号与原生矢量图标库",
+  "policy": "Icons are strictly optional (default OFF) and must never be forced onto every node. All icons render as 100% native PowerPoint vector shapes grouped with their owner node while preserving bound native connectors.",
+  "items": [
+    {
+      "id": "symbol-atmospheric-chem",
+      "name": "Atmospheric & Environmental Chemistry Notation",
+      "name_zh": "大气与环境化学符号集",
+      "applicable_scenarios": ["大气污染归因", "气溶胶与光化学机制", "环境统计建模"],
+      "parameters": {
+        "macros": {
+          "PM25": "PM_{2.5}",
+          "PM25_Obs": "PM_{2.5,Obs}",
+          "PM25_MN": "PM_{2.5,MN}",
+          "PM25_Meteo": "PM_{2.5,Meteo}",
+          "Ox": "O_{*x*}",
+          "NO2": "NO_{2}",
+          "SO2": "SO_{2}",
+          "ug_m3": "μg/m^{3}"
+        }
+      },
+      "adjustable_parameters": [],
+      "constraints": "Compiles directly into native PowerPoint OOXML subscript/superscript runs via parse_rich_text."
+    },
+    {
+      "id": "symbol-math-ml",
+      "name": "Statistical & Machine Learning Operators",
+      "name_zh": "统计与机器学习数学符号集",
+      "applicable_scenarios": ["SHAP/反事实归因", "回归与误差指标", "显著性检验"],
+      "parameters": {
+        "macros": {
+          "math_minus": "−",
+          "delta_phi": "Δφ_{*j*}",
+          "sum_phi": "Σφ_{*j*}(*t*)",
+          "R2": "*R*^{2}",
+          "p_val": "*p* < 0.05",
+          "mean_diff": "Mean(φ_{*j*,Poll}) − Mean(φ_{*j*,Pre})"
+        }
+      },
+      "adjustable_parameters": [],
+      "constraints": "Uses strict Unicode math minus U+2212 and native italic/subscript runs."
+    },
+    {
+      "id": "icon-vector-data",
+      "name": "Native Vector Database / Dataset Icon",
+      "name_zh": "原生矢量数据库图标",
+      "applicable_scenarios": ["多源观测数据输入节点", "历史数据库与存储节点"],
+      "parameters": {"glyph_kind": "cylinder", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "100% native PowerPoint cylinder vector shape; auto-reserves text padding and groups cleanly with node."
+    },
+    {
+      "id": "icon-vector-doc",
+      "name": "Native Vector Document / Report Icon",
+      "name_zh": "原生矢量文档/报告图标",
+      "applicable_scenarios": ["文献综述", "研究报告与结论输出"],
+      "parameters": {"glyph_kind": "document_lines", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Built solely from native document + line boxes; zero bitmaps."
+    },
+    {
+      "id": "icon-vector-model",
+      "name": "Native Vector Core Model Icon",
+      "name_zh": "原生矢量核心模型图标",
+      "applicable_scenarios": ["机器学习/数值模式核心枢纽", "可复用算法模块"],
+      "parameters": {"glyph_kind": "nested_diamond_cube", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Native rounded box + diamond vector assembly."
+    },
+    {
+      "id": "icon-vector-trend",
+      "name": "Native Vector Statistical Bar/Trend Icon",
+      "name_zh": "原生矢量统计分析图标",
+      "applicable_scenarios": ["定量贡献分解", "统计评估与动态演进"],
+      "parameters": {"glyph_kind": "mini_bars", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Native rounded frame + ascending bar vectors."
+    },
+    {
+      "id": "icon-vector-pie",
+      "name": "Native Vector Proportion / Attribution Icon",
+      "name_zh": "原生矢量占比/成分分解图标",
+      "applicable_scenarios": ["因子贡献占比分解", "来源解析"],
+      "parameters": {"glyph_kind": "sector_circle", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Native circle + orthogonal sector bars."
+    },
+    {
+      "id": "icon-vector-target",
+      "name": "Native Vector Target / Diagnosis Icon",
+      "name_zh": "原生矢量目标/诊断图标",
+      "applicable_scenarios": ["最终科学诊断结论", "精准归因目标"],
+      "parameters": {"glyph_kind": "concentric_target", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Pure native concentric ellipses."
+    },
+    {
+      "id": "icon-vector-loop",
+      "name": "Native Vector Iterative Cycle Icon",
+      "name_zh": "原生矢量迭代循环图标",
+      "applicable_scenarios": ["重抽样", "参数率定与反事实迭代"],
+      "parameters": {"glyph_kind": "cycle_ring", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Pure native ring + directional markers."
+    },
+    {
+      "id": "icon-vector-station",
+      "name": "Native Vector Monitoring Station Icon",
+      "name_zh": "原生矢量监测站点图标",
+      "applicable_scenarios": ["大气/水文/生态地面观测站", "外场实验观测"],
+      "parameters": {"glyph_kind": "station_mast", "default_placement": "inside-left", "size_pt": 16, "stroke_width": 1.15, "native_group": true},
+      "adjustable_parameters": ["icon.placement", "icon.size_pt", "icon.color", "icon.stroke_width", "icon.native_group"],
+      "constraints": "Pure native hexagon + mast + sensor dot."
+    }
+  ]
+}

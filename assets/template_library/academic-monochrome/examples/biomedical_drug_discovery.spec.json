@@ -1,0 +1,122 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "template": "academic-monochrome",
+  "title": "Multi-Omics & AI Drug Candidate Discovery Roadmap (Cross-Domain Validation)",
+  "tiers": [
+    {
+      "id": "omics_inputs",
+      "type": "row",
+      "role": "tier1",
+      "nodes": [
+        {"id": "S1_Compounds", "text": "小分子库与 IC_{50} 活性"},
+        {"id": "S2_Target", "text": "靶点蛋白 3D 结构"},
+        {"id": "S3_RNA", "text": "单细胞 RNA-seq 谱"}
+      ]
+    },
+    {
+      "id": "foundation_model",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "M1_GraphTrans",
+        "highlight": true,
+        "text": "多模态 Graph Transformer 亲和力表征模型"
+      }
+    },
+    {
+      "id": "screening_paths",
+      "type": "columns",
+      "columns": [
+        {
+          "id": "structure_path",
+          "nodes": [
+            {
+              "id": "L1_Docking",
+              "paragraphs": [
+                {"text": "构象采样与分子对接"},
+                {"text": "筛选 *K*_{*d*} < 10^{−9} M 候选配体"}
+              ]
+            },
+            {
+              "id": "L2_FreeEnergy",
+              "paragraphs": [
+                {"text": "结合自由能 Δ*G*^{0} 微扰计算"},
+                {"text": "构建构效关系特征矩阵"}
+              ]
+            },
+            {
+              "id": "L3_ADMET",
+              "paragraphs": [
+                {"text": "成药性与毒性综合预测"},
+                {"text": "复用同一表征编码器权重"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "perturbation_path",
+          "nodes": [
+            {
+              "id": "R1_Perturb",
+              "paragraphs": [
+                {"text": "药物扰动表达谱对齐"},
+                {"text": "筛选 |log_{2}FC| > 1.5 关键通路"}
+              ]
+            },
+            {
+              "id": "R2_Causal",
+              "paragraphs": [
+                {"text": "机制可解释性归因分析"},
+                {"text": "融合构效特征与转录扰动先验"}
+              ]
+            },
+            {
+              "id": "R3_Synergy",
+              "text": "多靶点协同效应量化"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision_hub",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "H2_Prioritize",
+        "highlight": true,
+        "text": "先导化合物多目标优先级排序"
+      }
+    },
+    {
+      "id": "validation_outputs",
+      "type": "row",
+      "role": "output",
+      "nodes": [
+        {"id": "O1_InVitro", "text": "体外酶活验证"},
+        {"id": "O2_Cell", "text": "细胞表型实验"},
+        {"id": "O3_PK", "text": "药代动力学评估"}
+      ]
+    }
+  ],
+  "connections": [
+    {"id": "C01_Inputs", "type": "bus_merge", "sources": ["S1_Compounds", "S2_Target", "S3_RNA"], "target": "M1_GraphTrans", "style_key": "solid"},
+    {"id": "C02_L1_L2", "type": "direct", "source": "L1_Docking", "target": "L2_FreeEnergy", "style_key": "solid"},
+    {"id": "C03_L2_L3", "type": "direct", "source": "L2_FreeEnergy", "target": "L3_ADMET", "style_key": "solid"},
+    {"id": "C04_R1_R2", "type": "direct", "source": "R1_Perturb", "target": "R2_Causal", "style_key": "solid"},
+    {"id": "C05_R2_R3", "type": "direct", "source": "R2_Causal", "target": "R3_Synergy", "style_key": "solid"},
+    {"id": "C06_Lateral", "type": "direct", "source": "L2_FreeEnergy", "target": "R2_Causal", "source_port": "right", "target_port": "left", "style_key": "solid", "label": "构效特征矩阵"},
+    {"id": "C07_ShareL", "type": "peripheral", "source": "M1_GraphTrans", "target": "L3_ADMET", "side": "left", "style_key": "dashed", "label": "共享表征权重"},
+    {"id": "C08_ShareR", "type": "peripheral", "source": "M1_GraphTrans", "target": "R2_Causal", "side": "right", "style_key": "dashed", "label": "共享表征权重"},
+    {"id": "C09_Merge", "type": "bus_merge", "sources": ["L3_ADMET", "R3_Synergy"], "target": "H2_Prioritize", "style_key": "solid"},
+    {"id": "C10_Split", "type": "bus_split", "source": "H2_Prioritize", "targets": ["O1_InVitro", "O2_Cell", "O3_PK"], "style_key": "solid"}
+  ],
+  "legend": {
+    "enabled": true,
+    "position": "top-left",
+    "items": [
+      {"style_key": "solid", "label": "数据与计算流"},
+      {"style_key": "dashed", "label": "模型参数共享"}
+    ]
+  }
+}

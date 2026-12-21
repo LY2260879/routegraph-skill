@@ -46,6 +46,9 @@ def bbox(value, name):
 
 
 def validate(scene):
+    if scene.get("schema_version") == "routegraph.diagram.v1":
+        from diagram import validate as validate_diagram
+        return validate_diagram(scene)
     if scene.get("schema_version") != "routegraph.instrument.v1":
         raise ValueError("Unsupported scene schema (Diagram Graph uses a different schema)")
     vector(scene["canvas"], 2, "canvas")
@@ -144,6 +147,13 @@ def validate(scene):
                 raise ValueError("Self relationship is not allowed")
             if relation["type"] == "occludes" and c["z_order"] <= order[relation["target"]]:
                 raise ValueError(f"{c['component_id']}: occlusion contradicts z_order")
+    annotation_ids = set()
+    for annotation in scene.get('annotations', []):
+        if not annotation.get('id') or annotation['id'] in annotation_ids or not isinstance(annotation['text'], str):
+            raise ValueError('Annotations need unique stable IDs and text')
+        annotation_ids.add(annotation['id'])
+        bbox(annotation['box'], 'annotation box')
+        number(annotation['font_size'], 'annotation font_size', positive=True)
     return warnings
 
 
@@ -202,7 +212,17 @@ def primitives(component, projection, material):
     return shapes, bounds
 
 
-def compile_scene(scene, scene_path, style):
+def compile_scene(scene, scene_path, style, template_id=None, template_overrides=None, visual_style_id=None):
+    if scene.get("schema_version") == "routegraph.diagram.v1":
+        from diagram import compile_diagram
+        return compile_diagram(
+            scene,
+            scene_path,
+            style,
+            template_id=template_id,
+            template_overrides=template_overrides,
+            visual_style_id=visual_style_id,
+        )
     warnings = validate(scene)
     if style.get("status") != "implemented" or style["id"] != "scientific_metallic":
         raise ValueError("Only Scientific Metallic is implemented in Phase 1")
@@ -257,18 +277,48 @@ def compile_scene(scene, scene_path, style):
 
 def apply_patch(scene, patch):
     """Explicit local repairs only; never infer scientific connections automatically."""
+    if scene.get("schema_version") == "routegraph.diagram.v1":
+        from diagram import apply_patch as patch_diagram
+        return patch_diagram(scene, patch)
     if patch.get("source_scene_sha256") != hashlib.sha256(json.dumps(scene, sort_keys=True).encode()).hexdigest():
         raise ValueError("Patch is stale or belongs to another scene")
     result = copy.deepcopy(scene)
     by_id = {c["component_id"]: c for c in result["components"]}
-    allowed = {"relative_position", "rotation", "geometry_parameters", "bounding_box", "label_anchor", "z_order"}
+    allowed = {"relative_position", "rotation", "geometry_parameters", "bounding_box", "label_anchor", "z_order", "label"}
     for change in patch["changes"]:
         if not change.get("reason"):
             raise ValueError("Repair needs an evidence-based reason")
+        if change.get("collection") == "annotations":
+            annotation = next((a for a in result.get("annotations", []) if a["id"] == change["id"]), None)
+            if annotation is None or not set(change["set"]).issubset({"text", "box", "font_size", "bold"}):
+                raise ValueError("Unknown annotation or forbidden field")
+            annotation.update(copy.deepcopy(change["set"]))
+            continue
         cid = change["component_id"]
         if cid not in by_id or not set(change["set"]).issubset(allowed):
             raise ValueError("Unknown component or forbidden patch field")
-        by_id[cid].update(copy.deepcopy(change["set"]))
+        component = by_id[cid]
+        old_origin = list(component["relative_position"]["origin"])
+        old_bounds = list(component['bounding_box'])
+        component.update(copy.deepcopy(change["set"]))
+        delta = [new-old for new, old in zip(component["relative_position"]["origin"], old_origin)]
+        if any(delta):
+            if "bounding_box" not in change["set"]:
+                component["bounding_box"][:2] = [a+b for a, b in zip(component["bounding_box"][:2], delta)]
+            if component["label_anchor"] and "label_anchor" not in change["set"]:
+                anchor = component["label_anchor"]
+                for key in ("target", "start", "box"):
+                    anchor[key][:2] = [a+b for a, b in zip(anchor[key][:2], delta)]
+                anchor["additional_targets"] = [[a+b for a, b in zip(target, delta)] for target in anchor.get("additional_targets", [])]
+        if {'geometry_parameters', 'rotation'} & set(change['set']) and component['geometry_type'] != 'NativeReference' and 'bounding_box' not in change['set']:
+            tones = {'base', 'dark', 'light', 'rim', 'inside', 'bore'}
+            tones.update(f['tone'] for f in component['geometry_parameters'].get('features', []))
+            _, bounds = primitives(component, result['projection'], {tone:'FFFFFF' for tone in tones})
+            new_bounds = rotated_bounds(bounds, component['rotation'], component['relative_position']['origin'])
+            component['bounding_box'] = new_bounds
+            if component['label_anchor'] and 'label_anchor' not in change['set']:
+                anchor = component['label_anchor']
+                anchor['target'] = [new_bounds[i]+(anchor['target'][i]-delta[i]-old_bounds[i])/old_bounds[i+2]*new_bounds[i+2] for i in range(2)]
     validate(result)
     result.setdefault("repair_history", []).append(copy.deepcopy(patch))
     return result
@@ -278,6 +328,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("scene", type=Path)
     parser.add_argument("--style", type=Path, default=Path(__file__).resolve().parents[2]/"assets/style_presets/scientific_metallic.json")
+    parser.add_argument("--template", type=str, default=None, help="Optional template ID from assets/template_library")
+    parser.add_argument("--visual-style", type=str, default=None, help="Optional visual style ID from assets/visual_styles")
+    parser.add_argument("--overrides", type=Path, default=None, help="Optional JSON file with template parameter overrides")
+    parser.add_argument("--override", action="append", default=[], help="Inline template override key.path=value")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--patch", type=Path)
     args = parser.parse_args()
@@ -285,12 +339,30 @@ def main():
     if args.patch:
         # Keep relative native source resolution valid when writing to another directory.
         repaired = apply_patch(scene, read_json(args.patch))
-        for c in repaired["components"]:
+        components = list(repaired.get('components', []))
+        for instrument in repaired.get('instruments', []):
+            components.extend(instrument['scene']['components'])
+        for c in components:
             if c["geometry_type"] == "NativeReference":
                 c["geometry_parameters"]["path"] = str((args.scene.parent/c["geometry_parameters"]["path"]).resolve())
         write_new(args.out, repaired)
     else:
-        write_new(args.out, compile_scene(scene,args.scene,read_json(args.style)))
+        tpl_ov = None
+        if args.overrides or args.override:
+            from templates import deep_merge, parse_cli_overrides
+            file_ov = read_json(args.overrides) if args.overrides else {}
+            tpl_ov = deep_merge(file_ov, parse_cli_overrides(args.override))
+        write_new(
+            args.out,
+            compile_scene(
+                scene,
+                args.scene,
+                read_json(args.style),
+                template_id=args.template,
+                template_overrides=tpl_ov,
+                visual_style_id=args.visual_style,
+            ),
+        )
 
 
 if __name__ == "__main__":

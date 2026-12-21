@@ -1,0 +1,143 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "template": "academic-monochrome",
+  "title": "PM_{2.5} 污染过程驱动因素定量归因方法对比",
+  "show_title": true,
+  "title_bold": true,
+  "overrides": {
+    "legend": {
+      "enabled": false
+    }
+  },
+  "tiers": [
+    {
+      "id": "shared_input",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "Shared_Input",
+        "paragraphs": [
+          {"text": "共享数据输入：PM_{2.5} 观测浓度、气象归一化浓度", "font_size": 16},
+          {"text": "气象因子与 O_{*x*}", "font_size": 16}
+        ]
+      }
+    },
+    {
+      "id": "comparison_columns",
+      "type": "columns",
+      "divider": true,
+      "header_position": "above_shared_input",
+      "columns": [
+        {
+          "id": "hou_2022",
+          "header": "Hou et al. (2022) 方法",
+          "footer": "归因对象：气象相关浓度分量（PM_{2.5,Meteo}）的阶段变化",
+          "nodes": [
+            {
+              "id": "L1_MeteoExtract",
+              "paragraphs": [
+                {"text": "气象相关浓度分量提取"},
+                {"text": "PM_{2.5,Meteo} = PM_{2.5,Obs} − PM_{2.5,MN}"}
+              ]
+            },
+            {
+              "id": "L2_MLModel",
+              "paragraphs": [
+                {"text": "机器学习浓度响应模型构建"},
+                {"text": "预测目标：PM_{2.5,Meteo}"}
+              ]
+            },
+            {
+              "id": "L3_ActualInput",
+              "paragraphs": [
+                {"text": "实际环境情景输入"},
+                {"text": "污染前期与污染期"}
+              ]
+            },
+            {
+              "id": "L4_SHAP",
+              "paragraphs": [
+                {"text": "SHAP 贡献量化"},
+                {"text": "解释实际环境条件下的模型输出"}
+              ]
+            },
+            {
+              "id": "L5_StageDiff",
+              "paragraphs": [
+                {"text": "两阶段 SHAP 贡献差分"},
+                {"text": "污染期平均 SHAP − 污染前期平均 SHAP"}
+              ]
+            },
+            {
+              "id": "L6_Decomp",
+              "text": "污染过程环境因子贡献分解"
+            }
+          ]
+        },
+        {
+          "id": "this_study",
+          "header": "本研究方法",
+          "footer": "归因对象：实际预测浓度相对历史反事实参照的异常及阶段变化",
+          "nodes": [
+            {
+              "id": "R1_ProxyEnv",
+              "paragraphs": [
+                {"text": "排放背景代理变量与环境因子"},
+                {"text": "PM_{2.5,MN}、13 个气象因子及 O_{*x*}"}
+              ]
+            },
+            {
+              "id": "R2_XGBoost",
+              "paragraphs": [
+                {"text": "XGBoost 浓度响应模型构建"},
+                {"text": "预测目标：PM_{2.5,Obs}"}
+              ]
+            },
+            {
+              "id": "R3_CFBuild",
+              "highlight": true,
+              "paragraphs": [
+                {"text": "历史环境反事实情景构建"},
+                {"text": "固定目标小时 PM_{2.5,MN}，联合替换气象因子与 O_{*x*}"},
+                {"text": "2021-2025 年 10-12 月滑窗（*L* = 120 h，*S* = 24 h，*N* = 440）"}
+              ]
+            },
+            {
+              "id": "R4_CFSHAP",
+              "highlight": true,
+              "paragraphs": [
+                {"text": "逐小时反事实背景 TreeSHAP"},
+                {"text": "*C*_{pred}(*t*) − *C*_{CF,mean}(*t*) = Σ*φ*_{*j*}(*t*)"},
+                {"text": "以该小时全部有效反事实特征为背景；固定 PM_{2.5,MN} 贡献为 0"}
+              ]
+            },
+            {
+              "id": "R5_CFDiff",
+              "paragraphs": [
+                {"text": "双阶段反事实异常贡献差分"},
+                {"text": "Δ*φ*_{*j*} = Mean(*φ*_{*j*,Poll}) − Mean(*φ*_{*j*,Pre})"}
+              ]
+            },
+            {
+              "id": "R6_Decomp",
+              "text": "污染过程环境因子贡献分解"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {"id": "A01_Split_Inputs", "type": "bus_split", "source": "Shared_Input", "targets": ["L1_MeteoExtract", "R1_ProxyEnv"], "style_key": "solid"},
+    {"id": "A02_L1_L2", "type": "direct", "source": "L1_MeteoExtract", "target": "L2_MLModel", "style_key": "solid"},
+    {"id": "A03_L2_L3", "type": "direct", "source": "L2_MLModel", "target": "L3_ActualInput", "style_key": "solid"},
+    {"id": "A04_L3_L4", "type": "direct", "source": "L3_ActualInput", "target": "L4_SHAP", "style_key": "solid"},
+    {"id": "A05_L4_L5", "type": "direct", "source": "L4_SHAP", "target": "L5_StageDiff", "style_key": "solid"},
+    {"id": "A06_L5_L6", "type": "direct", "source": "L5_StageDiff", "target": "L6_Decomp", "style_key": "solid"},
+    {"id": "A07_R1_R2", "type": "direct", "source": "R1_ProxyEnv", "target": "R2_XGBoost", "style_key": "solid"},
+    {"id": "A08_R2_R3", "type": "direct", "source": "R2_XGBoost", "target": "R3_CFBuild", "style_key": "solid"},
+    {"id": "A09_R3_R4", "type": "direct", "source": "R3_CFBuild", "target": "R4_CFSHAP", "style_key": "solid"},
+    {"id": "A10_R4_R5", "type": "direct", "source": "R4_CFSHAP", "target": "R5_CFDiff", "style_key": "solid"},
+    {"id": "A11_R5_R6", "type": "direct", "source": "R5_CFDiff", "target": "R6_Decomp", "style_key": "solid"}
+  ]
+}

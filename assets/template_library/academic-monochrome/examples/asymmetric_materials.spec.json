@@ -1,0 +1,124 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "template": "academic-monochrome",
+  "title": "Solid-State Electrolyte Screening (Asymmetric Multi-Column & Variable Branch Test)",
+  "tiers": [
+    {
+      "id": "data_sources",
+      "type": "row",
+      "role": "tier1",
+      "nodes": [
+        {"id": "I1_Crystal", "text": "Li_{7}La_{3}Zr_{2}O_{12} 晶体库"},
+        {"id": "I2_DFT", "text": "第一性原理 DFT 势能面"}
+      ]
+    },
+    {
+      "id": "ml_potential",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "M1_MLIP",
+        "highlight": true,
+        "text": "通用机器学习势函数 M3GNet 训练"
+      }
+    },
+    {
+      "id": "asym_columns",
+      "type": "columns",
+      "column_gap": 42,
+      "columns": [
+        {
+          "id": "col_a_transport",
+          "vertical_align": "stretch",
+          "nodes": [
+            {
+              "id": "A1_MD",
+              "paragraphs": [
+                {"text": "纳秒级分子动力学模拟"},
+                {"text": "目标 *σ* > 10^{−3} S·cm^{−1}"}
+              ]
+            },
+            {
+              "id": "A2_Barrier",
+              "paragraphs": [
+                {"text": "迁移势垒 *E*_{*a*} 计算"},
+                {"text": "基于同一 M3GNet 势函数"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "col_b_stability",
+          "vertical_align": "top",
+          "nodes": [
+            {"id": "B1_Hull", "text": "相图能量凸包筛选"},
+            {
+              "id": "B2_Window",
+              "paragraphs": [
+                {"text": "电化学窗口稳定性评估"},
+                {"text": "0-5 V vs Li/Li^{+}"}
+              ]
+            },
+            {"id": "B3_Interface", "text": "固-固界面反应能评估"}
+          ]
+        },
+        {
+          "id": "col_c_mech",
+          "vertical_align": "center",
+          "nodes": [
+            {
+              "id": "C1_Elastic",
+              "paragraphs": [
+                {"text": "弹性模量与枝晶抑制"},
+                {"text": "剪切模量 *G* > 6 GPa"},
+                {"text": "共享势函数二阶导数"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pareto_hub",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "H2_Pareto",
+        "highlight": true,
+        "text": "固态电解质多指标 Pareto 优选"
+      }
+    },
+    {
+      "id": "five_outputs",
+      "type": "row",
+      "role": "output",
+      "gap": 18,
+      "nodes": [
+        {"id": "F1", "text": "高电导率配方"},
+        {"id": "F2", "text": "宽电压窗口"},
+        {"id": "F3", "text": "低界面阻抗"},
+        {"id": "F4", "text": "高力学韧性"},
+        {"id": "F5", "text": "合成路径推荐"}
+      ]
+    }
+  ],
+  "connections": [
+    {"id": "E01_MergeIn", "type": "bus_merge", "sources": ["I1_Crystal", "I2_DFT"], "target": "M1_MLIP", "style_key": "solid"},
+    {"id": "E02_A1_A2", "type": "direct", "source": "A1_MD", "target": "A2_Barrier", "style_key": "solid"},
+    {"id": "E03_B1_B2", "type": "direct", "source": "B1_Hull", "target": "B2_Window", "style_key": "solid"},
+    {"id": "E04_B2_B3", "type": "direct", "source": "B2_Window", "target": "B3_Interface", "style_key": "solid"},
+    {"id": "E05_Lat_AB", "type": "direct", "source": "A1_MD", "target": "B1_Hull", "source_port": "right", "target_port": "left", "style_key": "solid"},
+    {"id": "E06_PeriphL", "type": "peripheral", "source": "M1_MLIP", "target": "A2_Barrier", "side": "left", "style_key": "dashed", "label": "共享势函数"},
+    {"id": "E07_PeriphR", "type": "peripheral", "source": "M1_MLIP", "target": "C1_Elastic", "side": "right", "style_key": "dashed", "label": "共享势函数"},
+    {"id": "E08_MergeOut", "type": "bus_merge", "sources": ["A2_Barrier", "B3_Interface", "C1_Elastic"], "target": "H2_Pareto", "style_key": "solid"},
+    {"id": "E09_Split5", "type": "bus_split", "source": "H2_Pareto", "targets": ["F1", "F2", "F3", "F4", "F5"], "style_key": "solid"}
+  ],
+  "legend": {
+    "enabled": true,
+    "position": "top-left",
+    "items": [
+      {"style_key": "solid", "label": "计算流程"},
+      {"style_key": "dashed", "label": "共享势函数"}
+    ]
+  }
+}

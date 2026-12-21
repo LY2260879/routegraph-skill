@@ -1,0 +1,366 @@
+{
+  "schema_version": "routegraph.diagram.v1",
+  "canvas": [
+    960,
+    540
+  ],
+  "font": "Arial",
+  "panels": [],
+  "nodes": [
+    {
+      "id": "input",
+      "box": [
+        40,
+        130,
+        130,
+        54
+      ],
+      "z_order": 10,
+      "kind": "box",
+      "fill": "EAF2F8",
+      "text": "Input",
+      "font_size": 18,
+      "align": 2
+    },
+    {
+      "id": "branch",
+      "box": [
+        235,
+        155,
+        4,
+        4
+      ],
+      "z_order": 10,
+      "kind": "junction",
+      "fill": "243746"
+    },
+    {
+      "id": "a",
+      "box": [
+        340,
+        75,
+        140,
+        60
+      ],
+      "z_order": 10,
+      "kind": "box",
+      "fill": "EAF2F8",
+      "text": "Model A",
+      "font_size": 18,
+      "align": 2
+    },
+    {
+      "id": "b",
+      "box": [
+        340,
+        230,
+        140,
+        60
+      ],
+      "z_order": 10,
+      "kind": "box",
+      "fill": "EAF2F8",
+      "text": "Model B",
+      "font_size": 18,
+      "align": 2
+    },
+    {
+      "id": "merge",
+      "box": [
+        565,
+        155,
+        4,
+        4
+      ],
+      "z_order": 10,
+      "kind": "junction",
+      "fill": "243746"
+    },
+    {
+      "id": "output",
+      "box": [
+        710,
+        130,
+        170,
+        54
+      ],
+      "z_order": 10,
+      "kind": "box",
+      "fill": "EAF2F8",
+      "text": "Output",
+      "font_size": 18,
+      "align": 2
+    },
+    {
+      "id": "return",
+      "box": [
+        710,
+        370,
+        170,
+        54
+      ],
+      "z_order": 10,
+      "kind": "box",
+      "fill": "EAF2F8",
+      "text": "Review",
+      "font_size": 18,
+      "align": 2
+    },
+    {
+      "id": "wide-flow",
+      "kind": "block_arrow",
+      "box": [
+        350,
+        450,
+        150,
+        35
+      ],
+      "fill": "88B8CF",
+      "z_order": 5
+    },
+    {
+      "id": "decorative-ribbon",
+      "kind": "ribbon",
+      "box": [
+        530,
+        440,
+        120,
+        55
+      ],
+      "fill": "D6C4E8",
+      "z_order": 5
+    }
+  ],
+  "texts": [
+    {
+      "id": "title",
+      "text": "Branch, merge and continuous dashed return",
+      "box": [
+        35,
+        20,
+        890,
+        38
+      ],
+      "font_size": 24,
+      "bold": true,
+      "z_order": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "trunk",
+      "source": {
+        "node": "input",
+        "port": "right"
+      },
+      "target": {
+        "node": "branch",
+        "port": "left"
+      },
+      "kind": "connector",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "none"
+      }
+    },
+    {
+      "id": "branch-a",
+      "source": {
+        "node": "branch",
+        "port": "top"
+      },
+      "target": {
+        "node": "a",
+        "port": "left"
+      },
+      "kind": "polyline",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "triangle"
+      }
+    },
+    {
+      "id": "branch-b",
+      "source": {
+        "node": "branch",
+        "port": "bottom"
+      },
+      "target": {
+        "node": "b",
+        "port": "left"
+      },
+      "kind": "polyline",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "triangle"
+      }
+    },
+    {
+      "id": "merge-a",
+      "source": {
+        "node": "a",
+        "port": "right"
+      },
+      "target": {
+        "node": "merge",
+        "port": "top"
+      },
+      "kind": "polyline",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "none"
+      }
+    },
+    {
+      "id": "merge-b",
+      "source": {
+        "node": "b",
+        "port": "right"
+      },
+      "target": {
+        "node": "merge",
+        "port": "bottom"
+      },
+      "kind": "polyline",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "none"
+      }
+    },
+    {
+      "id": "result",
+      "source": {
+        "node": "merge",
+        "port": "right"
+      },
+      "target": {
+        "node": "output",
+        "port": "left"
+      },
+      "kind": "connector",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "triangle"
+      }
+    },
+    {
+      "id": "review",
+      "source": {
+        "node": "output",
+        "port": "bottom"
+      },
+      "target": {
+        "node": "return",
+        "port": "top"
+      },
+      "kind": "connector",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true
+      },
+      "style": {
+        "color": "476BA0",
+        "end": "triangle"
+      },
+      "connector_type": "elbow"
+    },
+    {
+      "id": "feedback",
+      "source": {
+        "node": "return",
+        "port": "left"
+      },
+      "target": {
+        "node": "input",
+        "port": "bottom"
+      },
+      "kind": "polyline",
+      "z_order": 5,
+      "route": {
+        "orthogonal": true,
+        "waypoints": [
+          [
+            670,
+            397
+          ],
+          [
+            670,
+            330
+          ],
+          [
+            105,
+            330
+          ]
+        ]
+      },
+      "style": {
+        "color": "7957A3",
+        "end": "triangle",
+        "dash": "dash",
+        "width": 2
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "models",
+      "members": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "crossings": [],
+  "references": [],
+  "uncertainties": [],
+  "expected_inventory": {
+    "nodes": [
+      "input",
+      "branch",
+      "a",
+      "b",
+      "merge",
+      "output",
+      "return",
+      "wide-flow",
+      "decorative-ribbon"
+    ],
+    "edges": [
+      "trunk",
+      "branch-a",
+      "branch-b",
+      "merge-a",
+      "merge-b",
+      "result",
+      "review",
+      "feedback"
+    ],
+    "texts": [
+      "title"
+    ]
+  }
+}

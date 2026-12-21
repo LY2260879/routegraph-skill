@@ -1,0 +1,147 @@
+{
+  "schema_version": "routegraph.style-presets.v1",
+  "version": "1.0.0",
+  "description": "Composable visual style presets assembled strictly by referencing IDs from the 12 independent Design Resource Libraries.",
+  "presets": [
+    {
+      "id": "classic-monochrome",
+      "name": "Classic Monochrome",
+      "name_zh": "经典黑白学术风",
+      "category": "monochrome",
+      "summary": "纯黑白锐角矩形与统一 1.5 pt 线框及 Stealth 箭头，完全继承 RouteGraph v1.2.0 期刊黑白基线。",
+      "recommended_for": ["期刊黑白投稿", "学位论文插图", "严谨方法学基线"],
+      "resources": {
+        "color": "color-classic-bw",
+        "shape": "shape-sharp-rect",
+        "arrow": "arrow-stealth-15pt",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-academic-standard",
+        "container": "container-none",
+        "spacing": "spacing-academic-standard",
+        "marker": "marker-none",
+        "annotation": "annot-academic-standard",
+        "canvas": "canvas-compact-auto"
+      }
+    },
+    {
+      "id": "modern-monochrome",
+      "name": "Modern Minimal Monochrome",
+      "name_zh": "现代黑白极简风",
+      "category": "monochrome",
+      "summary": "微圆角矩形、深炭灰 1.5 pt 规范线框、浅灰起止区分与清爽留白，适合现代黑白科研汇报。",
+      "recommended_for": ["现代黑白科研汇报", "清爽方法总览", "打印友好 PPT"],
+      "resources": {
+        "color": "color-modern-charcoal",
+        "shape": "shape-rounded-subtle",
+        "arrow": "arrow-stealth-compact",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-presentation-crisp",
+        "container": "container-tinted-soft",
+        "spacing": "spacing-academic-standard",
+        "marker": "marker-none",
+        "annotation": "annot-academic-standard",
+        "canvas": "canvas-compact-auto"
+      }
+    },
+    {
+      "id": "grayscale-hierarchy",
+      "name": "Grayscale Hierarchy",
+      "name_zh": "多级灰度层次风",
+      "category": "grayscale",
+      "summary": "三阶灰度底色梯度 + 左侧深灰强调条 + 阶段序号标 + 深灰标题带容器，零彩色构建强层次感。",
+      "recommended_for": ["复杂多阶段流程", "基金申报书灰度印刷", "核心步骤突出"],
+      "resources": {
+        "color": "color-grayscale-tiers",
+        "shape": "shape-accent-left",
+        "arrow": "arrow-stealth-compact",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-presentation-crisp",
+        "container": "container-header-banner",
+        "spacing": "spacing-academic-standard",
+        "marker": "marker-badge-01",
+        "annotation": "annot-academic-standard",
+        "canvas": "canvas-compact-auto"
+      }
+    },
+    {
+      "id": "minimal-outline",
+      "name": "Minimal Hairline Outline",
+      "name_zh": "极简细线风",
+      "category": "monochrome",
+      "summary": "轻灰中性配色、胶囊起止符、极简开口/三角箭头与舒展留白，去除传统粗重感同时保留 1.5 pt 规范线宽（支持显式细线覆盖）。",
+      "recommended_for": ["极简学术汇报", "高信息密度流程图", "迭代闭环图"],
+      "resources": {
+        "color": "color-slate-minimal",
+        "shape": "shape-pill-endpoints",
+        "arrow": "arrow-open-15pt",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-presentation-crisp",
+        "container": "container-dashed-frame",
+        "spacing": "spacing-airy-presentation",
+        "marker": "marker-none",
+        "annotation": "annot-subtle-dotted-divider",
+        "canvas": "canvas-compact-auto"
+      }
+    },
+    {
+      "id": "visio-modular",
+      "name": "Visio-inspired Modular",
+      "name_zh": "Visio 风格模块化黑白风",
+      "category": "visio-monochrome",
+      "summary": "组合 Visio 顶部标题带卡片 + 虚线分区容器 + 阶段徽标 + 经典实心三角/燕尾箭头，兼具 Visio 工业级秩序与科研严谨性。",
+      "recommended_for": ["Visio 风格科研汇报", "多模块嵌套架构", "阶段化方法学对比"],
+      "resources": {
+        "color": "color-modern-charcoal",
+        "shape": "shape-header-band",
+        "arrow": "arrow-triangle-15pt",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-presentation-crisp",
+        "container": "container-dashed-frame",
+        "spacing": "spacing-academic-standard",
+        "marker": "marker-badge-stage",
+        "annotation": "annot-academic-standard",
+        "canvas": "canvas-compact-auto"
+      }
+    },
+    {
+      "id": "academic-blue-accent",
+      "name": "Academic Blue Accent",
+      "name_zh": "学术蓝灰点缀风",
+      "category": "low-saturation-accent",
+      "summary": "60-30-10 低饱和石板蓝配色 + 左侧强调条卡片 + 顶部蓝灰分区带 + 序号胶囊，兼顾汇报表现力与黑白打印可读性。",
+      "recommended_for": ["科研组会与答辩 PPT", "大气/环境/工程类技术路线", "方法学亮点突出"],
+      "resources": {
+        "color": "color-academic-blue",
+        "shape": "shape-accent-left",
+        "arrow": "arrow-stealth-compact",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-presentation-crisp",
+        "container": "container-header-banner",
+        "spacing": "spacing-academic-standard",
+        "marker": "marker-badge-01",
+        "annotation": "annot-academic-standard",
+        "canvas": "canvas-compact-auto"
+      }
+    },
+    {
+      "id": "academic-green-accent",
+      "name": "Academic Green Accent",
+      "name_zh": "学术青绿点缀风",
+      "category": "low-saturation-accent",
+      "summary": "60-30-10 低饱和森青绿配色 + 左侧强调条卡片 + 顶部青绿分区带 + 阶段标识，沉稳雅致且色盲友好。",
+      "recommended_for": ["生态/环境/地学/生命科学汇报", "多阶段研究框架", "基金答辩展示"],
+      "resources": {
+        "color": "color-academic-green",
+        "shape": "shape-accent-left",
+        "arrow": "arrow-stealth-compact",
+        "connector": "conn-orthogonal-native",
+        "typography": "typo-presentation-crisp",
+        "container": "container-header-banner",
+        "spacing": "spacing-academic-standard",
+        "marker": "marker-badge-01",
+        "annotation": "annot-academic-standard",
+        "canvas": "canvas-compact-auto"
+      }
+    }
+  ]
+}

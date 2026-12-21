@@ -1,6 +1,6 @@
 ---
 name: routegraph
-description: Generate editable PowerPoint technical route diagrams and reconstruct scientific instrument figures using native shapes through PowerShell and PowerPoint COM. Use for research workflows, paper schematics, exploded views, and reference-based instrument illustrations where topology, component structure and editability matter. Instrument reconstruction supports semantic scenes, cylinders, hollow cylinders, cuboids and detailed panels; photo interpretation remains an Agent review task.
+description: Reconstruct scientific figures and technical routes as editable native PowerPoint objects through PowerShell COM. Supports reference-based drawing, reliable arrows, stable-ID local repairs, sequential element construction and optional multi-cursor swarm presentations when requested.
 ---
 
 # RouteGraph
@@ -10,6 +10,42 @@ description: Generate editable PowerPoint technical route diagrams and reconstru
 Create editable PowerPoint technical route diagrams, not flattened screenshots. Prefer PowerShell + PowerPoint COM scripts that draw native PPT shapes, text boxes, connectors, and grouped visual structure so the user can refine the result in PowerPoint.
 
 RouteGraph optimizes for correct scientific and workflow logic first. Visual polish is secondary to arrow topology, readable layout, stable text, and editability.
+
+## Unified Scientific Design Principles & Three Task Modes
+
+Before selecting templates, shapes, or colors, always apply three core principles (see `docs/routegraph_scientific_design_language.md`, `docs/routegraph_semantic_shape_selection_guide.md`, and `docs/routegraph_black_white_roadmap_design_guide.md`):
+
+1. **Scientific Logic First**: Preserve exact data sources, task hierarchy, model/algorithm roles, arrow directions, branching/merging/feedback/sharing relations, and outputs. Never distort scientific logic for visual symmetry or ornament.
+2. **Minimal Sufficient Graphical Representation**: Prefer plain rectangles when they communicate clearly; do not introduce special shapes, icons, extra colors, or legends unless they carry real semantic distinction. Design library richness must stay decoupled from single-figure complexity.
+3. **Native Editability First**: Deliver 100% native PowerPoint AutoShapes, editable rich text, bound connectors (`BeginConnect`/`EndConnect`), and native groups (`pictures = 0`). Never substitute flattened bitmaps for editable diagram structure.
+4. **Classify Task Mode Explicitly**:
+   - `reference_reconstruction`: Faithful reproduction of a reference image/spec — keep original layout, shape language, and color restraint; do not inject unrequested ornaments or colors.
+   - `scientific_design`: Designing from natural-language scientific text — infer semantic structure, select the simplest appropriate template and restrained shape/style set.
+   - `style_redesign`: Restyling an existing figure/spec — guarantee 100% logical graph equivalence (same semantic node IDs & edge topology; verifiable via `design_advisor.verify_logical_equivalence`) while changing only visual resources.
+
+## Complex figures and drawing decisions
+
+Use direct reference inspection, native drawing, preview comparison and local repair as the normal reconstruction workflow. The local source-linked experience library is an optional reference for an unfamiliar technique and can be searched with `python scripts/reconstruction/experience.py "KEYWORDS"`.
+
+For multi-panel, mixed scientific figures, dense routes or local revisions, read [references/diagram_graph.md](references/diagram_graph.md). Use the existing `scene.py → render_instrument.ps1 → verify.py` chain with `routegraph.diagram.v1`. Existing instrument inputs and template calls remain supported.
+
+- Inspect the whole figure for panel types, reading order, modules, complete text blocks, legend, connections and occlusion. A figure can contain several visual types.
+- Crop and enlarge dense regions. Trace a polyline from source to target, recording ordered bends, terminal arrowheads and source pixels. Review crossings and shared trunks separately from ordinary bends. Return to the whole figure to confirm cross-panel endpoints.
+- Record each element's selected native shape or component recipe and the reason for that choice. Use `construction_steps` for dependencies and `z_order` with `occlusion` for front/back relationships. The video-informed component study under `assets/examples/complex_diagram/` demonstrates separate solid faces, editable organic contours, repeated components, gradients and a true cubic arrow.
+- Keep unresolved text and geometry in source-linked `uncertainties`. Use the current reference legend for color and line semantics, with explicit user overrides.
+- Before rendering, check inventory, full text, arrow direction, port bindings, junction degrees, crossings and layers. Review `preflight` and warnings, then inspect the PNG against full and cropped references. Code validates the Agent-authored structure and renders its geometry.
+- Revise by stable ID with evidence-based patches. Group translation moves its specified panels, nodes and text. Connected edges are recomputed from ports. Instrument geometry patches retain component grouping and update bounds and label anchors.
+
+## Professional template library & 12 independent design resource libraries
+
+For standardized, publication-ready or presentation-grade technical roadmaps, read [references/template_library.md](references/template_library.md) and [references/design_selection_guide.md](references/design_selection_guide.md). All templates and resources compile directly into `routegraph.diagram.v1` through the existing `scene.py → render_instrument.ps1 → verify.py` native COM chain without creating a second drawing engine.
+
+- **7 Layout Structure Templates (`assets/template_library/`)**: `academic-monochrome` (v1.2.0 baseline, untouched defaults), `modular-zoned`, `horizontal-chevron`, `research-swimlane`, `iterative-feedback`, `hierarchical-tree`, and `input-process-output`. Inspect via `python scripts/reconstruction/templates.py --list`.
+- **12 Independent Design Resource Libraries (`assets/design_library/`, 77 atomic resources)**: `color` (7), `shape` (17 Visio-inspired native shapes with COM-verified connection sites & safe-area sizing: `box`, `round_rect`, `parallelogram`, `cylinder`, `predefined_process`, `document`, `multi_document`, `hexagon`, `diamond`, `pill`, `merge_node`, `note`, `chevron`/`pentagon`, plus card variants), `arrow` (6), `connector` (4), `typography` (4), `container` (5), `layout` (7), `spacing` (3), `symbol` (10: 2 native OOXML notation sets + 8 native vector icons wired into `node.icon` with native PowerPoint `Group()` preserving bound connectors), `marker` (5), `annotation` (3), and `canvas` (6). All inherit verified v1.2.0 Base Design Tokens (`design_tokens.json`: `1.5 pt` borders/arrows, `0.75 pt` dashed dividers, SimHei + Times New Roman, `content_driven` sizing). Inspect via `python scripts/reconstruction/design_library.py --validate-all`.
+- **7 Composable Visual Style Presets**: `classic-monochrome`, `modern-monochrome`, `grayscale-hierarchy`, `minimal-outline`, `visio-modular`, `academic-blue-accent`, `academic-green-accent` (`python scripts/reconstruction/visual_styles.py --list`).
+- **Autonomous AI Design Advisor & Tiered Verification**: Run `python scripts/reconstruction/design_advisor.py --spec SPEC.json --scenario presentation` (or `--prompt "..."`) to detect semantic relations, classify task mode, check logical equivalence, and propose ranked `(template, visual_style, resource_overrides)` portfolios. `verify.py` emits tiered `ERROR` / `WARNING` / `INFO` diagnostics (separating legitimate container/icon/header-entry overlaps from illegal node collisions) and supports deterministic geometry-only repair suggestions (`verify_diagram.suggest_safe_geometry_patch`).
+- **Single-Resource Swapping & Composition**: Pass `--template`, `--visual-style`, and/or any independent resource flag (`--color`, `--shape`, `--arrow`, `--connector`, `--typography`, `--container`, `--spacing`, `--marker`, `--annotation`, `--canvas`) plus `--override key.path=value` to `scripts/reconstruction/route_layout.py`.
+- **Backward Compatibility**: When no template or visual style is specified, all existing Diagram Graph, Instrument Scene, and standalone `.ps1` template defaults remain unchanged.
 
 ## Instrument reconstruction mode
 
@@ -22,6 +58,19 @@ For instrument diagrams, exploded views, or instrument photographs, read [refere
 - Render previews locally, inspect them and run structural checks. Apply explicit local scene patches when needed. Ask for a screenshot only if local rendering is unavailable.
 - Routegraph owns scientific structure, parametric geometry and native COM rendering. General presentation tools may validate the resulting file; they do not need to redraw it with a second engine. See [the audited call chain](references/reconstruction_audit.md).
 - Do not claim automated OCR, photo segmentation, internal reconstruction, physical CAD accuracy, or reference fidelity beyond the available evidence.
+
+## Optional sequential and mouse-swarm presentations
+
+When requested, use `scripts/progressive_pptx.py` to build an existing native figure into a fresh PowerPoint slide. Read [references/progressive_pptx.md](references/progressive_pptx.md). The original native drawing workflow produces the source PPTX first. Each playback unit is one top-level native shape or component group, including complete text blocks and gradients.
+
+- For "逐元素叠加" or "一个个画", use `--mode progressive --batch-size 1 --duration 30`.
+- For "鼠标集群" or "多个光标一起画", use `--mode swarm --cursors 12 --duration 30`.
+- For "直接生成", use the normal renderer or `--mode instant` when copying an existing native PPTX.
+- Add `--live-only` for a live presentation without intermediate frame/GIF export. The source canvas and its aspect ratio are retained. Select a new output directory.
+- Swarm mode uses one COM worker for real native copy batches and a mouse-through overlay for animated presentation cursors. Report the actual elapsed construction time from `process.json`. Whole groups remain editable units.
+- Check the live alignment and final preview. Swarm mode establishes physical-pixel DPI awareness before creating the overlay and refreshes the slide rectangle between waves. Keep the view steady while observing a wave.
+
+The command emits `progressive.pptx`, `final.png`, `process.json` and `schedule.json`. Recorded progressive modes also emit native exported frames and `build.gif`. The final PPTX and PNG contain the figure. Cursor graphics appear in the live overlay and swarm replay.
 
 ## Workflow
 
@@ -61,7 +110,13 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ## Critical Rules
 
 - Arrow logic has highest priority. Wrong source, target, direction, missing critical arrows, or mismatched arrow style are high-severity failures.
-- Draw each logical arrow as one continuous PowerPoint shape whenever possible.
+- Draw each logical arrow as one continuous PowerPoint shape whenever possible (Minimal Sufficient Object Representation / 对象完整性规范):
+  - Every complete straight arrow MUST be ONE native PowerPoint connector bound to source/target boxes (`BeginConnect`/`EndConnect`), with shaft and arrowhead on the same object via native arrowhead attributes (`EndArrowheadStyle` etc.). Never splice a straight arrow from multiple collinear segments.
+  - When a vertical straight arrow passes through a horizontal convergence or branching bus line, DO NOT split that vertical arrow into two objects at the intersection. Keep it as one unbroken native bound straight connector (`pass_through` crossing in Diagram Graph).
+  - Prefer native PowerPoint elbow connectors (`connector_type: "elbow"`, bound with `BeginConnect`/`EndConnect`) for simple bent L/Z arrows so they follow box movement automatically. Reserve single-shape open `polyline` freeforms for multi-bend routes requiring explicit waypoints (such as outer peripheral channels), and `curve` for smooth cubic arcs.
+  - Multi-branch / convergence buses that genuinely require multiple connecting objects must maintain continuous, exact endpoint contact with zero breakpoints and zero collinear overlapping segments.
+  - Default connector and arrow line weight is unified at **`1.5 pt`** unless explicitly overridden.
+  - Native connectors follow node movement in Office automatically. Freeforms use scene recompilation, with `RG-UpdateGraphEdges` available for live polyline updates. Cubic edits use scene patches and rerendering.
   - Use `Add-LineArrow` for direct straight arrows.
   - Use `Add-ElbowArrow` for simple L-shaped or Z-shaped routes.
   - Use `Add-PolylineArrow` for controlled multi-bend routes.
@@ -94,10 +149,13 @@ Add-TextBox $slide "$Delta PM2.5 air quality" 340 213 190 22 13 $true $black
 Read only the resource needed for the task:
 
 - `references/powershell_com_conventions.md`: PowerPoint COM helper conventions, layering, colors, fonts, and coordinates.
+- `references/diagram_graph.md`: complex-figure analysis, native element selection, graph contract, mixed scenes, local patches and verified movement behavior.
 - `references/text_normalization_rules.md`: text, symbols, chemical labels, and encoding-safe notation.
 - `references/arrow_topology_review.md`: arrow review checklist and topology failure modes.
 - `references/second_pass_review.md`: screenshot-based revision process.
 - `references/prompts/structure_to_powershell.md`: guidance for converting a structure plan into PowerShell.
+- `references/template_library.md`: professional template library registry, parameter overrides, `academic-monochrome` specification, and extension contract.
+- `assets/template_library/registry.json`: central template registry (`academic-monochrome` and future template slots).
 - `assets/templates/four_panel_route_template.ps1`: starter for multi-panel technical route diagrams.
 - `assets/templates/horizontal_pipeline_template.ps1`: starter for simple horizontal pipelines.
 - `assets/templates/pm25_counterfactual_framework.ps1`: detailed PM2.5 counterfactual framework example.

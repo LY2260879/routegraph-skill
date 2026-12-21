@@ -19,10 +19,7 @@ with zipfile.ZipFile(path) as z:
     for segment in custom:
         kind=segment.tag.rsplit('}',1)[-1]
         points=[(int(p.get('x')),int(p.get('y'))) for p in segment.findall('a:pt',NS)]
-        if kind=='cubicBezTo':
-            # The existing COM helper serializes a straight segment as a degenerate
-            # cubic with all three control/end points identical. Preserve this behavior.
-            assert len(set(points))==1
+        assert kind in {'moveTo','lnTo'},f'Polyline must serialize straight segments, got {kind}'
         if kind in {'lnTo','cubicBezTo'}: endpoints.append(points[-1])
     assert endpoints==[(1270000,0),(1270000,1143000),(2413000,1143000)],endpoints
 if out.exists():raise FileExistsError(out)

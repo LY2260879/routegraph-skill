@@ -63,17 +63,17 @@ Scientific Flat will use the same geometry with solid fills and outlines; Anime 
 
 ## Repair and validation limits
 
-Patches contain the original scene SHA256, component_id, reason and a `set` mapping. They can change geometry, position, rotation, bounds, label anchor or draw order. They cannot change scientific labels, source evidence or relationship semantics. Patches do not mutate the input object or overwrite files; the CLI re-resolves native paths when output is in another folder.
+Patches contain the original scene SHA256, component_id, reason and a `set` mapping. They can change geometry, position, rotation, bounds, label text, label anchor or draw order. Source evidence and scientific relationships remain reviewed scene data. Component movement updates label and leader anchors, and parametric geometry edits recompute bounds when omitted. Annotation patches use `collection: annotations`, `id` and `set`. The CLI re-resolves native paths when output is in another folder.
 
 The verifier checks component presence, compiled bounds, canvas containment, labels, leader arrow presence, occlusion order, COM-measured text fit, native shape counts and absence of raster/SVG/OLE/media. It compares component centres and proportions with independent reference regions when supplied. A warning for drift or a leader away from its component requires review, not an invented automatic correction.
 
 `contains`/`connected_to`/`assembled_with` are currently semantic evidence, not geometric collision/contact constraints. There is no automatic segmentation, OCR, image similarity scoring, 3D inference, general layout solver or automated scientific judgement. Local repair is Agent-directed and rule-checked. Rendering plus visual inspection is mandatory for delivered artifacts.
 
-## Diagram Graph and multi-image design (deferred)
+## Diagram Graph and mixed figures
 
-Use `routegraph.diagram.v1` for nodes/ports/directed edges, routes, panels and source text. Share only IDs, source evidence, confidence, labels, units and style references with Instrument Scene. A diagram edge expresses flow; an instrument relation expresses assembly or space. Preserve the current continuous-arrow helpers as its future backend.
+Use the implemented `routegraph.diagram.v1` for nodes, ports, directed edges, routes, panels and source text. A graph edge expresses flow, and an instrument relation expresses assembly or space. Both use the same compiler entry and native renderer. Graph `instruments` can contain Instrument Scenes on a shared canvas. See [Diagram Graph](diagram_graph.md) for composition and patch details.
 
-For multi-image integration, introduce a composition manifest referencing separate diagram/instrument scenes, each source image's role, per-panel transform, and explicit component identity matches. Keep conflicts and uncertain matches visible. Do not merge unrelated components because their shapes look similar. This design adds no new recognition or rendering code in Phase 1.
+Per-panel coordinate transforms and automatic multi-image identity matching remain future work. Source roles, uncertain matches and scientific connections require Agent review.
 
 ## Migration topology
 
@@ -91,4 +91,4 @@ These are annotation leaders, not airflow or electrical process connections:
 | leader/collection_electrodes/1 | Same label | Lower electrode | Solid | Component label | High |
 | leader/collection_plate | Collection plate label | Removable plate | Solid | Component label | High |
 
-The analytic primitive gallery has no arrows. The unchanged legacy regression contains A1 straight, A2 elbow dashed, A3 multi-bend dashed and A4 true branch; its existing source/target geometry remains the regression contract.
+The analytic primitive gallery exercises component surfaces. The legacy arrow regression contains A1 straight, A2 elbow dashed, A3 multi-bend dashed and A4 true branch. Its source/target geometry remains the regression contract, while the polyline now serializes native line segments.

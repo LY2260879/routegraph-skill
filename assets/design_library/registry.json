@@ -1,0 +1,92 @@
+{
+  "schema_version": "routegraph.design-library-registry.v1",
+  "version": "1.0.0",
+  "tokens_path": "design_tokens.json",
+  "style_presets_path": "style_presets.json",
+  "libraries": [
+    {
+      "id": "color",
+      "name": "Color Library",
+      "name_zh": "配色库",
+      "responsibility": "Manage palette roles (canvas, node fill/stroke, highlight tint, container tint, accent, edge, divider, text) only; never alters layout or stroke width.",
+      "file": "color_library.json"
+    },
+    {
+      "id": "shape",
+      "name": "Shape Library",
+      "name_zh": "节点与方框形态库",
+      "responsibility": "Manage native PowerPoint node geometries (sharp box, rounded rect, pill, diamond, chevron/pentagon, accent-left card, header-band card, borderless) and emphasis ornaments; never alters research logic or colors.",
+      "file": "shape_library.json"
+    },
+    {
+      "id": "arrow",
+      "name": "Arrow Library",
+      "name_zh": "箭头样式库",
+      "responsibility": "Manage arrowhead geometry, size, dash style, bidirectional endpoints, and optional width override; inherits 1.5 pt default width from Base Design Tokens; never alters connection topology.",
+      "file": "arrow_library.json"
+    },
+    {
+      "id": "connector",
+      "name": "Connector Library",
+      "name_zh": "连接符与路由库",
+      "responsibility": "Manage orthogonal routing policies, unbroken pass-through vertical binding, native elbow preference, bus fan-in/fan-out, and feedback loop routing.",
+      "file": "connector_library.json"
+    },
+    {
+      "id": "typography",
+      "name": "Typography Library",
+      "name_zh": "字体与文字排版库",
+      "responsibility": "Manage SimHei + Times New Roman font families, font-size hierarchy, independent ZH/EN font-size overrides, paragraph spacing, and Unicode dash conventions.",
+      "file": "typography_library.json"
+    },
+    {
+      "id": "container",
+      "name": "Container Library",
+      "name_zh": "模块与容器库",
+      "responsibility": "Manage Visio-inspired background grouping containers (none, dashed frame, tinted card, top header banner, left phase strip, nested sub-zone) without breaking slide-level connector binding.",
+      "file": "container_library.json"
+    },
+    {
+      "id": "layout",
+      "name": "Layout Library",
+      "name_zh": "布局结构库",
+      "responsibility": "Index the 7 spatial layout templates in assets/template_library/ governing node placement and global topology without hardcoding visual themes.",
+      "file": "layout_library.json"
+    },
+    {
+      "id": "spacing",
+      "name": "Spacing Library",
+      "name_zh": "间距与对齐规范库",
+      "responsibility": "Manage node gaps, tier gaps, column gaps, internal text padding (cm/pt), and box sizing coordination policies inheriting v1.2.0 content-driven defaults.",
+      "file": "spacing_library.json"
+    },
+    {
+      "id": "symbol",
+      "name": "Symbol Library",
+      "name_zh": "科研符号与图标库",
+      "responsibility": "Provide standardized native scientific notation macros (subscripts/superscripts, Greek variables, operators, units) and pure vector PowerPoint mini-icons (database, model, filter, loop, target, check).",
+      "file": "symbol_library.json"
+    },
+    {
+      "id": "marker",
+      "name": "Marker Library",
+      "name_zh": "编号与阶段标识库",
+      "responsibility": "Manage optional stage/step badges (none, 01/02 numeric pill, Stage 1/2 label, circled index, Roman numeral) placed cleanly at node corners or zone headers.",
+      "file": "marker_library.json"
+    },
+    {
+      "id": "annotation",
+      "name": "Annotation Library",
+      "name_zh": "辅助标注与分隔库",
+      "responsibility": "Manage column dividers (inheriting 0.75 pt dashed token), solid/dashed semantic legend styles, edge label formatting, and callout footnotes.",
+      "file": "annotation_library.json"
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas Library",
+      "name_zh": "画布与版式库",
+      "responsibility": "Manage slide aspect presets (compact auto-fit, 16:9 widescreen presentation, journal landscape strip, vertical A4/thesis portrait, square graphical abstract) and outer margins.",
+      "file": "canvas_library.json"
+    }
+  ]
+}

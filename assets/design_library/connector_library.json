@@ -1,0 +1,73 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "connector",
+  "name": "Connector & Routing Library",
+  "name_zh": "连接符与路由库",
+  "items": [
+    {
+      "id": "conn-orthogonal-native",
+      "name": "Native Orthogonal Bound Connectors (Default)",
+      "name_zh": "原生正交绑定连接符（默认）",
+      "applicable_scenarios": ["全部标准科研路线图", "拖动自动跟随", "贯穿直线不拆分"],
+      "parameters": {
+        "routing": "orthogonal",
+        "prefer_native_connector": true,
+        "prefer_native_elbow": true,
+        "preserve_passthrough_straight": true,
+        "forbid_split_straight_arrows": true,
+        "bus_ratio": "$tokens.spacing.bus_ratio"
+      },
+      "adjustable_parameters": ["layout.bus_ratio", "layout.outer_channel_gap"],
+      "constraints": "Enforces unbroken pass-through straight connectors, native elbow binding, and zero collinear overlap."
+    },
+    {
+      "id": "conn-bus-converge-fanout",
+      "name": "Bus Convergence & Fan-out Routing",
+      "name_zh": "总线多路汇聚与分发路由",
+      "applicable_scenarios": ["多源数据汇聚入核心模型", "单枢纽向多维产出分发", "层次树分支"],
+      "parameters": {
+        "routing": "orthogonal",
+        "prefer_native_connector": true,
+        "prefer_native_elbow": true,
+        "preserve_passthrough_straight": true,
+        "forbid_split_straight_arrows": true,
+        "bus_ratio": 0.5
+      },
+      "adjustable_parameters": ["layout.bus_ratio"],
+      "constraints": "Aligned center path stays a single unbroken bound connector; side branches join cleanly via U-collector."
+    },
+    {
+      "id": "conn-peripheral-feedback",
+      "name": "Peripheral Outer-Channel Feedback Routing",
+      "name_zh": "外围通道回环与跨层反馈路由",
+      "applicable_scenarios": ["跨层模型共享（虚线外绕）", "迭代优化闭环反馈", "多通道零交叉外绕"],
+      "parameters": {
+        "routing": "orthogonal",
+        "prefer_native_connector": true,
+        "prefer_native_elbow": true,
+        "preserve_passthrough_straight": true,
+        "forbid_split_straight_arrows": true,
+        "outer_channel_gap": "$tokens.spacing.outer_channel_gap_pt",
+        "outer_channel_spacing": "$tokens.spacing.outer_channel_spacing_pt"
+      },
+      "adjustable_parameters": ["layout.outer_channel_gap", "layout.outer_channel_spacing"],
+      "constraints": "Assigns dedicated non-crossing outer lanes and distinct fractional ports when multiple channels share a source side."
+    },
+    {
+      "id": "conn-stage-block-arrow",
+      "name": "Macro Inter-Stage Block Connector",
+      "name_zh": "宏观阶段宽箭头衔接",
+      "applicable_scenarios": ["输入-处理-输出三栏切换", "大阶段区块之间的强导向"],
+      "parameters": {
+        "routing": "orthogonal",
+        "prefer_native_connector": true,
+        "prefer_native_elbow": true,
+        "preserve_passthrough_straight": true,
+        "forbid_split_straight_arrows": true,
+        "use_stage_block_arrow": true
+      },
+      "adjustable_parameters": ["layout.column_gap"],
+      "constraints": "Uses native msoShapeRightArrow (33) only between macro stage zones; inner step edges remain native connectors."
+    }
+  ]
+}

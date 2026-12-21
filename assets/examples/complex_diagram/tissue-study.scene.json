@@ -1,0 +1,1103 @@
+{
+  "schema_version": "routegraph.diagram.v1",
+  "canvas": [
+    960,
+    600
+  ],
+  "font": "Arial",
+  "references": [
+    {
+      "id": "tutorial",
+      "url": "https://www.bilibili.com/video/BV1p96KYaE2t/",
+      "kind": "video_component_study",
+      "time_range_seconds": [
+        5,
+        195
+      ]
+    }
+  ],
+  "panels": [],
+  "nodes": [
+    {
+      "id": "front-stratum",
+      "box": [
+        120,
+        270,
+        590,
+        210
+      ],
+      "kind": "freeform",
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            0.05
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            1
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0,
+            0.65
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "B49D6B",
+      "stroke": "4E574F",
+      "z_order": 1,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "side-stratum",
+      "box": [
+        710,
+        190,
+        150,
+        290
+      ],
+      "kind": "freeform",
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.3
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0,
+            1
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "86765B",
+      "stroke": "4E574F",
+      "z_order": 2,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "top-surface",
+      "box": [
+        120,
+        120,
+        740,
+        260
+      ],
+      "kind": "freeform",
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.48
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.2,
+            0
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            0.12
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.8,
+            1
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "F0EBD3",
+      "stroke": "4E574F",
+      "z_order": 3,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "green-region",
+      "box": [
+        120,
+        120,
+        390,
+        220
+      ],
+      "kind": "freeform",
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.6
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.2,
+            0
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            0.05
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.87,
+            0.32
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.65,
+            0.46
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.5,
+            0.8
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.2,
+            1
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "B4C79B",
+      "stroke": "4E574F",
+      "z_order": 4,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "channel",
+      "box": [
+        280,
+        170,
+        340,
+        180
+      ],
+      "kind": "freeform",
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.8
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.17,
+            0.63
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.25,
+            0.3
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.5,
+            0.24
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.67,
+            0.1
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.96,
+            0.16
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.7,
+            0.3
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.52,
+            0.4
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.37,
+            0.46
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.24,
+            0.85
+          ]
+        },
+        {
+          "command": "line",
+          "point": [
+            0.1,
+            1
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "BDCEE6",
+      "stroke": "4E574F",
+      "z_order": 5,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "cell-0",
+      "kind": "freeform",
+      "box": [
+        225,
+        205,
+        48,
+        35
+      ],
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.05,
+            0.1
+          ],
+          "control2": [
+            0.3,
+            0.05
+          ],
+          "point": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.8,
+            0.05
+          ],
+          "control2": [
+            0.95,
+            0.1
+          ],
+          "point": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.96,
+            0.9
+          ],
+          "control2": [
+            0.7,
+            0.95
+          ],
+          "point": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.2,
+            0.95
+          ],
+          "control2": [
+            0.02,
+            0.9
+          ],
+          "point": [
+            0,
+            0.5
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "D76B88",
+      "stroke": "925064",
+      "z_order": 8,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "nucleus-0",
+      "kind": "ellipse",
+      "box": [
+        234,
+        214,
+        15,
+        14
+      ],
+      "fill": "B55275",
+      "z_order": 9
+    },
+    {
+      "id": "cell-1",
+      "kind": "freeform",
+      "box": [
+        420,
+        240,
+        48,
+        35
+      ],
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.05,
+            0.1
+          ],
+          "control2": [
+            0.3,
+            0.05
+          ],
+          "point": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.8,
+            0.05
+          ],
+          "control2": [
+            0.95,
+            0.1
+          ],
+          "point": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.96,
+            0.9
+          ],
+          "control2": [
+            0.7,
+            0.95
+          ],
+          "point": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.2,
+            0.95
+          ],
+          "control2": [
+            0.02,
+            0.9
+          ],
+          "point": [
+            0,
+            0.5
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "D76B88",
+      "stroke": "925064",
+      "z_order": 8,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "nucleus-1",
+      "kind": "ellipse",
+      "box": [
+        429,
+        249,
+        15,
+        14
+      ],
+      "fill": "B55275",
+      "z_order": 9
+    },
+    {
+      "id": "cell-2",
+      "kind": "freeform",
+      "box": [
+        575,
+        245,
+        48,
+        35
+      ],
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.05,
+            0.1
+          ],
+          "control2": [
+            0.3,
+            0.05
+          ],
+          "point": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.8,
+            0.05
+          ],
+          "control2": [
+            0.95,
+            0.1
+          ],
+          "point": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.96,
+            0.9
+          ],
+          "control2": [
+            0.7,
+            0.95
+          ],
+          "point": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.2,
+            0.95
+          ],
+          "control2": [
+            0.02,
+            0.9
+          ],
+          "point": [
+            0,
+            0.5
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "D76B88",
+      "stroke": "925064",
+      "z_order": 8,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "nucleus-2",
+      "kind": "ellipse",
+      "box": [
+        584,
+        254,
+        15,
+        14
+      ],
+      "fill": "B55275",
+      "z_order": 9
+    },
+    {
+      "id": "cell-3",
+      "kind": "freeform",
+      "box": [
+        665,
+        275,
+        48,
+        35
+      ],
+      "path": [
+        {
+          "command": "move",
+          "point": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.05,
+            0.1
+          ],
+          "control2": [
+            0.3,
+            0.05
+          ],
+          "point": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.8,
+            0.05
+          ],
+          "control2": [
+            0.95,
+            0.1
+          ],
+          "point": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.96,
+            0.9
+          ],
+          "control2": [
+            0.7,
+            0.95
+          ],
+          "point": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "command": "cubic",
+          "control1": [
+            0.2,
+            0.95
+          ],
+          "control2": [
+            0.02,
+            0.9
+          ],
+          "point": [
+            0,
+            0.5
+          ]
+        }
+      ],
+      "closed": true,
+      "fill": "D76B88",
+      "stroke": "925064",
+      "z_order": 8,
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      }
+    },
+    {
+      "id": "nucleus-3",
+      "kind": "ellipse",
+      "box": [
+        674,
+        284,
+        15,
+        14
+      ],
+      "fill": "B55275",
+      "z_order": 9
+    },
+    {
+      "id": "particle-0",
+      "kind": "ellipse",
+      "box": [
+        360,
+        200,
+        22,
+        22
+      ],
+      "gradient": [
+        "EAF4FF",
+        "6893C4"
+      ],
+      "fill": "92B7DB",
+      "stroke": "6B85AE",
+      "z_order": 10
+    },
+    {
+      "id": "particle-1",
+      "kind": "ellipse",
+      "box": [
+        520,
+        210,
+        22,
+        22
+      ],
+      "gradient": [
+        "EAF4FF",
+        "6893C4"
+      ],
+      "fill": "92B7DB",
+      "stroke": "6B85AE",
+      "z_order": 10
+    },
+    {
+      "id": "particle-2",
+      "kind": "ellipse",
+      "box": [
+        700,
+        200,
+        22,
+        22
+      ],
+      "gradient": [
+        "EAF4FF",
+        "6893C4"
+      ],
+      "fill": "92B7DB",
+      "stroke": "6B85AE",
+      "z_order": 10
+    }
+  ],
+  "texts": [
+    {
+      "id": "title",
+      "text": "Native element study from the PPT drawing tutorial",
+      "box": [
+        45,
+        28,
+        870,
+        42
+      ],
+      "font_size": 25,
+      "bold": true,
+      "z_order": 20
+    },
+    {
+      "id": "caption",
+      "text": "Layered surfaces, editable organic contours, repeated components and a curved arrow",
+      "box": [
+        45,
+        520,
+        870,
+        35
+      ],
+      "font_size": 16,
+      "z_order": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "curved-route",
+      "kind": "curve",
+      "source": {
+        "node": "particle-0",
+        "port": "bottom"
+      },
+      "target": {
+        "node": "cell-1",
+        "port": "left"
+      },
+      "route": {
+        "controls": [
+          [
+            385,
+            265
+          ],
+          [
+            410,
+            270
+          ]
+        ]
+      },
+      "style": {
+        "color": "345677",
+        "width": 2
+      },
+      "z_order": 7
+    }
+  ],
+  "groups": [
+    {
+      "id": "cell-unit-0",
+      "members": [
+        "cell-0",
+        "nucleus-0"
+      ]
+    },
+    {
+      "id": "cell-unit-1",
+      "members": [
+        "cell-1",
+        "nucleus-1"
+      ]
+    },
+    {
+      "id": "cell-unit-2",
+      "members": [
+        "cell-2",
+        "nucleus-2"
+      ]
+    },
+    {
+      "id": "cell-unit-3",
+      "members": [
+        "cell-3",
+        "nucleus-3"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      },
+      "question": "This component study demonstrates the observed drawing method. Biological identities, scientific relations and exact Nature figure fidelity are unverified."
+    }
+  ],
+  "construction_steps": [
+    {
+      "id": "base",
+      "targets": [
+        "front-stratum",
+        "side-stratum"
+      ],
+      "operation": "closed_native_freeforms",
+      "reason": "Separate front and side surfaces allow independent fill and depth edits",
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      },
+      "experience_lesson": "bilibili-bv1p96kyae2t/separate-visible-faces"
+    },
+    {
+      "id": "surface",
+      "targets": [
+        "top-surface",
+        "green-region",
+        "channel"
+      ],
+      "operation": "closed_native_freeforms",
+      "depends_on": [
+        "base"
+      ],
+      "reason": "Visible top regions and channel overlap the solid base",
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      },
+      "experience_lesson": "bilibili-bv1p96kyae2t/separate-visible-faces"
+    },
+    {
+      "id": "cells",
+      "targets": [
+        "cell-0",
+        "nucleus-0",
+        "cell-1",
+        "nucleus-1",
+        "cell-2",
+        "nucleus-2",
+        "cell-3",
+        "nucleus-3"
+      ],
+      "operation": "duplicate_composite_components",
+      "depends_on": [
+        "surface"
+      ],
+      "reason": "One cubic contour and an ellipse form each editable cell unit",
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      },
+      "experience_lesson": "bilibili-bv1p96kyae2t/prototype-and-repeat"
+    },
+    {
+      "id": "particles",
+      "targets": [
+        "particle-0",
+        "particle-1",
+        "particle-2"
+      ],
+      "operation": "native_ellipse_gradient",
+      "depends_on": [
+        "cells"
+      ],
+      "reason": "Small round objects use ellipses with editable gradient shading",
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      },
+      "experience_lesson": "bilibili-bv1p96kyae2t/prototype-and-repeat"
+    },
+    {
+      "id": "flow",
+      "targets": [
+        "curved-route"
+      ],
+      "operation": "native_open_cubic_with_endpoint_arrow",
+      "depends_on": [
+        "particles"
+      ],
+      "reason": "The smooth flow uses real cubic controls with a native endpoint arrow",
+      "source_region": {
+        "reference": "tutorial",
+        "pixels": [
+          90,
+          80,
+          460,
+          235
+        ]
+      },
+      "experience_lesson": "bilibili-bv1p96kyae2t/curved-flow"
+    },
+    {
+      "id": "labels",
+      "targets": [
+        "title",
+        "caption"
+      ],
+      "operation": "editable_text",
+      "depends_on": [
+        "flow"
+      ],
+      "reason": "Describe the illustrative component study",
+      "experience_lesson": "bilibili-bv1p96kyae2t/labels-after-geometry"
+    }
+  ],
+  "occlusion": [
+    {
+      "front": "top-surface",
+      "back": "front-stratum"
+    },
+    {
+      "front": "channel",
+      "back": "top-surface"
+    },
+    {
+      "front": "cell-1",
+      "back": "channel"
+    }
+  ],
+  "expected_inventory": {
+    "nodes": [
+      "front-stratum",
+      "side-stratum",
+      "top-surface",
+      "green-region",
+      "channel",
+      "cell-0",
+      "nucleus-0",
+      "cell-1",
+      "nucleus-1",
+      "cell-2",
+      "nucleus-2",
+      "cell-3",
+      "nucleus-3",
+      "particle-0",
+      "particle-1",
+      "particle-2"
+    ],
+    "edges": [
+      "curved-route"
+    ],
+    "texts": [
+      "title",
+      "caption"
+    ]
+  }
+}

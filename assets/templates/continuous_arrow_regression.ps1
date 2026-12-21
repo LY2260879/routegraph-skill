@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$OutputPath = (Join-Path ([Environment]::GetFolderPath("Desktop")) "RouteGraph_continuous_arrow_regression.pptx")
 )
 
@@ -14,7 +14,7 @@ function Add-Label($slide, $text, $x, $y, $w, $h, $size = 15, $bold = $false) {
     $box.TextFrame.TextRange.Text = $text
     $box.TextFrame.TextRange.Font.Name = "Arial"
     $box.TextFrame.TextRange.Font.Size = $size
-    $box.TextFrame.TextRange.Font.Bold = $bold
+    $box.TextFrame.TextRange.Font.Bold = ([int][bool]$bold) * -1
     $box.TextFrame.MarginLeft = 0
     $box.TextFrame.MarginRight = 0
     $box.TextFrame.MarginTop = 0
@@ -30,7 +30,7 @@ function Add-TestBox($slide, $text, $x, $y, $w, $h, $fillColor, $lineColor) {
     $shape.TextFrame.TextRange.Text = $text
     $shape.TextFrame.TextRange.Font.Name = "Arial"
     $shape.TextFrame.TextRange.Font.Size = 13
-    $shape.TextFrame.TextRange.Font.Bold = $true
+    $shape.TextFrame.TextRange.Font.Bold = -1
     $shape.TextFrame.TextRange.ParagraphFormat.Alignment = 2
     $shape.TextFrame.VerticalAnchor = 3
     return $shape
@@ -73,9 +73,9 @@ function Add-ElbowArrow($slide, $x1, $y1, $x2, $y2, $color, $dash = $false, $wei
 function Add-PolylineArrow($slide, $points, $color, $dash = $false, $weight = 1.2) {
     if ($points.Count -lt 2) { throw "Add-PolylineArrow needs at least two points." }
 
-    $builder = $slide.Shapes.BuildFreeform(1, [single]$points[0][0], [single]$points[0][1])
+    $builder = $slide.Shapes.BuildFreeform(0, [single]$points[0][0], [single]$points[0][1])
     for ($i = 1; $i -lt $points.Count; $i++) {
-        $builder.AddNodes(1, 1, [single]$points[$i][0], [single]$points[$i][1])
+        $builder.AddNodes(0, 0, [single]$points[$i][0], [single]$points[$i][1])
     }
 
     $shape = $builder.ConvertToShape()
@@ -96,7 +96,7 @@ $slide = $null
 
 try {
     $ppt = New-Object -ComObject PowerPoint.Application
-    $ppt.Visible = $true
+    $ppt.Visible = -1
     $presentation = $ppt.Presentations.Add()
     $presentation.PageSetup.SlideWidth = 960
     $presentation.PageSetup.SlideHeight = 540

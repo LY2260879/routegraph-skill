@@ -1,0 +1,45 @@
+{
+  "source_scene_sha256": "d96967e8c5146aefde9f58b7efcee27ca3d79970d33cf6623add96332349f30f",
+  "changes": [
+    {
+      "collection": "groups",
+      "id": "models",
+      "translate": [
+        15,
+        10
+      ],
+      "reason": "Move both model nodes while preserving branch and merge topology"
+    },
+    {
+      "collection": "edges",
+      "id": "feedback",
+      "set": {
+        "style": {
+          "color": "7957A3",
+          "width": 2,
+          "dash": "dash",
+          "begin": "diamond",
+          "end": "open"
+        },
+        "route": {
+          "orthogonal": true,
+          "waypoints": [
+            [
+              660,
+              397
+            ],
+            [
+              660,
+              340
+            ],
+            [
+              105,
+              340
+            ]
+          ]
+        }
+      },
+      "reason": "Verify endpoint style and bend edits on a continuous dashed route"
+    }
+  ]
+}

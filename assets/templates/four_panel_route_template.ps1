@@ -12,7 +12,7 @@ function Add-TextBox($slide, $text, $x, $y, $w, $h, $fontSize = 14, $bold = $fal
     $box.TextFrame.TextRange.Text = $text
     $box.TextFrame.TextRange.Font.Name = "Arial"
     $box.TextFrame.TextRange.Font.Size = $fontSize
-    $box.TextFrame.TextRange.Font.Bold = $bold
+    $box.TextFrame.TextRange.Font.Bold = ([int][bool]$bold) * -1
     if ($color -ne $null) { $box.TextFrame.TextRange.Font.Color.RGB = $color }
     $box.TextFrame.MarginLeft = 0
     $box.TextFrame.MarginRight = 0
@@ -30,7 +30,7 @@ function Add-Box($slide, $text, $x, $y, $w, $h, $fillColor, $lineColor, $fontSiz
     $shape.TextFrame.TextRange.Text = $text
     $shape.TextFrame.TextRange.Font.Name = "Arial"
     $shape.TextFrame.TextRange.Font.Size = $fontSize
-    $shape.TextFrame.TextRange.Font.Bold = $bold
+    $shape.TextFrame.TextRange.Font.Bold = ([int][bool]$bold) * -1
     $shape.TextFrame.TextRange.ParagraphFormat.Alignment = 2
     if ($fontColor -ne $null) {
         $shape.TextFrame.TextRange.Font.Color.RGB = $fontColor
@@ -83,9 +83,9 @@ function Add-ElbowArrow($slide, $x1, $y1, $x2, $y2, $color, $dash = $false, $wei
 function Add-PolylineArrow($slide, $points, $color, $dash = $false, $weight = 1.2) {
     if ($points.Count -lt 2) { throw "Add-PolylineArrow needs at least two points." }
 
-    $builder = $slide.Shapes.BuildFreeform(1, [single]$points[0][0], [single]$points[0][1])
+    $builder = $slide.Shapes.BuildFreeform(0, [single]$points[0][0], [single]$points[0][1])
     for ($i = 1; $i -lt $points.Count; $i++) {
-        $builder.AddNodes(1, 1, [single]$points[$i][0], [single]$points[$i][1])
+        $builder.AddNodes(0, 0, [single]$points[$i][0], [single]$points[$i][1])
     }
 
     $shape = $builder.ConvertToShape()
@@ -101,7 +101,7 @@ function Add-PolylineArrow($slide, $points, $color, $dash = $false, $weight = 1.
 }
 
 $ppt = New-Object -ComObject PowerPoint.Application
-$ppt.Visible = $true
+$ppt.Visible = -1
 
 $presentation = $ppt.Presentations.Add()
 $presentation.PageSetup.SlideWidth = 1000

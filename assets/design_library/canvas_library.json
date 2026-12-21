@@ -1,0 +1,98 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "canvas",
+  "name": "Canvas & Page Preset Library",
+  "name_zh": "画布与版式库",
+  "items": [
+    {
+      "id": "canvas-compact-auto",
+      "name": "Content-Driven Compact Auto Canvas (Default)",
+      "name_zh": "内容驱动紧凑自适应画布（默认）",
+      "applicable_scenarios": ["论文插图导出", "无无效外围留白的高质量 PNG/PPTX"],
+      "parameters": {
+        "width": "$tokens.canvas.width_pt",
+        "height": "$tokens.canvas.height_pt",
+        "compact_canvas": true,
+        "canvas_padding_x": "$tokens.sizing.canvas_padding_x_pt",
+        "canvas_padding_y": "$tokens.sizing.canvas_padding_y_pt"
+      },
+      "adjustable_parameters": ["sizing.canvas_padding_x", "sizing.canvas_padding_y"],
+      "constraints": "Shrinks slide cleanly around content bounds with verified 36 pt X / 26 pt Y breathing margin."
+    },
+    {
+      "id": "canvas-slide-16x9",
+      "name": "Widescreen 16:9 Presentation Slide (1280x720)",
+      "name_zh": "16:9 宽屏科研汇报画布",
+      "applicable_scenarios": ["PPT 答辩与组会汇报", "横向阶段递进与三栏架构"],
+      "parameters": {
+        "width": 1280,
+        "height": 720,
+        "compact_canvas": false,
+        "canvas_padding_x": 40.0,
+        "canvas_padding_y": 28.0
+      },
+      "adjustable_parameters": ["canvas.width", "canvas.height"],
+      "constraints": "Fixed 16:9 slide dimensions (auto-expands only if content overflows)."
+    },
+    {
+      "id": "canvas-journal-landscape",
+      "name": "Journal Landscape Graphical Abstract (2.2:1)",
+      "name_zh": "期刊横向摘要版式",
+      "applicable_scenarios": ["Elsevier / Nature 横向方法流程图", "期刊双栏跨栏插图"],
+      "parameters": {
+        "width": 1200,
+        "height": 540,
+        "compact_canvas": false,
+        "canvas_padding_x": 32.0,
+        "canvas_padding_y": 24.0
+      },
+      "adjustable_parameters": ["canvas.width", "canvas.height"],
+      "constraints": "Fixed 2.2:1 landscape frame optimized for wide horizontal reading flow."
+    },
+    {
+      "id": "canvas-thesis-portrait",
+      "name": "Thesis Portrait A4-Ratio Canvas",
+      "name_zh": "学位论文纵向版式",
+      "applicable_scenarios": ["硕博学位论文纵向技术路线图", "基金申请书纵向全页图"],
+      "parameters": {
+        "width": 840,
+        "height": 1120,
+        "compact_canvas": false,
+        "canvas_padding_x": 36.0,
+        "canvas_padding_y": 30.0
+      },
+      "adjustable_parameters": ["canvas.width", "canvas.height"],
+      "constraints": "Fixed portrait canvas ideal for tall multi-tier vertical roadmaps."
+    },
+    {
+      "id": "canvas-slide-4x3",
+      "name": "Classic 4:3 Slide Canvas (960x720)",
+      "name_zh": "4:3 报告幻灯片画布",
+      "applicable_scenarios": ["传统 4:3 学术报告", "近方形双栏对比图"],
+      "parameters": {
+        "width": 960,
+        "height": 720,
+        "compact_canvas": false,
+        "canvas_padding_x": 36.0,
+        "canvas_padding_y": 26.0
+      },
+      "adjustable_parameters": ["canvas.width", "canvas.height"],
+      "constraints": "Fixed balanced 4:3 slide frame."
+    },
+    {
+      "id": "canvas-a4-landscape",
+      "name": "A4 Landscape Print Canvas (842x595)",
+      "name_zh": "A4 横版插图画布",
+      "applicable_scenarios": ["A4 横向技术路线插图", "基金标书横版附图"],
+      "parameters": {
+        "width": 842,
+        "height": 595,
+        "compact_canvas": false,
+        "canvas_padding_x": 32.0,
+        "canvas_padding_y": 24.0
+      },
+      "adjustable_parameters": ["canvas.width", "canvas.height"],
+      "constraints": "Fixed ISO A4 landscape dimensions in pt."
+    }
+  ]
+}

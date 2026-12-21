@@ -1,0 +1,116 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "typography",
+  "name": "Typography Library",
+  "name_zh": "字体与文字排版库",
+  "items": [
+    {
+      "id": "typo-academic-standard",
+      "name": "Academic SimHei + Times New Roman (Baseline)",
+      "name_zh": "标准学术混排（黑体 + Times New Roman）",
+      "applicable_scenarios": ["论文插图", "基金申报书", "RouteGraph v1.2.0 默认排版"],
+      "parameters": {
+        "east_asian_font": "$tokens.typography.east_asian_font",
+        "east_asian_font_aliases": "$tokens.typography.east_asian_font_aliases",
+        "latin_font": "$tokens.typography.latin_font",
+        "bold": false,
+        "italic": false,
+        "align": 2,
+        "vertical_align": "middle",
+        "paragraph_space_before": "$tokens.typography.paragraph_space_before_pt",
+        "dash_convention": "$tokens.typography.dash_convention",
+        "font_sizes": "$tokens.typography.font_sizes_pt"
+      },
+      "adjustable_parameters": ["typography.font_sizes.*", "typography.font_size_zh", "typography.font_size_en", "typography.paragraph_space_before"],
+      "constraints": "Enforces SimHei + Times New Roman, ASCII hyphen (U+002D) for ranges/compounds, and math minus (U+2212) for formulas."
+    },
+    {
+      "id": "typo-presentation-crisp",
+      "name": "Presentation Crisp Hierarchy",
+      "name_zh": "汇报清晰层级排版",
+      "applicable_scenarios": ["16:9 PPT 远距离投影汇报", "主副标题对比更鲜明"],
+      "parameters": {
+        "east_asian_font": "$tokens.typography.east_asian_font",
+        "east_asian_font_aliases": "$tokens.typography.east_asian_font_aliases",
+        "latin_font": "$tokens.typography.latin_font",
+        "bold": false,
+        "italic": false,
+        "align": 2,
+        "vertical_align": "middle",
+        "paragraph_space_before": 3.5,
+        "dash_convention": "$tokens.typography.dash_convention",
+        "font_sizes": {
+          "title": 21,
+          "column_header": 17,
+          "column_footer": 13.5,
+          "tier1": 17,
+          "hub": 17,
+          "node_title": 15.5,
+          "node_subtitle": 13,
+          "output": 15.5,
+          "edge_label": 13.5,
+          "peripheral_label": 14,
+          "legend": 14,
+          "zone_header": 14,
+          "stage_badge": 11
+        }
+      },
+      "adjustable_parameters": ["typography.font_sizes.*", "typography.paragraph_space_before"],
+      "constraints": "Preserves SimHei + Times New Roman and Unicode dash rules; widens title/subtitle contrast for slides."
+    },
+    {
+      "id": "typo-compact-dense",
+      "name": "Compact Formula-Dense Typography",
+      "name_zh": "高密度公式紧凑排版",
+      "applicable_scenarios": ["多参数/多公式对比图", "复杂 6+ 层级多模块图"],
+      "parameters": {
+        "east_asian_font": "$tokens.typography.east_asian_font",
+        "east_asian_font_aliases": "$tokens.typography.east_asian_font_aliases",
+        "latin_font": "$tokens.typography.latin_font",
+        "bold": false,
+        "italic": false,
+        "align": 2,
+        "vertical_align": "middle",
+        "paragraph_space_before": 2.0,
+        "dash_convention": "$tokens.typography.dash_convention",
+        "font_sizes": {
+          "title": 19,
+          "column_header": 16,
+          "column_footer": 13,
+          "tier1": 16,
+          "hub": 16,
+          "node_title": 14.5,
+          "node_subtitle": 12.5,
+          "output": 14.5,
+          "edge_label": 13,
+          "peripheral_label": 13.5,
+          "legend": 13.5,
+          "zone_header": 13,
+          "stage_badge": 10.5
+        }
+      },
+      "adjustable_parameters": ["typography.font_sizes.*", "typography.paragraph_space_before"],
+      "constraints": "Keeps all body/formula text >= 12.5 pt for thumbnail readability while saving horizontal/vertical room."
+    },
+    {
+      "id": "typo-left-aligned-card",
+      "name": "Left-Aligned Modular Card Typography",
+      "name_zh": "左对齐模块化卡片排版",
+      "applicable_scenarios": ["左侧强调条卡片", "Visio 模块详情卡", "多行参数列表"],
+      "parameters": {
+        "east_asian_font": "$tokens.typography.east_asian_font",
+        "east_asian_font_aliases": "$tokens.typography.east_asian_font_aliases",
+        "latin_font": "$tokens.typography.latin_font",
+        "bold": false,
+        "italic": false,
+        "align": 1,
+        "vertical_align": "middle",
+        "paragraph_space_before": 3.0,
+        "dash_convention": "$tokens.typography.dash_convention",
+        "font_sizes": "$tokens.typography.font_sizes_pt"
+      },
+      "adjustable_parameters": ["typography.align", "typography.font_sizes.*"],
+      "constraints": "Left-aligns multi-line card content cleanly while preserving SimHei + Times New Roman."
+    }
+  ]
+}

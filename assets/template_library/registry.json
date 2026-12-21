@@ -1,0 +1,190 @@
+{
+  "schema_version": "routegraph.template-registry.v1",
+  "updated": "2026-12-07",
+  "description": "Central registry of reusable, parameterized scientific technical-route templates for RouteGraph.",
+  "default_template": null,
+  "backward_compatibility": {
+    "when_unspecified": "Preserve legacy RouteGraph Diagram Graph, Instrument Scene, and standalone PowerShell template defaults unchanged."
+  },
+  "templates": [
+    {
+      "id": "academic-monochrome",
+      "name": "Academic Monochrome Technical Roadmap",
+      "name_zh": "黑白简约技术路线图",
+      "status": "implemented",
+      "version": "1.2.0",
+      "category": "technical-route",
+      "definition_path": "academic-monochrome/template.json",
+      "reference_preview": "academic-monochrome/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "Academic thesis and dissertation technical route diagrams",
+        "Journal manuscript methodology and framework overviews",
+        "Grant proposal and defense slide research roadmaps",
+        "Multi-source data fusion, core modeling, parallel pathway analysis, and multi-dimensional outcome frameworks"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template academic-monochrome --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template academic-monochrome --out PLAN.json",
+        "override_example": "--override node.stroke_width=2.5 --override edge.solid.width=2.0 --override edge.dashed.width=1.8"
+      },
+      "examples": [
+        "academic-monochrome/examples/pm25_counterfactual.spec.json",
+        "academic-monochrome/examples/pm25_method_comparison.spec.json",
+        "academic-monochrome/examples/biomedical_drug_discovery.spec.json",
+        "academic-monochrome/examples/asymmetric_materials.spec.json"
+      ]
+    },
+    {
+      "id": "modular-zoned",
+      "name": "Modular Zoned Technical Roadmap",
+      "name_zh": "模块化分区技术路线图",
+      "status": "implemented",
+      "version": "1.0.0",
+      "category": "system-architecture",
+      "layout_mode": "modular_zoned",
+      "default_visual_style": "visio-modular",
+      "definition_path": "modular-zoned/template.json",
+      "reference_preview": "modular-zoned/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "Complex multi-stage research roadmaps",
+        "Visio-style modular architecture and method comparison slides",
+        "Grant proposal phase-grouped workflows"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template modular-zoned --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template modular-zoned --out PLAN.json",
+        "override_example": "--visual-style academic-blue-accent --color color-academic-green --arrow arrow-triangle-15pt"
+      },
+      "examples": []
+    },
+    {
+      "id": "horizontal-chevron",
+      "name": "Horizontal Chevron Stage Progression",
+      "name_zh": "横向燕尾阶段递进路线图",
+      "status": "implemented",
+      "version": "1.0.0",
+      "category": "technical-route",
+      "layout_mode": "horizontal_chevron",
+      "default_visual_style": "modern-monochrome",
+      "definition_path": "horizontal-chevron/template.json",
+      "reference_preview": "horizontal-chevron/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "16:9 research defense and group meeting slides",
+        "3-5 phase project/grant overview roadmaps",
+        "Linear experimental or modeling workflows"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template horizontal-chevron --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template horizontal-chevron --out PLAN.json",
+        "override_example": "--visual-style academic-blue-accent --color color-academic-green --arrow arrow-triangle-15pt"
+      },
+      "examples": []
+    },
+    {
+      "id": "research-swimlane",
+      "name": "Cross-Functional Research Swimlane Roadmap",
+      "name_zh": "科研泳道协同路线图",
+      "status": "implemented",
+      "version": "1.0.0",
+      "category": "experimental-workflow",
+      "layout_mode": "swimlane",
+      "default_visual_style": "visio-modular",
+      "definition_path": "research-swimlane/template.json",
+      "reference_preview": "research-swimlane/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "Multi-source observation, modeling, and validation collaboration",
+        "Cross-disciplinary multi-module pipelines",
+        "Parallel subsystem data exchange diagrams"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template research-swimlane --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template research-swimlane --out PLAN.json",
+        "override_example": "--visual-style academic-blue-accent --color color-academic-green --arrow arrow-triangle-15pt"
+      },
+      "examples": []
+    },
+    {
+      "id": "iterative-feedback",
+      "name": "Iterative Feedback Closed-Loop Roadmap",
+      "name_zh": "迭代反馈闭环路线图",
+      "status": "implemented",
+      "version": "1.0.0",
+      "category": "experimental-workflow",
+      "layout_mode": "iterative_feedback",
+      "default_visual_style": "minimal-outline",
+      "definition_path": "iterative-feedback/template.json",
+      "reference_preview": "iterative-feedback/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "Model calibration and validation feedback loops",
+        "Hypothesis-experiment-analysis iterative workflows",
+        "Quality-control gated scientific pipelines"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template iterative-feedback --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template iterative-feedback --out PLAN.json",
+        "override_example": "--visual-style academic-blue-accent --color color-academic-green --arrow arrow-triangle-15pt"
+      },
+      "examples": []
+    },
+    {
+      "id": "hierarchical-tree",
+      "name": "Hierarchical Research Framework Tree",
+      "name_zh": "层级树状研究框架图",
+      "status": "implemented",
+      "version": "1.0.0",
+      "category": "technical-route",
+      "layout_mode": "hierarchical_tree",
+      "default_visual_style": "grayscale-hierarchy",
+      "definition_path": "hierarchical-tree/template.json",
+      "reference_preview": "hierarchical-tree/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "NSFC/grant research content decomposition",
+        "Scientific question to method-indicator taxonomy",
+        "Multi-level technical framework overviews"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template hierarchical-tree --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template hierarchical-tree --out PLAN.json",
+        "override_example": "--visual-style academic-blue-accent --color color-academic-green --arrow arrow-triangle-15pt"
+      },
+      "examples": []
+    },
+    {
+      "id": "input-process-output",
+      "name": "Input-Process-Output Three-Column Roadmap",
+      "name_zh": "输入-处理-输出三栏路线图",
+      "status": "implemented",
+      "version": "1.0.0",
+      "category": "publication-journal",
+      "layout_mode": "ipo_three_column",
+      "default_visual_style": "academic-blue-accent",
+      "definition_path": "input-process-output/template.json",
+      "reference_preview": "input-process-output/reference/reference_preview.png",
+      "applicable_scenarios": [
+        "Elsevier/Nature three-panel graphical abstracts",
+        "Horizontal slide summaries of data -> model -> attribution pipelines",
+        "System input-process-output technical architectures"
+      ],
+      "invocation": {
+        "route_spec_cli": "python scripts/reconstruction/route_layout.py SPEC.json --template input-process-output --out SCENE.json",
+        "scene_compile_cli": "python scripts/reconstruction/scene.py SCENE.json --template input-process-output --out PLAN.json",
+        "override_example": "--visual-style academic-blue-accent --color color-academic-green --arrow arrow-triangle-15pt"
+      },
+      "examples": []
+    }
+  ],
+  "extension_contract": {
+    "template_id_pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "required_files": [
+      "<template-id>/template.json",
+      "<template-id>/reference/",
+      "<template-id>/examples/"
+    ],
+    "reserved_categories": [
+      "technical-route",
+      "experimental-workflow",
+      "system-architecture",
+      "publication-journal"
+    ]
+  }
+}

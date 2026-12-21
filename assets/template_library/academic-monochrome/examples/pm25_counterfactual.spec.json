@@ -1,0 +1,172 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "template": "academic-monochrome",
+  "title": "PM2.5 Counterfactual SHAP Technical Roadmap",
+  "tiers": [
+    {
+      "id": "inputs",
+      "type": "row",
+      "role": "tier1",
+      "nodes": [
+        {"id": "B1a_PM25", "text": "PM_{2.5} 观测浓度"},
+        {"id": "B1b_MN", "text": "气象归一化浓度"},
+        {"id": "B1c_MetOx", "text": "气象因子与 O_{*x*}"}
+      ]
+    },
+    {
+      "id": "core_model",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "B2_XGBoost",
+        "highlight": true,
+        "text": "XGBoost 浓度响应模型构建"
+      }
+    },
+    {
+      "id": "dual_pathways",
+      "type": "columns",
+      "columns": [
+        {
+          "id": "left_counterfactual",
+          "nodes": [
+            {
+              "id": "B3L_Resample",
+              "paragraphs": [
+                {"text": "历史环境情景重抽样"},
+                {"text": "连续 5 天滑动窗口 · 共 440 组历史环境情景"}
+              ]
+            },
+            {
+              "id": "B4L_CFBuild",
+              "highlight": true,
+              "paragraphs": [
+                {"text": "固定目标小时排放背景代理变量"},
+                {"text": "构建历史环境反事实情景"}
+              ]
+            },
+            {
+              "id": "B5L_CFSim",
+              "paragraphs": [
+                {"text": "反事实浓度模拟与统计"},
+                {"text": "基于同一 XGBoost 模型"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "right_shap",
+          "nodes": [
+            {
+              "id": "B3R_Actual",
+              "paragraphs": [
+                {"text": "实际环境情景输入"},
+                {"text": "污染前期与污染期"}
+              ]
+            },
+            {
+              "id": "B4R_TreeSHAP",
+              "highlight": true,
+              "paragraphs": [
+                {"text": "逐小时反事实背景 TreeSHAP"},
+                {"text": "以全部有效反事实输入特征为背景"}
+              ]
+            },
+            {
+              "id": "B5R_SHAPOut",
+              "text": "环境因子逐小时贡献量化"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnosis_hub",
+      "type": "hub",
+      "role": "hub",
+      "node": {
+        "id": "B6_Diag",
+        "highlight": true,
+        "text": "污染过程驱动因素定量诊断"
+      }
+    },
+    {
+      "id": "outputs",
+      "type": "row",
+      "role": "output",
+      "nodes": [
+        {"id": "B7_1", "text": "浓度增量分解"},
+        {"id": "B7_2", "text": "逐小时动态归因"},
+        {"id": "B7_3", "text": "环境因子贡献分解"},
+        {"id": "B7_4", "text": "历史环境异常诊断"}
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "A01_Inputs_to_Model",
+      "type": "bus_merge",
+      "sources": ["B1a_PM25", "B1b_MN", "B1c_MetOx"],
+      "target": "B2_XGBoost",
+      "style_key": "solid",
+      "meaning": "Multi-source inputs converge into concentration response model"
+    },
+    {"id": "A02_L1_L2", "type": "direct", "source": "B3L_Resample", "target": "B4L_CFBuild", "style_key": "solid"},
+    {"id": "A03_L2_L3", "type": "direct", "source": "B4L_CFBuild", "target": "B5L_CFSim", "style_key": "solid"},
+    {"id": "A04_R1_R2", "type": "direct", "source": "B3R_Actual", "target": "B4R_TreeSHAP", "style_key": "solid"},
+    {"id": "A05_R2_R3", "type": "direct", "source": "B4R_TreeSHAP", "target": "B5R_SHAPOut", "style_key": "solid"},
+    {
+      "id": "A06_L2_R2",
+      "type": "direct",
+      "source": "B4L_CFBuild",
+      "target": "B4R_TreeSHAP",
+      "source_port": "right",
+      "target_port": "left",
+      "style_key": "solid",
+      "label": "反事实输入特征",
+      "meaning": "Counterfactual input features transferred as TreeSHAP background"
+    },
+    {
+      "id": "A07_Model_to_L3",
+      "type": "peripheral",
+      "source": "B2_XGBoost",
+      "target": "B5L_CFSim",
+      "side": "left",
+      "style_key": "dashed",
+      "label": "共享同一模型",
+      "meaning": "Same trained model shared for counterfactual concentration simulation"
+    },
+    {
+      "id": "A08_Model_to_R2",
+      "type": "peripheral",
+      "source": "B2_XGBoost",
+      "target": "B4R_TreeSHAP",
+      "side": "right",
+      "style_key": "dashed",
+      "label": "共享同一模型",
+      "meaning": "Same trained model shared for hourly TreeSHAP attribution"
+    },
+    {
+      "id": "A09_Paths_to_Diag",
+      "type": "bus_merge",
+      "sources": ["B5L_CFSim", "B5R_SHAPOut"],
+      "target": "B6_Diag",
+      "style_key": "solid"
+    },
+    {
+      "id": "A10_Diag_to_Outputs",
+      "type": "bus_split",
+      "source": "B6_Diag",
+      "targets": ["B7_1", "B7_2", "B7_3", "B7_4"],
+      "style_key": "solid"
+    }
+  ],
+  "legend": {
+    "enabled": true,
+    "position": "top-left",
+    "items": [
+      {"style_key": "solid", "label": "数据与流程"},
+      {"style_key": "dashed", "label": "同一模型共享"}
+    ]
+  }
+}

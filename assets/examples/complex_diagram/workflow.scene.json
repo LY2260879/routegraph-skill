@@ -1,0 +1,997 @@
+{
+  "schema_version": "routegraph.diagram.v1",
+  "canvas": [
+    1200,
+    600
+  ],
+  "font": "Arial",
+  "references": [
+    {
+      "id": "workflow",
+      "path": "../reconstruction_workflow/preview.png",
+      "sha256": "dba102a3a19a0b69f3013511237b44643f36fea18ade8e8b4071d8f4019738d2",
+      "kind": "prior_generated_reference",
+      "pixel_size": [
+        2400,
+        1200
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "id": "reference",
+      "box": [
+        36,
+        158,
+        252,
+        268
+      ],
+      "fill": "EFF7FA",
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure",
+      "box": [
+        328,
+        158,
+        252,
+        268
+      ],
+      "fill": "F1F2FA",
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing",
+      "box": [
+        620,
+        158,
+        252,
+        268
+      ],
+      "fill": "EFF7F4",
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "box": [
+        912,
+        158,
+        252,
+        268
+      ],
+      "fill": "FBF6ED",
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reference-module",
+      "panel": "reference",
+      "box": [
+        36,
+        158,
+        252,
+        268
+      ],
+      "z_order": 1,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-module",
+      "panel": "structure",
+      "box": [
+        328,
+        158,
+        252,
+        268
+      ],
+      "z_order": 1,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-module",
+      "panel": "drawing",
+      "box": [
+        620,
+        158,
+        252,
+        268
+      ],
+      "z_order": 1,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-module",
+      "panel": "review",
+      "box": [
+        912,
+        158,
+        252,
+        268
+      ],
+      "z_order": 1,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    }
+  ],
+  "texts": [
+    {
+      "id": "title",
+      "text": "From reference figure to editable PowerPoint",
+      "box": [
+        36,
+        30,
+        1128,
+        48
+      ],
+      "font_size": 32,
+      "bold": true,
+      "z_order": 20
+    },
+    {
+      "id": "subtitle",
+      "text": "RouteGraph  /  Agent-guided scientific figure reconstruction",
+      "box": [
+        36,
+        91,
+        1128,
+        30
+      ],
+      "font_size": 18,
+      "color": "52627A",
+      "z_order": 20
+    },
+    {
+      "id": "reference-number",
+      "panel": "reference",
+      "text": "01",
+      "box": [
+        56,
+        176,
+        221,
+        28
+      ],
+      "font_size": 19,
+      "bold": true,
+      "color": "176B8A",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "reference-tag",
+      "panel": "reference",
+      "text": "AGENT",
+      "box": [
+        56,
+        211,
+        221,
+        28
+      ],
+      "font_size": 11,
+      "bold": true,
+      "color": "176B8A",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "reference-heading",
+      "panel": "reference",
+      "text": "Inspect reference",
+      "box": [
+        56,
+        246,
+        221,
+        34
+      ],
+      "font_size": 21,
+      "bold": true,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "reference-detail-0",
+      "panel": "reference",
+      "text": "Read labels and arrows",
+      "box": [
+        56,
+        316,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "reference-detail-1",
+      "panel": "reference",
+      "text": "Identify visible components",
+      "box": [
+        56,
+        347,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "reference-detail-2",
+      "panel": "reference",
+      "text": "Record uncertain details",
+      "box": [
+        56,
+        378,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          72,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-number",
+      "panel": "structure",
+      "text": "02",
+      "box": [
+        348,
+        176,
+        221,
+        28
+      ],
+      "font_size": 19,
+      "bold": true,
+      "color": "4B5BB5",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-tag",
+      "panel": "structure",
+      "text": "STRUCTURE",
+      "box": [
+        348,
+        211,
+        221,
+        28
+      ],
+      "font_size": 11,
+      "bold": true,
+      "color": "4B5BB5",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-heading",
+      "panel": "structure",
+      "text": "Record structure",
+      "box": [
+        348,
+        246,
+        221,
+        34
+      ],
+      "font_size": 21,
+      "bold": true,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-detail-0",
+      "panel": "structure",
+      "text": "Instrument scene or topology",
+      "box": [
+        348,
+        316,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-detail-1",
+      "panel": "structure",
+      "text": "Geometry, labels and layers",
+      "box": [
+        348,
+        347,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "structure-detail-2",
+      "panel": "structure",
+      "text": "Keep source evidence",
+      "box": [
+        348,
+        378,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          656,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-number",
+      "panel": "drawing",
+      "text": "03",
+      "box": [
+        640,
+        176,
+        221,
+        28
+      ],
+      "font_size": 19,
+      "bold": true,
+      "color": "267466",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-tag",
+      "panel": "drawing",
+      "text": "POWERPOINT COM",
+      "box": [
+        640,
+        211,
+        221,
+        28
+      ],
+      "font_size": 11,
+      "bold": true,
+      "color": "267466",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-heading",
+      "panel": "drawing",
+      "text": "Draw native PPT",
+      "box": [
+        640,
+        246,
+        221,
+        34
+      ],
+      "font_size": 21,
+      "bold": true,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-detail-0",
+      "panel": "drawing",
+      "text": "Shapes, text and connectors",
+      "box": [
+        640,
+        316,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-detail-1",
+      "panel": "drawing",
+      "text": "Materials and named groups",
+      "box": [
+        640,
+        347,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "drawing-detail-2",
+      "panel": "drawing",
+      "text": "Editable component surfaces",
+      "box": [
+        640,
+        378,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1240,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-number",
+      "panel": "review",
+      "text": "04",
+      "box": [
+        932,
+        176,
+        221,
+        28
+      ],
+      "font_size": 19,
+      "bold": true,
+      "color": "9A6419",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-tag",
+      "panel": "review",
+      "text": "CHECK + AGENT REVIEW",
+      "box": [
+        932,
+        211,
+        221,
+        28
+      ],
+      "font_size": 11,
+      "bold": true,
+      "color": "9A6419",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-heading",
+      "panel": "review",
+      "text": "Render and review",
+      "box": [
+        932,
+        246,
+        221,
+        34
+      ],
+      "font_size": 21,
+      "bold": true,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-detail-0",
+      "panel": "review",
+      "text": "Check structure and labels",
+      "box": [
+        932,
+        316,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-detail-1",
+      "panel": "review",
+      "text": "Inspect overlap and arrows",
+      "box": [
+        932,
+        347,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "review-detail-2",
+      "panel": "review",
+      "text": "Deliver PPTX, PNG and notes",
+      "box": [
+        932,
+        378,
+        221,
+        28
+      ],
+      "font_size": 15,
+      "bold": false,
+      "color": "172B4D",
+      "z_order": 10,
+      "source_region": {
+        "reference": "workflow",
+        "pixels": [
+          1824,
+          316,
+          504,
+          536
+        ]
+      }
+    },
+    {
+      "id": "repair-label",
+      "text": "Local correction: update the affected component, then render again",
+      "box": [
+        487,
+        454,
+        539,
+        24
+      ],
+      "font_size": 15,
+      "color": "4B5BB5",
+      "z_order": 10
+    },
+    {
+      "id": "footer",
+      "text": "Structure first. Native editability next. Visual polish after verification.",
+      "box": [
+        36,
+        556,
+        1128,
+        25
+      ],
+      "font_size": 16,
+      "color": "52627A",
+      "z_order": 10
+    }
+  ],
+  "edges": [
+    {
+      "id": "reference-to-structure",
+      "source": {
+        "node": "reference-module",
+        "port": "right"
+      },
+      "target": {
+        "node": "structure-module",
+        "port": "left"
+      },
+      "kind": "connector",
+      "cross_panel": true,
+      "z_order": 5,
+      "style": {
+        "color": "73839B",
+        "width": 2.5
+      }
+    },
+    {
+      "id": "structure-to-drawing",
+      "source": {
+        "node": "structure-module",
+        "port": "right"
+      },
+      "target": {
+        "node": "drawing-module",
+        "port": "left"
+      },
+      "kind": "connector",
+      "cross_panel": true,
+      "z_order": 5,
+      "style": {
+        "color": "73839B",
+        "width": 2.5
+      }
+    },
+    {
+      "id": "drawing-to-review",
+      "source": {
+        "node": "drawing-module",
+        "port": "right"
+      },
+      "target": {
+        "node": "review-module",
+        "port": "left"
+      },
+      "kind": "connector",
+      "cross_panel": true,
+      "z_order": 5,
+      "style": {
+        "color": "73839B",
+        "width": 2.5
+      }
+    },
+    {
+      "id": "repair",
+      "source": {
+        "node": "review-module",
+        "port": "bottom"
+      },
+      "target": {
+        "node": "structure-module",
+        "port": "bottom"
+      },
+      "kind": "polyline",
+      "cross_panel": true,
+      "z_order": 5,
+      "route": {
+        "orthogonal": true,
+        "waypoints": [
+          [
+            1038,
+            491
+          ],
+          [
+            454,
+            491
+          ]
+        ]
+      },
+      "style": {
+        "color": "4B5BB5",
+        "dash": "dash",
+        "width": 2.5
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "reference-group",
+      "members": [
+        "reference",
+        "reference-module",
+        "reference-number",
+        "reference-tag",
+        "reference-heading",
+        "reference-detail-0",
+        "reference-detail-1",
+        "reference-detail-2"
+      ]
+    },
+    {
+      "id": "structure-group",
+      "members": [
+        "structure",
+        "structure-module",
+        "structure-number",
+        "structure-tag",
+        "structure-heading",
+        "structure-detail-0",
+        "structure-detail-1",
+        "structure-detail-2"
+      ]
+    },
+    {
+      "id": "drawing-group",
+      "members": [
+        "drawing",
+        "drawing-module",
+        "drawing-number",
+        "drawing-tag",
+        "drawing-heading",
+        "drawing-detail-0",
+        "drawing-detail-1",
+        "drawing-detail-2"
+      ]
+    },
+    {
+      "id": "review-group",
+      "members": [
+        "review",
+        "review-module",
+        "review-number",
+        "review-tag",
+        "review-heading",
+        "review-detail-0",
+        "review-detail-1",
+        "review-detail-2"
+      ]
+    }
+  ],
+  "uncertainties": [],
+  "expected_inventory": {
+    "nodes": [
+      "reference-module",
+      "structure-module",
+      "drawing-module",
+      "review-module"
+    ],
+    "edges": [
+      "reference-to-structure",
+      "structure-to-drawing",
+      "drawing-to-review",
+      "repair"
+    ],
+    "texts": [
+      "title",
+      "subtitle",
+      "reference-number",
+      "reference-tag",
+      "reference-heading",
+      "reference-detail-0",
+      "reference-detail-1",
+      "reference-detail-2",
+      "structure-number",
+      "structure-tag",
+      "structure-heading",
+      "structure-detail-0",
+      "structure-detail-1",
+      "structure-detail-2",
+      "drawing-number",
+      "drawing-tag",
+      "drawing-heading",
+      "drawing-detail-0",
+      "drawing-detail-1",
+      "drawing-detail-2",
+      "review-number",
+      "review-tag",
+      "review-heading",
+      "review-detail-0",
+      "review-detail-1",
+      "review-detail-2",
+      "repair-label",
+      "footer"
+    ]
+  }
+}

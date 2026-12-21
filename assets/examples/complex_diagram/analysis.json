@@ -1,0 +1,183 @@
+{
+  "schema_version": "routegraph.figure-analysis.v1",
+  "agent_review_date": "2026-11-12",
+  "cases": [
+    {
+      "id": "optical",
+      "types": [
+        "instrument",
+        "optical_flow",
+        "gas_flow",
+        "photo_insets"
+      ],
+      "reference": ".routegraph-build/optical-reconstruction/reference.png",
+      "reading_order": [
+        "laser and optical split",
+        "sample and oven",
+        "oxygenator and NDIR",
+        "heated transfer and PI-TOF-MS",
+        "SPI and REMPI"
+      ],
+      "regions": [
+        {
+          "id": "top",
+          "pixels": [
+            135,
+            0,
+            450,
+            220
+          ],
+          "observations": [
+            "7 Diode Laser",
+            "405-980nm",
+            "Photodetector Reflectance",
+            "red beam split and bidirectional sample segment"
+          ]
+        },
+        {
+          "id": "reactor",
+          "pixels": [
+            195,
+            200,
+            560,
+            225
+          ],
+          "observations": [
+            "Filter Sample",
+            "Oven",
+            "Oxygenator 900°C",
+            "C→CO2",
+            "NDIR",
+            "40.2 mL/min",
+            "Heated transfer line",
+            "9.8 mL/min"
+          ]
+        },
+        {
+          "id": "ionization",
+          "pixels": [
+            395,
+            420,
+            420,
+            231
+          ],
+          "observations": [
+            "PI-TOF-MS",
+            "+HV",
+            "-HV",
+            "MCP Detector",
+            "SPI 120 nm 10.3 eV",
+            "REMPI 248 nm 4.9 eV",
+            "gas inlet and two optical beams meet distinct cone boundary regions"
+          ]
+        }
+      ],
+      "legend": {
+        "red": "optical beams shown in supplied image",
+        "pale_blue": "gas flow shown in supplied image",
+        "dashed_blue": "ion trajectory shown in supplied image",
+        "dotted_outline": "subsystem boundaries"
+      },
+      "occlusion": [
+        "sample holder covers tube",
+        "transparent enclosure reveals beam",
+        "ion trajectory crosses projected ring surfaces"
+      ],
+      "uncertainties": [
+        "Publication identifier unavailable",
+        "Source photographs omitted from the all-native mixed-scene migration"
+      ],
+      "repair": "optical.patch.json",
+      "scientific_review": "Visible topology and text compared with the supplied figure. Values transcribed, independently unmeasured."
+    },
+    {
+      "id": "workflow",
+      "types": [
+        "four_panel_route"
+      ],
+      "reference": "routegraph-skill-repo/assets/examples/reconstruction_workflow/preview.png",
+      "reading_order": [
+        "reference",
+        "structure",
+        "drawing",
+        "review",
+        "return-to-structure"
+      ],
+      "text_policy": "All complete source text blocks retained as individually editable text.",
+      "reference_status": "Prior generated output used for geometry, text and topology regression"
+    },
+    {
+      "id": "photonion",
+      "types": [
+        "photo_exterior"
+      ],
+      "reference": "inputs/photonion/photo-03.jpg",
+      "regions": [
+        {
+          "id": "cabinet",
+          "pixels": [
+            43,
+            14,
+            414,
+            526
+          ]
+        }
+      ],
+      "visible": [
+        "tall and low cabinet",
+        "monitor",
+        "red upper panel",
+        "gray door",
+        "dark lower equipment panels",
+        "aluminum frame",
+        "two visible casters"
+      ],
+      "uncertainties": [
+        "Depth is illustrative",
+        "Small dark panel details simplified",
+        "Concealed internals unavailable"
+      ],
+      "repair": "photonion.v2.patch.json"
+    },
+    {
+      "id": "tissue-study",
+      "types": [
+        "layered_section",
+        "organic_components",
+        "curved_flow"
+      ],
+      "reference": "https://www.bilibili.com/video/BV1p96KYaE2t/",
+      "reviewed_seconds": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        95,
+        105,
+        115,
+        125,
+        135,
+        145,
+        155,
+        165,
+        175,
+        185,
+        195
+      ],
+      "element_choices": [
+        "independent native freeform surfaces",
+        "cubic contour plus ellipse composite units",
+        "gradient ellipse particles",
+        "open cubic with native endpoint arrow",
+        "editable text"
+      ],
+      "experience_entry": "bilibili-bv1p96kyae2t",
+      "reference_status": "Method study, scientific identities and full Nature illustration accuracy pending primary-paper reference"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "layout",
+  "name": "Layout Library",
+  "name_zh": "布局结构库",
+  "items": [
+    {
+      "id": "academic-monochrome",
+      "name": "Vertical Multi-Tier & Dual-Path Flow",
+      "name_zh": "经典纵向层级与双路径对比布局",
+      "layout_mode": "vertical_flow",
+      "template_id": "academic-monochrome",
+      "applicable_scenarios": ["纵向多层级技术路线", "多源输入汇聚+核心模型+多维产出", "左右双栏方法学对比"],
+      "adjustable_parameters": ["layout.tier_gap", "layout.node_gap", "layout.column_gap"],
+      "constraints": "Default RouteGraph v1.2.0 baseline layout; 100% backward compatible."
+    },
+    {
+      "id": "modular-zoned",
+      "name": "Modular Zoned Architecture",
+      "name_zh": "模块化分区容器布局",
+      "layout_mode": "modular_zoned",
+      "template_id": "modular-zoned",
+      "applicable_scenarios": ["含明确阶段边界的科研路线", "Visio 风格嵌套模块分组", "方法对比带阶段分区"],
+      "adjustable_parameters": ["container.padding", "layout.tier_gap", "layout.column_gap"],
+      "constraints": "Wraps declared zones (or auto-grouped tiers/columns) in native background containers."
+    },
+    {
+      "id": "horizontal-chevron",
+      "name": "Horizontal Chevron Stage Progression",
+      "name_zh": "横向燕尾阶段递进布局",
+      "layout_mode": "horizontal_chevron",
+      "template_id": "horizontal-chevron",
+      "applicable_scenarios": ["16:9 PPT 横向 3-5 阶段总览", "基金课题阶段推进路线", "线性多阶段详情展开"],
+      "adjustable_parameters": ["layout.column_gap", "layout.column_row_gap"],
+      "constraints": "Top chevron/pentagon phase bar + aligned per-stage vertical card stacks."
+    },
+    {
+      "id": "research-swimlane",
+      "name": "Cross-Functional Research Swimlanes",
+      "name_zh": "科研多泳道协同布局",
+      "layout_mode": "swimlane",
+      "template_id": "research-swimlane",
+      "applicable_scenarios": ["观测端/模拟端/验证端并行协同", "多子系统跨泳道数据交接"],
+      "adjustable_parameters": ["container.header_width", "layout.node_gap", "layout.tier_gap"],
+      "constraints": "Horizontal labeled swimlanes with left-to-right stage progression and cross-lane orthogonal connectors."
+    },
+    {
+      "id": "iterative-feedback",
+      "name": "Iterative Feedback Closed-Loop Layout",
+      "name_zh": "迭代反馈闭环布局",
+      "layout_mode": "iterative_feedback",
+      "template_id": "iterative-feedback",
+      "applicable_scenarios": ["模型参数率定与验证闭环", "实验-模拟迭代反馈", "含判定菱形的质量控制流"],
+      "adjustable_parameters": ["layout.outer_channel_gap", "layout.tier_gap"],
+      "constraints": "Main forward flow + optional diamond decision gate + cleanly routed outer dashed feedback loop."
+    },
+    {
+      "id": "hierarchical-tree",
+      "name": "Hierarchical Research Framework Tree",
+      "name_zh": "层级树状研究框架布局",
+      "layout_mode": "hierarchical_tree",
+      "template_id": "hierarchical-tree",
+      "applicable_scenarios": ["国家自然科学基金研究内容分解", "总科学问题→子课题→方法指标树"],
+      "adjustable_parameters": ["layout.node_gap", "layout.tier_gap"],
+      "constraints": "Top-down multi-level orthogonal bus tree with strict horizontal balance."
+    },
+    {
+      "id": "input-process-output",
+      "name": "Input-Process-Output Three-Column Layout",
+      "name_zh": "输入-处理-输出三栏横向布局",
+      "layout_mode": "ipo_three_column",
+      "template_id": "input-process-output",
+      "applicable_scenarios": ["Elsevier 三栏横向方法摘要", "多源输入→核心建模→多维归因横向 PPT 汇报"],
+      "adjustable_parameters": ["layout.column_gap", "layout.column_row_gap"],
+      "constraints": "Three horizontal zone containers (Input / Process / Output) linked by clean inter-stage transitions."
+    }
+  ]
+}

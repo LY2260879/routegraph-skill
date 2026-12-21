@@ -66,6 +66,9 @@ def inspect_pptx(path):
 
 
 def verify(scene,plan,receipt,pptx):
+    if scene.get('schema_version') == 'routegraph.diagram.v1':
+        from verify_diagram import verify as verify_graph
+        return verify_graph(scene,plan,receipt,pptx)
     native=inspect_pptx(pptx)
     errors=[]; warnings=[]; comparisons=[]
     counts=native["counts"]

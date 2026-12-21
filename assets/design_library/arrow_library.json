@@ -1,0 +1,110 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "arrow",
+  "name": "Arrow Library",
+  "name_zh": "箭头样式库",
+  "items": [
+    {
+      "id": "arrow-stealth-15pt",
+      "name": "Academic Stealth Arrow (1.5 pt Baseline)",
+      "name_zh": "学术燕尾实心箭头（1.5 pt 基线）",
+      "applicable_scenarios": ["RouteGraph v1.2.0 标准基线", "期刊黑白路线图", "所有现代科研模板默认"],
+      "parameters": {
+        "width": "$tokens.arrow.line_width_pt",
+        "transparency": "$tokens.arrow.transparency",
+        "shadow": "$tokens.arrow.shadow",
+        "solid": {"dash": "solid", "begin": "none", "end": "stealth", "end_width": "lg", "end_length": "lg"},
+        "dashed": {"dash": "dash", "begin": "none", "end": "stealth", "end_width": "lg", "end_length": "lg"},
+        "feedback": {"dash": "dash", "begin": "none", "end": "stealth", "end_width": "med", "end_length": "lg"},
+        "bus": {"dash": "solid", "begin": "none", "end": "none"}
+      },
+      "adjustable_parameters": ["edge.solid.width", "edge.solid.end_width", "edge.solid.end_length"],
+      "constraints": "Inherits verified 1.5 pt width and stealth lg/lg head from Base Design Tokens."
+    },
+    {
+      "id": "arrow-stealth-compact",
+      "name": "Compact Stealth Arrow (1.5 pt, med/lg)",
+      "name_zh": "精巧燕尾箭头（1.5 pt 中宽长尾）",
+      "applicable_scenarios": ["紧凑多模块图", "Visio 风格汇报图", "低饱和点缀风格"],
+      "parameters": {
+        "width": "$tokens.arrow.line_width_pt",
+        "transparency": "$tokens.arrow.transparency",
+        "shadow": "$tokens.arrow.shadow",
+        "solid": {"dash": "solid", "begin": "none", "end": "stealth", "end_width": "med", "end_length": "lg"},
+        "dashed": {"dash": "dash", "begin": "none", "end": "stealth", "end_width": "med", "end_length": "lg"},
+        "feedback": {"dash": "dash", "begin": "none", "end": "stealth", "end_width": "med", "end_length": "lg"},
+        "bus": {"dash": "solid", "begin": "none", "end": "none"}
+      },
+      "adjustable_parameters": ["edge.solid.width", "edge.solid.end_width"],
+      "constraints": "Preserves 1.5 pt line width while refining arrowhead width to med for higher density."
+    },
+    {
+      "id": "arrow-triangle-15pt",
+      "name": "Classic Solid Triangle Arrow (1.5 pt)",
+      "name_zh": "经典实心三角箭头（1.5 pt）",
+      "applicable_scenarios": ["Visio Basic Flowchart 风格", "工程与系统架构图", "清晰无锐角感箭头"],
+      "parameters": {
+        "width": "$tokens.arrow.line_width_pt",
+        "transparency": "$tokens.arrow.transparency",
+        "shadow": "$tokens.arrow.shadow",
+        "solid": {"dash": "solid", "begin": "none", "end": "triangle", "end_width": "med", "end_length": "med"},
+        "dashed": {"dash": "dash", "begin": "none", "end": "triangle", "end_width": "med", "end_length": "med"},
+        "feedback": {"dash": "dash", "begin": "none", "end": "triangle", "end_width": "med", "end_length": "med"},
+        "bus": {"dash": "solid", "begin": "none", "end": "none"}
+      },
+      "adjustable_parameters": ["edge.solid.width", "edge.solid.end_width", "edge.solid.end_length"],
+      "constraints": "Native OOXML triangle arrowhead; preserves 1.5 pt verified line width."
+    },
+    {
+      "id": "arrow-open-15pt",
+      "name": "Minimal Open V-Arrow (1.5 pt)",
+      "name_zh": "极简开口 V 形箭头（1.5 pt）",
+      "applicable_scenarios": ["极简细线风", "现代数据流图", "高密度轻量连接"],
+      "parameters": {
+        "width": "$tokens.arrow.line_width_pt",
+        "transparency": "$tokens.arrow.transparency",
+        "shadow": "$tokens.arrow.shadow",
+        "solid": {"dash": "solid", "begin": "none", "end": "open", "end_width": "med", "end_length": "med"},
+        "dashed": {"dash": "dash", "begin": "none", "end": "open", "end_width": "med", "end_length": "med"},
+        "feedback": {"dash": "dash", "begin": "none", "end": "open", "end_width": "med", "end_length": "med"},
+        "bus": {"dash": "solid", "begin": "none", "end": "none"}
+      },
+      "adjustable_parameters": ["edge.solid.width", "edge.solid.end_width"],
+      "constraints": "Native OOXML open ('arrow') head; keeps 1.5 pt line width intact."
+    },
+    {
+      "id": "arrow-bidirectional-15pt",
+      "name": "Bidirectional Coupling Arrow (1.5 pt)",
+      "name_zh": "双向耦合箭头（1.5 pt）",
+      "applicable_scenarios": ["双向交互系统", "数据-模型双向耦合", "对照互验结构"],
+      "parameters": {
+        "width": "$tokens.arrow.line_width_pt",
+        "transparency": "$tokens.arrow.transparency",
+        "shadow": "$tokens.arrow.shadow",
+        "solid": {"dash": "solid", "begin": "stealth", "begin_width": "med", "begin_length": "med", "end": "stealth", "end_width": "med", "end_length": "med"},
+        "dashed": {"dash": "dash", "begin": "stealth", "begin_width": "med", "begin_length": "med", "end": "stealth", "end_width": "med", "end_length": "med"},
+        "feedback": {"dash": "dash", "begin": "none", "end": "stealth", "end_width": "med", "end_length": "med"},
+        "bus": {"dash": "solid", "begin": "none", "end": "none"}
+      },
+      "adjustable_parameters": ["edge.solid.begin", "edge.solid.end"],
+      "constraints": "Single native connector with both headEnd and tailEnd; never two overlapping arrows."
+    },
+    {
+      "id": "arrow-long-dash-feedback",
+      "name": "Solid Forward + Long-Dash Feedback (1.5 pt)",
+      "name_zh": "实线前向+长虚线反馈箭头（1.5 pt）",
+      "applicable_scenarios": ["迭代优化闭环", "参数率定与敏感性回传"],
+      "parameters": {
+        "width": "$tokens.arrow.line_width_pt",
+        "transparency": "$tokens.arrow.transparency",
+        "shadow": "$tokens.arrow.shadow",
+        "solid": {"dash": "solid", "begin": "none", "end": "stealth", "end_width": "lg", "end_length": "lg"},
+        "dashed": {"dash": "long_dash", "begin": "none", "end": "stealth", "end_width": "med", "end_length": "lg"},
+        "feedback": {"dash": "long_dash", "begin": "none", "end": "open", "end_width": "med", "end_length": "med"},
+        "bus": {"dash": "solid", "begin": "none", "end": "none"}
+      },
+      "adjustable_parameters": ["edge.dashed.dash", "edge.feedback.dash"],
+      "constraints": "Strongly differentiates forward pipeline vs iterative feedback loop."
+    }
+  ]
+}

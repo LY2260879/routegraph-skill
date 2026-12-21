@@ -1,0 +1,47 @@
+{
+  "schema_version": "routegraph.experience.v1",
+  "entries": [
+    {
+      "id": "bilibili-bv1p96kyae2t",
+      "title": "分层剖面、重复元件与曲线流向的 PPT 构图经验",
+      "file": "nature_figure_ppt.md",
+      "source": {
+        "title": "今天用PPT复刻一张Nature的插图",
+        "author": "松迪科研绘图",
+        "url": "https://www.bilibili.com/video/BV1p96KYaE2t/",
+        "duration_seconds": 201,
+        "review_date": "2026-11-12",
+        "evidence": "覆盖 5–195 秒的 20 个关键帧，以及局部画面复核"
+      },
+      "tags": ["剖面", "分层", "自由形状", "重复元件", "细胞", "曲线", "图层", "渐变", "构图步骤", "PPT", "freeform", "gradient", "construction"],
+      "lessons": [
+        {"id": "separate-visible-faces", "seconds": [5, 55], "operation": "closed_native_freeforms", "status": "native_example_verified"},
+        {"id": "prototype-and-repeat", "seconds": [65, 115], "operation": "duplicate_composite_components", "status": "native_example_verified"},
+        {"id": "curved-flow", "seconds": [125, 155], "operation": "native_open_cubic_with_endpoint_arrow", "status": "native_example_verified"},
+        {"id": "labels-after-geometry", "seconds": [165, 195], "operation": "editable_text", "status": "native_example_verified"},
+        {"id": "texture-and-source-fidelity", "seconds": [55, 195], "operation": "reference_specific_surface_review", "status": "agent_review_required"}
+      ],
+      "example": "assets/examples/complex_diagram/tissue-study.scene.json",
+      "verification": "tests/test_diagram.py and Windows COM render/OOXML checks, 2026-11-12"
+    },
+    {
+      "id": "routegraph-continuous-routing",
+      "title": "折线、连接符、分支与局部更新的实测经验",
+      "file": "continuous_routing.md",
+      "source": {
+        "title": "RouteGraph 维护源与 51 份历史 PPTX 审计",
+        "kind": "local_engineering_experiment",
+        "review_date": "2026-11-12"
+      },
+      "tags": ["折线", "虚线", "箭头", "连接符", "分支", "汇合", "交叉", "端口", "局部修改", "polyline", "connector", "routing"],
+      "lessons": [
+        {"id": "trace-route-before-drawing", "operation": "agent_region_review", "status": "reference_example_reviewed"},
+        {"id": "continuous-dashed-line", "operation": "native_open_polyline", "status": "native_example_verified"},
+        {"id": "bound-connector", "operation": "native_connector_binding", "status": "native_example_verified"},
+        {"id": "movement-update", "operation": "scene_patch_and_live_polyline_update", "status": "save_reopen_verified"}
+      ],
+      "example": "assets/examples/complex_diagram/topology.scene.json",
+      "verification": "tests/test_diagram_editing.ps1, tests/check_legacy_arrows.py and independent forward tests"
+    }
+  ]
+}

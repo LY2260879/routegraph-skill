@@ -1,0 +1,113 @@
+{
+  "schema_version": "routegraph.design-tokens.v1",
+  "version": "1.2.0",
+  "source": "Extracted directly from verified RouteGraph v1.2.0 (academic-monochrome/template.json & COM regression build/template-v1.2-reg-001).",
+  "policy": "All 12 design resource libraries and composable style presets MUST reference these base tokens by default. Never silently drift verified widths, font families, or sizing rules.",
+  "tokens": {
+    "canvas": {
+      "width_pt": 1280,
+      "height_pt": 720,
+      "background": "FFFFFF"
+    },
+    "typography": {
+      "east_asian_font": "黑体",
+      "east_asian_font_aliases": ["黑体", "SimHei"],
+      "latin_font": "Times New Roman",
+      "text_color": "000000",
+      "muted_color": "000000",
+      "bold": false,
+      "italic": false,
+      "align": 2,
+      "vertical_align": "middle",
+      "paragraph_space_before_pt": 3.0,
+      "dash_convention": {
+        "range_and_compound_char": "-",
+        "range_and_compound_unicode": "U+002D",
+        "math_minus_char": "−",
+        "math_minus_unicode": "U+2212",
+        "forbid_en_em_dash": true,
+        "auto_normalize_ranges": true
+      },
+      "font_sizes_pt": {
+        "title": 20,
+        "column_header": 17,
+        "column_footer": 14,
+        "tier1": 18,
+        "hub": 18,
+        "node_title": 16,
+        "node_subtitle": 14,
+        "output": 16,
+        "edge_label": 14,
+        "peripheral_label": 15,
+        "legend": 15,
+        "zone_header": 14,
+        "stage_badge": 11
+      }
+    },
+    "box": {
+      "shape_kind": "box",
+      "corner_radius": 0.0,
+      "fill": "FFFFFF",
+      "stroke": "000000",
+      "stroke_width_pt": 1.5,
+      "highlight_stroke_width_pt": 1.5,
+      "stroke_dash": "solid",
+      "shadow": false,
+      "padding_cm": [0.4, 0.25, 0.4, 0.25],
+      "padding_pt": [11.34, 7.09, 11.34, 7.09],
+      "default_height_pt": 54,
+      "tier1_height_pt": 46,
+      "hub_height_pt": 48,
+      "output_height_pt": 46
+    },
+    "arrow": {
+      "line_width_pt": 1.5,
+      "color": "000000",
+      "transparency": 0.0,
+      "shadow": false,
+      "head_style": "stealth",
+      "head_width": "lg",
+      "head_length": "lg",
+      "begin_style": "none",
+      "begin_width": "med",
+      "begin_length": "med"
+    },
+    "divider": {
+      "color": "000000",
+      "width_pt": 0.75,
+      "dash": "dash",
+      "transparency": 0.0
+    },
+    "sizing": {
+      "mode": "content_driven",
+      "measure_backend": "auto",
+      "min_width_pt": 110.0,
+      "max_width_pt": 460.0,
+      "min_height_pt": 34.0,
+      "row_coordination": "uniform_max",
+      "column_coordination": "auto",
+      "asymmetry_ratio_threshold": 1.35,
+      "row_height_coordination": "auto",
+      "compact_canvas": true,
+      "canvas_padding_x_pt": 36.0,
+      "canvas_padding_y_pt": 26.0,
+      "safety_margin_pt": 4.0
+    },
+    "spacing": {
+      "margin_left_pt": 160,
+      "margin_right_pt": 160,
+      "margin_top_pt": 32,
+      "margin_bottom_pt": 32,
+      "node_gap_pt": 26,
+      "tier_gap_pt": 32,
+      "column_gap_pt": 56,
+      "column_row_gap_pt": 22,
+      "hub_width_ratio": 0.6087,
+      "outer_channel_gap_pt": 42,
+      "outer_channel_spacing_pt": 22,
+      "bus_ratio": 0.5,
+      "edge_label_offset_pt": 5,
+      "edge_label_height_pt": 22
+    }
+  }
+}

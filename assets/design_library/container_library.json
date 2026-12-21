@@ -1,0 +1,96 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "container",
+  "name": "Container Library",
+  "name_zh": "模块与容器库",
+  "items": [
+    {
+      "id": "container-none",
+      "name": "No Background Container",
+      "name_zh": "无背景容器（纯节点流）",
+      "applicable_scenarios": ["经典黑白基线", "简洁线性流程"],
+      "parameters": {
+        "enabled": false,
+        "shape_kind": "box",
+        "corner_radius": 0.0,
+        "stroke_width": 0.9,
+        "stroke_dash": "dash",
+        "header_style": "none",
+        "padding": [12, 12, 12, 12]
+      },
+      "adjustable_parameters": ["container.enabled"],
+      "constraints": "Draws no background panels behind node groups."
+    },
+    {
+      "id": "container-dashed-frame",
+      "name": "Visio Dashed Frame Container",
+      "name_zh": "Visio 虚线浅底分区框",
+      "applicable_scenarios": ["模块化分区图", "方法学分阶段归组", "不干扰主流程线的柔和分组"],
+      "parameters": {
+        "enabled": true,
+        "shape_kind": "round_rect",
+        "corner_radius": 0.04,
+        "stroke_width": 0.9,
+        "stroke_dash": "dash",
+        "header_style": "pill_tag",
+        "padding": [14, 28, 14, 14]
+      },
+      "adjustable_parameters": ["container.stroke_width", "container.stroke_dash", "container.padding"],
+      "constraints": "Rendered as low z_order native panel so inner nodes keep slide-level connector binding."
+    },
+    {
+      "id": "container-header-banner",
+      "name": "Visio Top Header Banner Container",
+      "name_zh": "Visio 顶部标题带容器",
+      "applicable_scenarios": ["Visio 架构分组", "输入-处理-输出三栏", "明确模块命名与层级边界"],
+      "parameters": {
+        "enabled": true,
+        "shape_kind": "round_rect",
+        "corner_radius": 0.04,
+        "stroke_width": 1.0,
+        "stroke_dash": "solid",
+        "header_style": "top_banner",
+        "header_height": 26,
+        "padding": [14, 34, 14, 14]
+      },
+      "adjustable_parameters": ["container.header_height", "container.stroke_dash", "container.padding"],
+      "constraints": "Top banner is a native PowerPoint panel + text; inner nodes remain independently editable."
+    },
+    {
+      "id": "container-tinted-soft",
+      "name": "Borderless Soft-Tinted Zone",
+      "name_zh": "无框浅底分区色块",
+      "applicable_scenarios": ["极简现代汇报", "降低线条视觉噪音", "大块阶段背景区分"],
+      "parameters": {
+        "enabled": true,
+        "shape_kind": "round_rect",
+        "corner_radius": 0.06,
+        "stroke_enabled": false,
+        "stroke_width": 0.75,
+        "stroke_dash": "solid",
+        "header_style": "plain_title",
+        "padding": [14, 28, 14, 14]
+      },
+      "adjustable_parameters": ["container.corner_radius", "container.padding"],
+      "constraints": "Uses gentle background tint with zero border stroke; maintains clear edge-to-background contrast."
+    },
+    {
+      "id": "container-swimlane-band",
+      "name": "Cross-Functional Swimlane Band",
+      "name_zh": "跨模块泳道分带容器",
+      "applicable_scenarios": ["科研泳道协同图", "多数据源/多团队/多模型并行流水线"],
+      "parameters": {
+        "enabled": true,
+        "shape_kind": "box",
+        "corner_radius": 0.0,
+        "stroke_width": 1.0,
+        "stroke_dash": "solid",
+        "header_style": "left_strip",
+        "header_width": 108,
+        "padding": [16, 14, 16, 14]
+      },
+      "adjustable_parameters": ["container.header_width", "container.padding"],
+      "constraints": "Left title strip identifies each swimlane; cross-lane edges route orthogonally across boundaries."
+    }
+  ]
+}

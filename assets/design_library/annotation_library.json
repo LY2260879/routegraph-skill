@@ -1,0 +1,78 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "annotation",
+  "name": "Annotation, Legend & Divider Library",
+  "name_zh": "辅助标注与分隔库",
+  "items": [
+    {
+      "id": "annot-academic-standard",
+      "name": "Standard 0.75 pt Dashed Divider & Top-Left Legend",
+      "name_zh": "标准 0.75 pt 虚线分隔与左上角图例",
+      "applicable_scenarios": ["全部双栏对比与多路径路线图", "RouteGraph v1.2.0 默认标注"],
+      "parameters": {
+        "divider": {
+          "width": "$tokens.divider.width_pt",
+          "dash": "$tokens.divider.dash",
+          "transparency": "$tokens.divider.transparency"
+        },
+        "legend": {
+          "enabled": true,
+          "position": "top-left",
+          "sample_length": 30,
+          "label_gap": 7,
+          "row_gap": 24,
+          "font_size": 15
+        },
+        "edge_label_offset": 5,
+        "edge_label_height": 22
+      },
+      "adjustable_parameters": ["edge.divider.width", "edge.divider.dash", "legend.enabled", "legend.position"],
+      "constraints": "Strictly inherits 0.75 pt dashed divider width from verified Base Design Tokens."
+    },
+    {
+      "id": "annot-subtle-dotted-divider",
+      "name": "Subtle Dotted Divider & Compact Legend",
+      "name_zh": "细腻点线分隔与精简图例",
+      "applicable_scenarios": ["极简细线风", "现代汇报对比图"],
+      "parameters": {
+        "divider": {
+          "width": "$tokens.divider.width_pt",
+          "dash": "round_dot",
+          "transparency": 0.0
+        },
+        "legend": {
+          "enabled": true,
+          "position": "top-left",
+          "sample_length": 26,
+          "label_gap": 6,
+          "row_gap": 20,
+          "font_size": 13.5
+        },
+        "edge_label_offset": 5,
+        "edge_label_height": 20
+      },
+      "adjustable_parameters": ["edge.divider.dash", "legend.font_size"],
+      "constraints": "Keeps 0.75 pt divider weight while softening visual separation with dotted strokes."
+    },
+    {
+      "id": "annot-no-legend-clean",
+      "name": "Divider Only (No Legend)",
+      "name_zh": "仅分隔线（隐藏图例）",
+      "applicable_scenarios": ["单语义纯实线流程图", "方法学双栏对比图"],
+      "parameters": {
+        "divider": {
+          "width": "$tokens.divider.width_pt",
+          "dash": "$tokens.divider.dash",
+          "transparency": 0.0
+        },
+        "legend": {
+          "enabled": false
+        },
+        "edge_label_offset": 5,
+        "edge_label_height": 22
+      },
+      "adjustable_parameters": ["legend.enabled"],
+      "constraints": "Suppresses redundant legend when only one edge semantics is used."
+    }
+  ]
+}

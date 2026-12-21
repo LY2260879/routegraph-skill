@@ -1,0 +1,96 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "marker",
+  "name": "Marker & Stage Numbering Library",
+  "name_zh": "编号与阶段标识库",
+  "items": [
+    {
+      "id": "marker-none",
+      "name": "No Stage/Step Markers",
+      "name_zh": "无编号标识（经典简约）",
+      "applicable_scenarios": ["经典黑白论文路线图", "文字已自带序号的场景"],
+      "parameters": {
+        "enabled": false,
+        "format": "numeric_02",
+        "shape_kind": "pill",
+        "position": "top_left_inset",
+        "scope": "nodes"
+      },
+      "adjustable_parameters": ["badge.enabled"],
+      "constraints": "Default for classic-monochrome."
+    },
+    {
+      "id": "marker-badge-01",
+      "name": "Numeric Pill Badge (01, 02, ...)",
+      "name_zh": "双位数字胶囊角标（01 / 02）",
+      "applicable_scenarios": ["现代科研汇报", "阶段化步骤引导", "双栏对应环节编号对齐"],
+      "parameters": {
+        "enabled": true,
+        "format": "numeric_02",
+        "shape_kind": "pill",
+        "width_pt": 22,
+        "height_pt": 16,
+        "font_size": 10.5,
+        "position": "top_left_corner",
+        "scope": "steps"
+      },
+      "adjustable_parameters": ["badge.fill", "badge.text_color", "badge.format"],
+      "constraints": "Placed as a native pill shape at top-left without colliding with main text or connector sites."
+    },
+    {
+      "id": "marker-badge-stage",
+      "name": "Stage Tag Pill (Stage 1 / S1)",
+      "name_zh": "阶段标签徽标（S1 / S2）",
+      "applicable_scenarios": ["多阶段模块化分区", "Visio 风格汇报图", "基金研究阶段标识"],
+      "parameters": {
+        "enabled": true,
+        "format": "stage_short",
+        "shape_kind": "round_rect",
+        "corner_radius": 0.25,
+        "width_pt": 26,
+        "height_pt": 17,
+        "font_size": 10.5,
+        "position": "top_left_corner",
+        "scope": "steps"
+      },
+      "adjustable_parameters": ["badge.fill", "badge.text_color", "badge.format"],
+      "constraints": "Native rounded badge; ideal for Visio modular and presentation layouts."
+    },
+    {
+      "id": "marker-circle-index",
+      "name": "Circled Step Index (1, 2, 3)",
+      "name_zh": "圆形序号标（1 / 2 / 3）",
+      "applicable_scenarios": ["极简细线风", "迭代闭环步序标示"],
+      "parameters": {
+        "enabled": true,
+        "format": "numeric_plain",
+        "shape_kind": "ellipse",
+        "width_pt": 18,
+        "height_pt": 18,
+        "font_size": 10.5,
+        "position": "top_left_corner",
+        "scope": "steps"
+      },
+      "adjustable_parameters": ["badge.fill", "badge.text_color"],
+      "constraints": "Native ellipse marker; crisp at compact scale."
+    },
+    {
+      "id": "marker-alpha-abc",
+      "name": "Alphabetic Module Marker (A, B, C)",
+      "name_zh": "字母模块标识（A / B / C）",
+      "applicable_scenarios": ["平行方法路径对照", "子研究模块 A/B/C 标示"],
+      "parameters": {
+        "enabled": true,
+        "format": "alpha_upper",
+        "shape_kind": "ellipse",
+        "width_pt": 18,
+        "height_pt": 18,
+        "font_size": 10.5,
+        "position": "top_left_corner",
+        "scope": "steps"
+      },
+      "adjustable_parameters": ["badge.fill", "badge.text_color"],
+      "constraints": "Native circle badge labeled A, B, C..."
+    }
+  ]
+}

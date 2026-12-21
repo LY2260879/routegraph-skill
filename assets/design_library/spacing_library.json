@@ -1,0 +1,65 @@
+{
+  "schema_version": "routegraph.resource-library.v1",
+  "library": "spacing",
+  "name": "Spacing & Alignment Library",
+  "name_zh": "间距与对齐规范库",
+  "items": [
+    {
+      "id": "spacing-academic-standard",
+      "name": "Academic Content-Driven Standard (v1.2.0 Baseline)",
+      "name_zh": "标准内容驱动紧凑间距（v1.2.0 基线）",
+      "applicable_scenarios": ["全部标准科研路线图", "内容驱动最小充分矩形框"],
+      "parameters": {
+        "padding_cm": "$tokens.box.padding_cm",
+        "padding_pt": "$tokens.box.padding_pt",
+        "node_gap": "$tokens.spacing.node_gap_pt",
+        "tier_gap": "$tokens.spacing.tier_gap_pt",
+        "column_gap": "$tokens.spacing.column_gap_pt",
+        "column_row_gap": "$tokens.spacing.column_row_gap_pt",
+        "outer_channel_gap": "$tokens.spacing.outer_channel_gap_pt",
+        "outer_channel_spacing": "$tokens.spacing.outer_channel_spacing_pt",
+        "sizing": "$tokens.sizing"
+      },
+      "adjustable_parameters": ["node.padding_cm", "layout.node_gap", "layout.tier_gap", "layout.column_gap", "layout.column_row_gap"],
+      "constraints": "Inherits verified 0.4 cm L/R, 0.25 cm T/B padding and content_driven sizing verbatim."
+    },
+    {
+      "id": "spacing-compact-dense",
+      "name": "Compact Dense Rhythm",
+      "name_zh": "高密度紧凑节奏",
+      "applicable_scenarios": ["6+ 步纵向双栏对比", "多容器嵌套图节约版面"],
+      "parameters": {
+        "padding_cm": "$tokens.box.padding_cm",
+        "padding_pt": "$tokens.box.padding_pt",
+        "node_gap": 20,
+        "tier_gap": 26,
+        "column_gap": 44,
+        "column_row_gap": 18,
+        "outer_channel_gap": 36,
+        "outer_channel_spacing": 20,
+        "sizing": "$tokens.sizing"
+      },
+      "adjustable_parameters": ["layout.tier_gap", "layout.column_row_gap", "layout.column_gap"],
+      "constraints": "Tightens inter-node gaps while strictly preserving verified internal box padding (0.4/0.25 cm)."
+    },
+    {
+      "id": "spacing-airy-presentation",
+      "name": "Airy Presentation Whitespace",
+      "name_zh": "舒展汇报留白节奏",
+      "applicable_scenarios": ["3-4 步核心汇报图", "极简细线风", "高呼吸感 PPT 页面"],
+      "parameters": {
+        "padding_cm": [0.45, 0.28, 0.45, 0.28],
+        "padding_pt": [12.756, 7.937, 12.756, 7.937],
+        "node_gap": 32,
+        "tier_gap": 38,
+        "column_gap": 68,
+        "column_row_gap": 26,
+        "outer_channel_gap": 48,
+        "outer_channel_spacing": 24,
+        "sizing": "$tokens.sizing"
+      },
+      "adjustable_parameters": ["layout.node_gap", "layout.tier_gap", "layout.column_gap"],
+      "constraints": "Increases external breathing room without inflating box widths beyond content-driven bounds."
+    }
+  ]
+}

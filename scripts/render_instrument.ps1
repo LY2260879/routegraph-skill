@@ -1,14 +1,20 @@
 param(
     [Parameter(Mandatory=$true)][string]$PlanPath,
-    [Parameter(Mandatory=$true)][string]$OutputPath
+    [Parameter(Mandatory=$true)][string]$OutputPath,
+    [switch]$ExportPdf
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'native_arrows.ps1')
+. (Join-Path $PSScriptRoot 'render_diagram.ps1')
 $plan = Get-Content -LiteralPath $PlanPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($plan.schema_version -ne 'routegraph.render-plan.v1') { throw 'Unsupported render plan' }
 $OutputPath = [IO.Path]::GetFullPath($OutputPath)
 $preview = [IO.Path]::ChangeExtension($OutputPath, '.png')
 $receipt = [IO.Path]::ChangeExtension($OutputPath, '.render.json')
-foreach($p in @($OutputPath,$preview,$receipt)) { if(Test-Path -LiteralPath $p) { throw "Refusing overwrite: $p" } }
+$pdfPath = [IO.Path]::ChangeExtension($OutputPath, '.pdf')
+$checkPaths = @($OutputPath,$preview,$receipt)
+if($ExportPdf){ $checkPaths += $pdfPath }
+foreach($p in $checkPaths) { if(Test-Path -LiteralPath $p) { throw "Refusing overwrite: $p" } }
 foreach($g in $plan.groups) {
     if($g.native) {
         if((Get-FileHash -LiteralPath $g.native.path -Algorithm SHA256).Hash.ToLower() -ne $g.native.sha256) { throw 'Native reference changed after compilation' }
@@ -52,7 +58,18 @@ try {
     $pres.PageSetup.SlideWidth=[single]$plan.canvas[0]
     $pres.PageSetup.SlideHeight=[single]$plan.canvas[1]
     $slide=$pres.Slides.Add(1,12)
-    $slide.Background.Fill.ForeColor.RGB=16777215
+    if($plan.canvas_background) {
+        $slide.FollowMasterBackground=0
+        $slide.Background.Fill.Solid()
+        $slide.Background.Fill.ForeColor.RGB=RG-Color $plan.canvas_background
+    } else {
+        $slide.Background.Fill.ForeColor.RGB=16777215
+    }
+    foreach($panel in @($plan.diagram.panels | Sort-Object z_order)) {
+        $s=RG-DiagramShape $slide $panel
+        $s.Name='panel/'+$panel.id
+        RG-DiagramText $s $panel $plan.font $plan.font_east_asian
+    }
     foreach($item in $plan.groups) {
         $names=@()
         if($item.native) {
@@ -63,8 +80,20 @@ try {
             $range=$source.Shapes.Range([object[]]$item.native.shape_names)
             if($range.Count -gt 1) { $sourceGroup=$range.Group() } else { $sourceGroup=$range.Item(1) }
             $left=$sourceGroup.Left; $top=$sourceGroup.Top
-            $sourceGroup.Copy()
-            $pasted=$slide.Shapes.Paste()
+            # Bounded local retry mirroring progressive_pptx.py:copy_native_batch:
+            # only retries when slide.Shapes.Count is unchanged (no duplicate paste) and rethrows after 3 attempts.
+            $pasted=$null
+            for($clipTry=0; $clipTry -lt 3; $clipTry++) {
+                $beforeCount=$slide.Shapes.Count
+                $sourceGroup.Copy()
+                Start-Sleep -Milliseconds (80 * ($clipTry + 1))
+                try {
+                    $pasted=$slide.Shapes.Paste()
+                    break
+                } catch {
+                    if($slide.Shapes.Count -ne $beforeCount -or $clipTry -eq 2) { throw }
+                }
+            }
             $group=$pasted.Item(1)
             $group.Left=[single]($left+$item.origin[0]-$item.native.source_bounds[0])
             $group.Top=[single]($top+$item.origin[1]-$item.native.source_bounds[1])
@@ -116,10 +145,18 @@ try {
         $s=RG-Text $slide ('annotation/'+$a.id) $a.text $a.box $a.font_size $a.bold
         $textChecks += @{id=('annotation/'+$a.id); width=$s.Width; height=$s.Height; text_width=$s.TextFrame.TextRange.BoundWidth; text_height=$s.TextFrame.TextRange.BoundHeight; overflow=($s.TextFrame.TextRange.BoundWidth -gt $s.Width+1 -or $s.TextFrame.TextRange.BoundHeight -gt $s.Height+1)}
     }
+    $diagramReceipt=$null
+    if($plan.diagram) {
+        $nodeShapes=RG-RenderDiagram $slide $plan.diagram $plan.font $plan.font_east_asian
+        $diagramReceipt=RG-DiagramReceipt $slide $plan.diagram $nodeShapes
+    }
     $pres.SaveAs($OutputPath,24)
     $slide.Export($preview,'PNG',[int]($plan.canvas[0]*2),[int]($plan.canvas[1]*2))
-    @{schema_version='routegraph.render-receipt.v1'; pptx=$OutputPath; sha256=(Get-FileHash -LiteralPath $OutputPath).Hash.ToLower(); plan_sha256=(Get-FileHash -LiteralPath $PlanPath).Hash.ToLower(); groups=$manifest; text_checks=$textChecks; top_level_objects=$slide.Shapes.Count} | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $receipt -Encoding UTF8
-    Write-Output "PPTX=$OutputPath`nPREVIEW=$preview`nRECEIPT=$receipt"
+    if($ExportPdf) { $pres.SaveAs($pdfPath,32) }
+    @{schema_version='routegraph.render-receipt.v1'; pptx=$OutputPath; sha256=(Get-FileHash -LiteralPath $OutputPath).Hash.ToLower(); plan_sha256=(Get-FileHash -LiteralPath $PlanPath).Hash.ToLower(); groups=$manifest; text_checks=$textChecks; diagram=$diagramReceipt; top_level_objects=$slide.Shapes.Count} | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $receipt -Encoding UTF8
+    $outLines = "PPTX=$OutputPath`nPREVIEW=$preview`nRECEIPT=$receipt"
+    if($ExportPdf){ $outLines += "`nPDF=$pdfPath" }
+    Write-Output $outLines
 } finally {
     foreach($source in $sources.Values) { $source.Saved=-1; $source.Close() }
     if($pres) { $pres.Saved=-1; $pres.Close() }

@@ -1,0 +1,22 @@
+{
+  "source_scene_sha256": "f7703fdcd3531d398df4756bab52dc617b7a2255513f445e15ccf651ebbfae67",
+  "changes": [
+    {
+      "collection": "groups",
+      "id": "drawing-group",
+      "translate": [
+        10,
+        15
+      ],
+      "reason": "Move the module, panel and text together, then refresh attached native connectors"
+    },
+    {
+      "collection": "texts",
+      "id": "repair-label",
+      "set": {
+        "text": "Local correction: verified native connections and continuous routes"
+      },
+      "reason": "Record the reviewed return route"
+    }
+  ]
+}

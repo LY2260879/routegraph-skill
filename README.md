@@ -12,65 +12,21 @@ It is designed for scientific and engineering workflows where the final output s
 
 This example shows the reference-to-output workflow, including local correction after review. Text, panels and arrows are native editable objects. Reading the reference and checking its scientific meaning remain Agent tasks.
 
-## Content-driven template library (Visio-inspired)
+## Visio-inspired component & template library
 
-Beyond reference reconstruction, RouteGraph includes a decoupled **7 layout templates × 7 visual styles × 12 Visio-inspired design resource libraries** system on the same native PowerPoint COM pipeline (`pictures == 0`, no second drawing engine). One semantic `route-spec` can switch cleanly between journal monochrome and modern presentation layouts without rewriting scientific content.
+![RouteGraph Visio-inspired component and template system overview](assets/examples/template_showcase/routegraph_design_system_overview.png)
 
-### Layout templates by research structure (7 layouts)
+[Template registry & specification](references/template_library.md) · [Design selection guide](references/design_selection_guide.md) · [Visio design research](docs/visio_scientific_roadmap_design_research.md)
 
-| Category | Template ID | Best For |
-| :--- | :--- | :--- |
-| **Paper & Method Comparison** | `academic-monochrome` | Journal-standard vertical roadmaps, dual-path method comparisons, shared-input convergence |
-| **Staged & Proposal Roadmaps** | `modular-zoned` | Multi-stage frameworks with Visio-style containers & header bands (defenses, NSFC proposals) |
-| **16:9 Slide Overview** | `horizontal-chevron` | Left-to-right 3–5 stage chevron progression with step detail cards |
-| **Parallel / Multi-Layer** | `research-swimlane` | Horizontal/vertical swimlanes separating observation, modeling, and validation tracks |
-| **Closed-Loop Optimization** | `iterative-feedback` | Forward core pipeline + decision diamond gate + labeled dashed feedback loop |
-| **Top-Down Decomposition** | `hierarchical-tree` | Overall objective → sub-modules → concrete methods / metrics hierarchy |
-| **3-Column Framework** | `input-process-output` | Elsevier-style Input → Core Model/Process → Multi-dimensional Output |
-
-### Composable visual styles (7 styles, orthogonal to any layout)
-
-- **Monochrome & Grayscale (Print / Journal Ready)**: `classic-monochrome` (strict black-and-white sharp boxes), `modern-monochrome` (subtle rounded cards + charcoal hairlines), `grayscale-hierarchy` (3-tier soft gray fills + header bands), `minimal-outline` (pill endpoints + airy whitespace), and `visio-modular` (Visio stage badges, header bands & left accent bars).
-- **Low-Saturation Academic Accents (Presentations & Proposals, print-safe)**: `academic-blue-accent` (slate blue `#2B4C7E`) and `academic-green-accent` (forest teal `#2A5C52`), plus 12 swappable atomic resource libraries (`color`, `shape`, `arrow`, `connector`, `typography`, `container`, `layout`, `spacing`, `symbol`, `marker`, `annotation`, `canvas` — 77 resources in total).
-
-### Classic academic monochrome (`academic-monochrome`)
-
-![Classic academic monochrome technical roadmap](assets/template_library/academic-monochrome/reference/reference_preview.png)
-
-[Template registry & specification](references/template_library.md) · [View example spec](assets/template_library/academic-monochrome/examples/pm25_counterfactual.spec.json)
-
-Strict publication monochrome with content-driven minimum bounding boxes, mixed `SimHei` + `Times New Roman` typography, native PowerPoint superscripts/subscripts, and unbroken bound connectors (`BeginConnect`/`EndConnect`).
-
-### Visio-inspired modular & horizontal presentation styles
-
-![Academic green modular technical roadmap](assets/examples/template_showcase/academic_green_modular.png)
-
-![Horizontal chevron academic blue technical roadmap](assets/examples/template_showcase/horizontal_chevron_blue.png)
-
-[Design selection guide](references/design_selection_guide.md) · [Visio design research](docs/visio_scientific_roadmap_design_research.md)
-
-The exact same scientific logic rendered as a staged modular container diagram (`modular-zoned` + `academic-green-accent`) and a 16:9 horizontal chevron roadmap (`horizontal-chevron` + `academic-blue-accent`). Every container, accent bar, chevron, text block, and connector remains a native editable PowerPoint object.
+Beyond reference reconstruction, RouteGraph provides a decoupled **12 Visio-inspired design resource libraries (77 native PowerPoint primitives) × 7 layout templates × 7 visual style presets** system on the same PowerPoint COM pipeline (`pictures == 0`, no second drawing engine). One semantic `route-spec` can switch cleanly between strict journal monochrome (`academic-monochrome`) and presentation-ready Visio-style layouts (`modular-zoned`, `horizontal-chevron`, `research-swimlane`, `iterative-feedback`, `hierarchical-tree`, `input-process-output`) while keeping every shape and bound connector 100% editable.
 
 <details>
-<summary>More native PPT showcases: Warm Ochre IPO · 17 Visio-Inspired Shapes · 6 Cross-Domain Cases</summary>
-
-#### Input–Process–Output 3-column layout (`input-process-output`)
-![Warm ochre IPO 3-column roadmap](assets/examples/template_showcase/ipo_warm_ochre.png)
-
-#### 17 Visio-inspired native PowerPoint shapes (`assets/design_library/shape/`)
-![17 Visio-inspired native PowerPoint shapes](assets/examples/template_showcase/visio_shape_atlas.png)
-
-#### Cross-domain generalization across 6 disciplines
-Validated across single-cell RNA-seq, electrocatalysis DFT vs. MLIP, flood hydrology, clinical multi-omics, robotics swimlanes, and solid-state battery optimization:
+<summary>Cross-domain native PPT generalization (6 disciplines) & CLI quick start</summary>
 
 ![Cross-domain generalization across 6 disciplines](assets/examples/template_showcase/cross_domain_6cases.png)
 
-</details>
-
-### Quick start (template library & AI design advisor)
-
 ```powershell
-# Inspect registered layout templates, visual styles, and 12 design resource libraries
+# Inspect templates, visual styles, and 12 Visio-inspired design resource libraries
 python scripts/reconstruction/templates.py --list
 python scripts/reconstruction/visual_styles.py --list
 python scripts/reconstruction/design_library.py --validate-all
@@ -87,6 +43,8 @@ python scripts/reconstruction/verify.py build/pm25_green.pptx --scene build/pm25
 ```
 
 When `--template` and `--visual-style` are omitted, all existing workflows and defaults remain unchanged.
+
+</details>
 
 ## Scientific instrument example
 

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" fill="none">
+  <g transform="translate(8, 8) scale(0.8125)">
+    
+  <defs>
+    <linearGradient id="rgBg_dk" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3154"/>
+      <stop offset="100%" stop-color="#13203A"/>
+    </linearGradient>
+    <linearGradient id="rgLoop_dk" x1="42" y1="34" x2="96" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#2BB0B8"/>
+      <stop offset="100%" stop-color="#6B7CE0"/>
+    </linearGradient>
+    <linearGradient id="rgLeg_dk" x1="66" y1="68" x2="102" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B7CE0"/>
+      <stop offset="100%" stop-color="#34C197"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#rgBg_dk)" stroke="#324B76" stroke-width="2"/>
+
+  <g fill="#4A6799" opacity="0.28">
+    <circle cx="24" cy="24" r="1.5"/><circle cx="44" cy="24" r="1.5"/><circle cx="64" cy="24" r="1.5"/><circle cx="84" cy="24" r="1.5"/><circle cx="104" cy="24" r="1.5"/>
+    <circle cx="24" cy="104" r="1.5"/><circle cx="44" cy="104" r="1.5"/><circle cx="64" cy="104" r="1.5"/><circle cx="84" cy="104" r="1.5"/><circle cx="104" cy="104" r="1.5"/>
+  </g>
+
+  <path d="M 45 37 H 78 C 88 37 94 43 94 52 C 94 61 88 67 78 67 H 45"
+        stroke="url(#rgLoop_dk)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 67 67 V 85 C 67 90 71 94 76 94 H 90"
+        stroke="url(#rgLeg_dk)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 86 84.5 L 102 94 L 86 103.5 Z" fill="#34C197"/>
+
+  <rect x="30" y="28" width="14" height="72" rx="7" fill="#F8FAFC"/>
+
+  <circle cx="44" cy="37" r="4.2" fill="#162542" stroke="#38BDF8" stroke-width="2.6"/>
+  <circle cx="44" cy="67" r="4.2" fill="#162542" stroke="#2BB0B8" stroke-width="2.6"/>
+  <circle cx="67" cy="67" r="4.5" fill="#F8FAFC" stroke="#6B7CE0" stroke-width="2.8"/>
+
+  </g>
+  <text x="132" y="59" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">
+    <tspan fill="#F0F6FC">Route</tspan><tspan fill="#38BDF8">Graph</tspan>
+  </text>
+  <rect x="364" y="33" width="60" height="24" rx="12" fill="#38BDF8" opacity="0.16" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="394" y="49" text-anchor="middle" font-family="'Segoe UI', -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#38BDF8">SKILL</text>
+  <text x="134" y="88" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14.5" font-weight="500" fill="#94A3B8" letter-spacing="0.1">Editable Native PowerPoint · Visio-Inspired Library</text>
+</svg>

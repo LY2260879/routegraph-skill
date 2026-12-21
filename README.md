@@ -1,4 +1,10 @@
-# RouteGraph Skill
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/routegraph-banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/routegraph-banner-light.svg" />
+    <img alt="RouteGraph Skill" src="assets/branding/routegraph-banner-light.svg" width="460" />
+  </picture>
+</p>
 
 RouteGraph is an Agent Skill for turning technical route diagrams, paper figures, screenshots, sketches, or structured research descriptions into editable PowerPoint diagrams.
 
@@ -166,6 +172,7 @@ The templates cast PowerPoint COM line weights and freeform coordinates to `[sin
 - `assets/design_library/`: 12 independent Visio-inspired design resource libraries (77 atomic resources, `design_tokens.json`, and 7 visual style presets).
 - `assets/templates/`: reusable PowerShell COM drawing templates (`four_panel_route_template.ps1`, `pm25_counterfactual_framework.ps1`, `continuous_arrow_regression.ps1`).
 - `assets/style_presets/`: visual style presets.
+- `assets/branding/`: vector SVG icon, light/dark README banners, and GitHub social preview cover.
 - `assets/examples/`: bundled editable examples (`reconstruction_workflow/`, `photonion_exterior/`, `instrument_reconstruction/`, `complex_diagram/`, `template_showcase/`).
 - `docs/`: scientific design language guides, semantic shape selection guide, and Visio design research.
 - `references/`: focused guidance for Diagram Graph, template library, design selection, arrows, text normalization, PowerPoint COM, experience library, and progressive playback.

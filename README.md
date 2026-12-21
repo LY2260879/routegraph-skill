@@ -6,9 +6,13 @@
   </picture>
 </p>
 
+English · [简体中文](README.zh-CN.md) · [![Release](https://img.shields.io/github/v/release/LY2260879/routegraph-skill?label=Release&color=0F768E)](https://github.com/LY2260879/routegraph-skill/releases/latest) [![Scene unit tests](https://github.com/LY2260879/routegraph-skill/actions/workflows/tests.yml/badge.svg)](https://github.com/LY2260879/routegraph-skill/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-1F6E5C.svg)](LICENSE)
+
 RouteGraph is an Agent Skill for turning technical route diagrams, paper figures, screenshots, sketches, or structured research descriptions into editable PowerPoint diagrams.
 
 It is designed for scientific and engineering workflows where the final output should be native PowerPoint shapes, text boxes, and connectors rather than a flattened screenshot — bringing Visio-grade diagramming discipline directly inside PowerPoint.
+
+[1-minute walkthrough](#1-minute-walkthrough) · [Technical route](#technical-route-example) · [Visio library](#visio-inspired-component--template-library) · [Instrument](#scientific-instrument-example) · [Install](#installation) · [Repository layout](#repository-layout)
 
 ## 1-minute walkthrough
 
@@ -68,7 +72,7 @@ This Photonion exterior illustration contains 39 named components, including the
 
 Exterior proportions and small panel features are illustrative. The original photograph supplied the visual reference, and scientific interpretation was reviewed by the Agent.
 
-### Sequential COM construction (逐组件动画展示)
+### Sequential COM construction
 
 Watch this Photonion instrument build up in a new PowerPoint slide. PowerPoint COM adds one native component group or shape at each step, following the source slide's object order. `--batch-size 1` keeps each component group and its complete text together.
 
@@ -76,7 +80,10 @@ Use Windows with Microsoft PowerPoint installed and a logged-in desktop session.
 
 ```powershell
 python -m pip install pywin32
-python scripts/progressive_pptx.py --source-pptx assets/examples/photonion_exterior/photonion.pptx --output-dir build/photonion-progressive-001 --mode progressive --batch-size 1 --duration 30 --live-only
+python scripts/progressive_pptx.py `
+  --source-pptx assets/examples/photonion_exterior/photonion.pptx `
+  --output-dir build/photonion-progressive-001 `
+  --mode progressive --batch-size 1 --duration 30 --live-only
 ```
 
 `--duration 30` sets the construction pacing target in seconds. COM copying and saving can add time. Choose a new output directory for each run, such as `build/photonion-progressive-002` on the next run. PowerPoint remains open for editing when construction finishes.
@@ -107,7 +114,11 @@ PowerPoint COM automation is Windows-specific. The generated diagrams are intend
 
 ## Installation
 
-Install the repository as a `routegraph` folder in your agent’s skills directory. Run from the repository root:
+**With an Agent (Antigravity, Codex, Claude Code, etc.)** that can load local skills and run Windows PowerShell commands, paste this request directly:
+
+> Install the RouteGraph skill from https://github.com/LY2260879/routegraph-skill into my active skills directory as `routegraph` (keeping any existing copy backed up). Verify `SKILL.md` is loaded and run `python -m unittest discover -s tests -v` to confirm the environment is ready.
+
+**Manual installation (Windows PowerShell)** from the cloned repository root:
 
 ```powershell
 # Antigravity / standard .agents skills directory:
@@ -187,7 +198,10 @@ The templates cast PowerPoint COM line weights and freeform coordinates to `[sin
 - `scripts/progressive_pptx.py`: sequential and multi-cursor swarm live PowerPoint construction.
 - `tests/`: 101 standard-library unit tests and Windows/PowerPoint integration regressions.
 
-## Scientific Figure Reconstruction
+## Advanced Technical Details & Validation
+
+<details>
+<summary>Scientific figure reconstruction pipeline, CLI commands, and test suites</summary>
 
 The existing route templates are unchanged. Instrument reconstruction and Diagram Graph share the incremental path:
 
@@ -204,9 +218,15 @@ The bundled exploded instrument case is derived from a previous generated PPT, *
 Run from this skill folder, choosing unused output filenames:
 
 ```powershell
-python scripts/reconstruction/scene.py assets/examples/instrument_reconstruction/charging_collection.reviewed.scene.json --out build/instrument.plan.json
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render_instrument.ps1 -PlanPath build/instrument.plan.json -OutputPath build/instrument.pptx
-python scripts/reconstruction/verify.py build/instrument.pptx --scene assets/examples/instrument_reconstruction/charging_collection.reviewed.scene.json --plan build/instrument.plan.json --receipt build/instrument.render.json --out build/instrument.validation.json
+python scripts/reconstruction/scene.py `
+  assets/examples/instrument_reconstruction/charging_collection.reviewed.scene.json `
+  --out build/instrument.plan.json
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render_instrument.ps1 `
+  -PlanPath build/instrument.plan.json -OutputPath build/instrument.pptx
+python scripts/reconstruction/verify.py build/instrument.pptx `
+  --scene assets/examples/instrument_reconstruction/charging_collection.reviewed.scene.json `
+  --plan build/instrument.plan.json --receipt build/instrument.render.json `
+  --out build/instrument.validation.json
 ```
 
 PowerPoint COM needs a desktop login session. Use `pwsh` if preferred. New commands refuse to overwrite inputs or outputs and close only the presentations they opened.
@@ -221,19 +241,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_template_regressio
 
 See [audit and architecture](references/reconstruction_audit.md), [Diagram Graph](references/diagram_graph.md), [scene contract and limits](references/instrument_reconstruction.md), and [Phase 1 acceptance report](references/phase1_acceptance.md).
 
-## Photo exterior extension
+</details>
+
+<details>
+<summary>Photo exterior extension & v0.4.0 update scope</summary>
+
+### Photo exterior extension
 
 The shared Cuboid compiler supports either visible side for an above-object oblique view. Panel adds named rectangle/ellipse features for visible controls, openings and grilles; features must remain inside the panel and use material tone keys. This extends the same renderer and leaves legacy scene output unchanged.
 
 See [photo exterior workflow](references/photo_exterior.md). A photo-specific palette is supplied with `scene.py SCENE --style PALETTE --out PLAN`; it remains separate from the component geometry. The library does not infer concealed interiors or instrument readings.
 
-## Update scope and validation
+### Update scope and validation
 
 This update integrates **Diagram Graph**, the **7-template Professional Template Library**, the **12-library Visio-Inspired Design Resource System (77 resources & 7 visual styles)**, and the **AI Design Advisor** directly into the shared native PowerPoint COM pipeline (`scene.py → render_instrument.ps1 → verify.py`).
 
 - **101 standard-library unit tests** cover instrument reconstruction, Diagram Graph routing, pairwise resource compatibility, template compliance, Visio design library validation, and playback planning. GitHub Actions runs them on Python 3.10 and 3.12.
 - Windows desktop regressions exercise real PowerPoint COM rendering, bound connector movement, continuous dashed polylines, and save/reopen persistence.
 - Automatic image recognition/OCR, Scientific Flat and Anime Tech instrument presets remain future work.
+
+</details>
 
 ## Notes
 

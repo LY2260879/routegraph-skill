@@ -2,9 +2,14 @@
 
 All notable changes to the RouteGraph Skill are documented in this file.
 
-## [Unreleased — Candidate Branch `antigravity/template-library`]
+## [0.4.0] — 2026-12-22
 
-### Added & Changed — Scientific Design Language, Visio Semantic Shapes, Native Vector Icons, Tiered Diagnostics & Black-Box Verification (`v2.0.0-dev`, 2026-12-08)
+### Added — Branding, Bilingual Documentation & Demo Walkthrough
+- **Repository Branding & Onboarding**:
+  - Added pure-vector SVG monogram icon (`assets/branding/routegraph-icon.svg`), dark/light adaptive README header banners (`routegraph-banner-light.svg` / `routegraph-banner-dark.svg`), and `1280×640` GitHub social preview (`assets/branding/social-preview.png`).
+  - Embedded a 1-minute narrated walkthrough demo video (`routegraph-demo.mp4`), added status/release badges, quick-navigation links, a one-prompt Agent installation guide, collapsible technical sections, and a full Simplified Chinese README (`README.zh-CN.md`).
+
+### Added & Changed — Scientific Design Language, Visio Semantic Shapes, Native Vector Icons, Tiered Diagnostics & Black-Box Verification (2026-12-08)
 - **Unified Scientific Design Language & 3 Task Modes**:
   - Codified Scientific Logic First, Minimal Sufficient Graphical Representation, Native Editability First, and explicit task mode routing (`reference_reconstruction`, `scientific_design`, `style_redesign`) across `SKILL.md`, `references/design_selection_guide.md`, `docs/routegraph_scientific_design_language.md`, `docs/routegraph_semantic_shape_selection_guide.md`, and `docs/routegraph_black_white_roadmap_design_guide.md`.
   - Extended `scripts/reconstruction/design_advisor.py` with `TASK_MODES`, `classify_task_mode()`, `extract_logical_graph()`, `verify_logical_equivalence()`, and restrained `recommend_node_semantic_shapes()`.

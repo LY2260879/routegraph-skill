@@ -10,6 +10,12 @@ RouteGraph is an Agent Skill for turning technical route diagrams, paper figures
 
 It is designed for scientific and engineering workflows where the final output should be native PowerPoint shapes, text boxes, and connectors rather than a flattened screenshot — bringing Visio-grade diagramming discipline directly inside PowerPoint.
 
+## 1-minute walkthrough
+
+Watch RouteGraph turn paper figures, instrument photos, and methodology text into 100% editable native PowerPoint decks (Chinese voiceover with subtitles):
+
+https://github.com/user-attachments/assets/ccf11fa2-99a4-4179-bff0-14cf036f52a4
+
 ## Technical route example
 
 ![RouteGraph reference-to-PowerPoint workflow](assets/examples/reconstruction_workflow/preview.png)

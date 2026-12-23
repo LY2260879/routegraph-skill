@@ -100,23 +100,28 @@ def render(args, manifest, waves, events, ready, cancel, result):
     import win32com.client
     pythoncom.CoInitialize()
     app=source=destination=None
-    report=dict(status='running',mode=args.mode,execution='single COM worker, native copy batches, presentation cursor overlay',
+    report=dict(status='running',mode=args.mode,order=getattr(args,'order','source'),execution='single COM worker, zero-flicker native visibility reveal, presentation cursor overlay',
                 source=str(args.source_pptx),units=len(manifest['units']),cursors=args.cursors if args.mode=='swarm' else 1,steps=[])
     source_hash=hashlib.sha256(args.source_pptx.read_bytes()).hexdigest()
     frames=[]
+    revealed=set()
+    slide=None
     try:
         app=win32com.client.Dispatch('PowerPoint.Application')
         app.Visible=-1
         source=app.Presentations.Open(str(args.source_pptx),-1,0,0)
-        destination=app.Presentations.Add(-1)
+        # Prepare the native slide off-screen first so all shapes start hidden without an initial flash.
+        destination=app.Presentations.Add(0)
         destination.PageSetup.SlideWidth=manifest['canvas'][0]
         destination.PageSetup.SlideHeight=manifest['canvas'][1]
-        # Copy the slide master, theme and background, then clear the new canvas.
         source.Slides.Item(args.slide).Copy()
         slide=destination.Slides.Paste(1).Item(1)
-        for index in range(slide.Shapes.Count,0,-1):
-            slide.Shapes.Item(index).Delete()
-        window=destination.Windows.Item(1)
+        if slide.Shapes.Count!=len(manifest['units']):
+            raise RuntimeError('Pasted native slide object count differs from manifest')
+        if args.mode!='instant':
+            for index in range(1,slide.Shapes.Count+1):
+                slide.Shapes.Item(index).Visible=0
+        window=destination.NewWindow()
         window.WindowState=3
         window.ViewType=1
         window.View.GotoSlide(1)
@@ -150,8 +155,6 @@ def render(args, manifest, waves, events, ready, cancel, result):
             path=frame_dir/'frame_0000.png'
             slide.Export(str(path),'PNG',width,height)
             frames.append(path)
-        copied={}
-        source_slide=source.Slides.Item(args.slide)
         started=time.perf_counter()
         for number,jobs in enumerate(waves,1):
             if cancel.is_set():
@@ -167,36 +170,24 @@ def render(args, manifest, waves, events, ready, cancel, result):
                 raise InterruptedError('Cancelled before the next native batch')
             indices=sorted(index for job in jobs for index in job['indices'])
             for index in indices:
-                if index in copied:
+                if index in revealed:
                     raise RuntimeError('Drawing unit scheduled twice')
-            originals=source_slide.Shapes.Range(tuple(index+1 for index in indices))
-            pasted_range=copy_native_batch(originals,slide)
-            if pasted_range.Count!=len(indices):
-                raise RuntimeError('Native batch size differs from the scheduled units')
-            for position,index in enumerate(indices,1):
-                original=source_slide.Shapes.Item(index+1)
-                pasted=pasted_range.Item(position)
-                pasted.Name=manifest['units'][index]['name']
-                pasted.Left=original.Left
-                pasted.Top=original.Top
-                copied[index]=pasted
-            restore_bindings(copied,manifest['bindings'])
-            # Reestablish source stacking after every spatial batch.
-            for index in sorted(copied):
-                copied[index].ZOrder(0)
+                if args.mode!='instant':
+                    slide.Shapes.Item(index+1).Visible=-1
+                revealed.add(index)
             pythoncom.PumpWaitingMessages()
             if frames:
                 path=frame_dir/f'frame_{number:04d}.png'
                 slide.Export(str(path),'PNG',width,height)
                 frames.append(path)
-            report['steps'].append(dict(wave=number,indices=indices,completed=len(copied),actual_objects=slide.Shapes.Count))
-            events.put(dict(type='progress',completed=len(copied),total=len(manifest['units'])))
+            report['steps'].append(dict(wave=number,indices=indices,completed=len(revealed),actual_objects=len(revealed)))
+            events.put(dict(type='progress',completed=len(revealed),total=len(manifest['units'])))
             if args.mode=='progressive':
                 target=started+args.duration*number/len(waves) if args.duration is not None else time.perf_counter()+wait
                 if cancel.wait(max(0,target-time.perf_counter())):
                     raise InterruptedError('Cancelled between native batches')
         report['actual_construction_seconds']=time.perf_counter()-started
-        if len(copied)!=len(manifest['units']) or slide.Shapes.Count!=len(copied):
+        if len(revealed)!=len(manifest['units']) or slide.Shapes.Count!=len(revealed):
             raise RuntimeError('Final drawing unit inventory differs')
         final=args.output_dir/'progressive.pptx'
         destination.SaveAs(str(final),24)
@@ -226,6 +217,10 @@ def render(args, manifest, waves, events, ready, cancel, result):
         report['traceback']=traceback.format_exc()
         if destination is not None:
             try:
+                if slide is not None and isinstance(error,InterruptedError):
+                    for index in range(slide.Shapes.Count,0,-1):
+                        if (index-1) not in revealed:
+                            slide.Shapes.Item(index).Delete()
                 destination.SaveAs(str(args.output_dir/'partial.pptx'),24)
             except Exception as save_error:
                 report['partial_save_error']=str(save_error)
@@ -259,6 +254,7 @@ def main():
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--slide',type=int,default=1)
     parser.add_argument('--mode',choices=['instant','progressive','swarm'],default='progressive')
+    parser.add_argument('--order',choices=['source','top-to-bottom','left-to-right','auto'],default='source')
     parser.add_argument('--batch-size',type=int,default=1)
     parser.add_argument('--cursors',type=int,default=12)
     timing=parser.add_mutually_exclusive_group()
@@ -282,7 +278,8 @@ def main():
         parser.error('canvas-rect requires finite x y and positive width height')
     args.source_pptx=args.source_pptx.expanduser().resolve()
     manifest=read_units(args.source_pptx,args.slide)
-    waves=plan_waves(manifest['units'],args.mode,args.cursors,args.batch_size,args.max_waves)
+    waves=plan_waves(manifest['units'],args.mode,args.cursors,args.batch_size,args.max_waves,
+                     order=args.order,bindings=manifest['bindings'],canvas=manifest['canvas'])
     args.output_dir=args.output_dir.expanduser().resolve()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     (args.output_dir/'schedule.json').write_text(json.dumps(dict(manifest=manifest,waves=waves),ensure_ascii=False,indent=2),encoding='utf-8')

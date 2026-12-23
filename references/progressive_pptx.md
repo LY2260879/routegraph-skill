@@ -29,6 +29,7 @@ python scripts/progressive_pptx.py --source-pptx FIGURE.pptx --output-dir NEW_SW
 | `--mode progressive` | 按源顺序逐单元或分批构建 |
 | `--mode swarm` | 空间批次与多个演示光标 |
 | `--mode instant` | 同一原生复制流程一次加入全部单元 |
+| `--order source` | 播放顺序：`source`（源层次）、`top-to-bottom`（从上到下逐流程）、`left-to-right`（从左到右分栏逐流程）、`auto`（按构图自动判断） |
 | `--batch-size 1` | 逐步模式每轮单元数 |
 | `--cursors 12` | 集群演示光标数，范围 2–30 |
 | `--duration 30` | 构建等待节奏目标秒数 |

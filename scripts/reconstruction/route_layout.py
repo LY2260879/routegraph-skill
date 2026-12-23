@@ -514,7 +514,15 @@ def compile_route_spec(
     # Check if any columns tier defines headers or footers
     has_title = bool(spec.get("show_title") and spec.get("title"))
     title_h = (float(metrics["diagram:title"]["text_height_pt"]) + 8.0) if has_title else 0.0
-    title_gap = (44.0 if spec.get("zones") else 12.0) if has_title else 0.0
+    use_zones_early = bool(spec.get("zones")) or layout_mode == "modular_zoned" or bool(cont_cfg.get("enabled", False))
+    first_tier_zoned = bool(spec.get("zones")) or (
+        use_zones_early and bool(tiers) and (
+            bool(tiers[0].get("zone_title"))
+            or (layout_mode == "modular_zoned" and tiers[0].get("type", "row") == "row" and len(tiers[0].get("nodes", [])) >= 2)
+        )
+    )
+    z_pad_top_early = float(cont_cfg.get("padding", [14.0, 34.0, 14.0, 14.0])[1])
+    title_gap = (max(48.0, z_pad_top_early + 16.0) if first_tier_zoned else 14.0) if has_title else 0.0
 
     # Map node -> explicit zone index so stacked multi-zone layouts reserve clean inter-zone vertical gaps
     node_zone_idx: dict[str, int] = {}
@@ -592,6 +600,9 @@ def compile_route_spec(
             if t_idx > 0 and spec.get("zones") and tier_zone_idx.get(t_idx) != tier_zone_idx.get(t_idx - 1):
                 z_pad = cont_cfg.get("padding", [14.0, 34.0, 14.0, 14.0])
                 gap_before = max(gap_before, float(z_pad[1]) + float(z_pad[3]) + 22.0)
+            elif t_idx > 0 and use_zones and not spec.get("zones") and ttype == "row" and (tier.get("zone_title") or (layout_mode == "modular_zoned" and len(tier.get("nodes", [])) >= 2)):
+                z_pad = cont_cfg.get("padding", [14.0, 34.0, 14.0, 14.0])
+                gap_before = max(gap_before, float(z_pad[1]) + 22.0)
             if ttype == "columns" and col_header_info[t_idx]["has_hdr"] and col_header_info[t_idx]["pos"] == "above_columns":
                 gap_before = max(gap_before, col_header_info[t_idx]["hdr_h"] + 16.0)
 
@@ -1410,12 +1421,13 @@ def compile_route_spec(
                 m_lbl = metrics[f"conn:{cid}"]
                 lw = float(m_lbl["text_width_pt"]) + 10.0
                 lh = max(edge_label_h, float(m_lbl["text_height_pt"]) + 4.0)
-                if ctype == "feedback":
-                    # Place feedback label cleanly alongside the outer vertical return channel
+                avail_stub = abs(channel_x - src_x) - 10.0
+                if ctype == "feedback" or lw > avail_stub:
+                    # Place label cleanly alongside the outer vertical return channel so it NEVER overlaps source/target boxes
                     ly = (src_y + tgt_y) / 2.0 - lh / 2.0
-                    lx = (channel_x + 6.0) if side == "right" else max(4.0, channel_x - 6.0 - lw)
+                    lx = (channel_x + 8.0) if side == "right" else max(4.0, channel_x - 8.0 - lw)
                     if side == "right" and lx + lw > canvas_w - 8.0:
-                        canvas_w = round(lx + lw + 16.0, 1)
+                        canvas_w = round(lx + lw + 18.0, 1)
                     texts.append(_make_text_item(f"label-{cid}", conn["label"], [lx, ly, lw, lh], lfs, cfg, align=1 if side == "right" else 3))
                 else:
                     mid_x = (src_x + channel_x) / 2.0
@@ -1586,6 +1598,7 @@ def main() -> None:
     parser.add_argument("--measure-backend", choices=["auto", "com", "heuristic"], default=None, help="Text measurement backend")
     parser.add_argument("--out", type=Path, required=True, help="Output routegraph.diagram.v1 scene JSON path")
     parser.add_argument("--plan", type=Path, default=None, help="Optional compiled render-plan output JSON path")
+    parser.add_argument("--overwrite", action="store_true", help="Allow overwriting existing output scene/plan files")
     args = parser.parse_args()
 
     spec = _read_json(args.spec)
@@ -1617,12 +1630,12 @@ def main() -> None:
         visual_style_id=args.visual_style,
         design_resources=res_map or None,
     )
-    _write_json(args.out, scene, overwrite=False)
+    _write_json(args.out, scene, overwrite=args.overwrite)
 
     if args.plan:
         from diagram import compile_diagram
         plan = compile_diagram(scene, args.out, style={})
-        _write_json(args.plan, plan, overwrite=False)
+        _write_json(args.plan, plan, overwrite=args.overwrite)
 
 
 if __name__ == "__main__":

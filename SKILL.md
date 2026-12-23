@@ -11,6 +11,31 @@ Create editable PowerPoint technical route diagrams, not flattened screenshots. 
 
 RouteGraph optimizes for correct scientific and workflow logic first. Visual polish is secondary to arrow topology, readable layout, stable text, and editability.
 
+## Fast-Path Pipeline & Agent Execution Rules (Mandatory)
+
+For any technical roadmap or flowchart request (from text, paper methodology, or restyling), **do NOT bypass the RouteGraph layout compiler** by improvising raw `python-pptx` or ad-hoc COM box coordinates. Always author a `routegraph.route-spec.v1` JSON (see examples under `assets/template_library/`) and run the exact 3-step pipeline:
+
+```powershell
+# 1. Compile route-spec JSON -> diagram.v1 scene + render plan (add --overwrite to re-run in place)
+python scripts/reconstruction/route_layout.py MY_ROUTE.spec.json `
+  --template modular-zoned --visual-style academic-blue-accent --measure-backend com `
+  --out build/route.scene.json --plan build/route.plan.json --overwrite
+
+# 2. Render 100% native editable PPTX + PNG (+ optional PDF) via PowerPoint COM
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/render_instrument.ps1 `
+  -PlanPath build/route.plan.json -OutputPath build/route.pptx -Overwrite
+
+# 3. Verify native editability, arrow continuity, and zero illegal overlaps
+python scripts/reconstruction/verify.py build/route.pptx `
+  --scene build/route.scene.json --plan build/route.plan.json `
+  --receipt build/route.render.json --out build/route.validation.json
+```
+
+- **Environment check**: Native PPTX rendering (`render_instrument.ps1`, `--measure-backend com`, and `progressive_pptx.py`) requires **Windows + installed Microsoft PowerPoint** in a local desktop session (e.g., Antigravity, Codex, Claude Code, or Doubao Desktop with **Local PC / 本地电脑** enabled). On Linux/cloud sandboxes, compile and validate with `--measure-backend heuristic` and inform the user that final COM rendering requires Windows PowerPoint.
+- **Quick Template × Visual Style Cheat Sheet**:
+  - **Templates (`--template`)**: `academic-monochrome` (journal B&W vertical), `modular-zoned` (grouped module bands), `horizontal-chevron` (wide 4-stage PPT), `research-swimlane`, `iterative-feedback`, `hierarchical-tree`, `input-process-output`.
+  - **Visual Styles (`--visual-style`)**: `classic-monochrome`, `modern-monochrome`, `grayscale-hierarchy`, `minimal-outline`, `visio-modular`, `academic-blue-accent`, `academic-green-accent`.
+
 ## Unified Scientific Design Principles & Three Task Modes
 
 Before selecting templates, shapes, or colors, always apply three core principles (see `docs/routegraph_scientific_design_language.md`, `docs/routegraph_semantic_shape_selection_guide.md`, and `docs/routegraph_black_white_roadmap_design_guide.md`):
@@ -61,13 +86,14 @@ For instrument diagrams, exploded views, or instrument photographs, read [refere
 
 ## Optional sequential and mouse-swarm presentations
 
-When requested, use `scripts/progressive_pptx.py` to build an existing native figure into a fresh PowerPoint slide. Read [references/progressive_pptx.md](references/progressive_pptx.md). The original native drawing workflow produces the source PPTX first. Each playback unit is one top-level native shape or component group, including complete text blocks and gradients.
+When requested, use `scripts/progressive_pptx.py` to play back an existing native figure into a fresh PowerPoint slide with zero-flicker native visibility reveal (`Visible = 0 -> -1`, preserving exact original coordinates, stacking order, and bound connectors). Read [references/progressive_pptx.md](references/progressive_pptx.md). The original native drawing workflow produces the source PPTX first. Each playback unit is one top-level native shape or component group, including complete text blocks and gradients.
 
-- For "逐元素叠加" or "一个个画", use `--mode progressive --batch-size 1 --duration 30`.
-- For "鼠标集群" or "多个光标一起画", use `--mode swarm --cursors 12 --duration 30`.
+- For "逐元素叠加" / "从上到下逐流程演示", use `--mode progressive --order top-to-bottom --batch-size 1 --duration 15 --live-only` (or `--order left-to-right` / `--order auto` for wide horizontal roadmaps).
+- For "鼠标集群" / "多个光标一起画", use `--mode swarm --order top-to-bottom --cursors 6 --duration 14 --live-only` (6 cursors keeps vertical roadmaps crisp and avoids overlapping cursor labels; up to 30 supported via `--cursors`).
 - For "直接生成", use the normal renderer or `--mode instant` when copying an existing native PPTX.
+- `--order {source,top-to-bottom,left-to-right,auto}` defaults to `source` for backward compatibility; flow orders automatically bundle zero-area connector anchors, module header bands, Visio card backgrounds/headers/icons, and node accents/badges so every step reveals a complete visual unit without blank ticks or orphan fragments.
 - Add `--live-only` for a live presentation without intermediate frame/GIF export. The source canvas and its aspect ratio are retained. Select a new output directory.
-- Swarm mode uses one COM worker for real native copy batches and a mouse-through overlay for animated presentation cursors. Report the actual elapsed construction time from `process.json`. Whole groups remain editable units.
+- Swarm mode uses one COM worker for zero-flicker native visibility waves and a mouse-through overlay for animated presentation cursors. Report the actual elapsed construction time from `process.json`. Whole groups remain editable units.
 - Check the live alignment and final preview. Swarm mode establishes physical-pixel DPI awareness before creating the overlay and refreshes the slide rectangle between waves. Keep the view steady while observing a wave.
 
 The command emits `progressive.pptx`, `final.png`, `process.json` and `schedule.json`. Recorded progressive modes also emit native exported frames and `build.gif`. The final PPTX and PNG contain the figure. Cursor graphics appear in the live overlay and swarm replay.

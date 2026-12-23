@@ -76,19 +76,27 @@ python scripts/reconstruction/verify.py build/pm25_green.pptx `
 
 该 Photonion 外观示意图包含 39 个具名原生组件（机柜、显示器、红色顶板、机架面板、铰链与脚轮等），附带完整场景 JSON、材质调色板与结构验证报告。外观比例与局部细节为示意表达，原始照片仅作视觉参考。
 
-### 逐组件实时构建演示
+### 逐组件实时构建与多光标集群演示
 
-可在 Windows 桌面会话下启动实时播放，直观观看 PowerPoint COM 按对象顺序将 Photonion 仪器的每个原生组件逐一绘制到新建幻灯片中（`--batch-size 1` 保持单个组件组与其文字完整呈现）：
+可在 Windows 桌面会话下启动零闪烁实时播放（全程保留原始坐标、层次与连接线绑定），支持**逐组件顺序构建**与**多光标集群协同绘制**，并通过 `--order` 选择 `source`（默认源层次）、`top-to-bottom`（从上到下逐流程）、`left-to-right`（从左到右分栏逐流程）或 `auto`（自动判断）：
 
 ```powershell
 python -m pip install pywin32
+
+# 逐元素构建（技术路线图推荐加 --order top-to-bottom 或 --order auto）
 python scripts/progressive_pptx.py `
   --source-pptx assets/examples/photonion_exterior/photonion.pptx `
   --output-dir build/photonion-progressive-001 `
   --mode progressive --batch-size 1 --duration 30 --live-only
+
+# 多光标集群模式（多个彩色光标按波次协同绘制，按 Esc 可随时中止）
+python scripts/progressive_pptx.py `
+  --source-pptx assets/examples/photonion_exterior/photonion.pptx `
+  --output-dir build/photonion-swarm-001 `
+  --mode swarm --order top-to-bottom --cursors 6 --duration 15 --live-only
 ```
 
-`--duration 30` 控制目标构建时长（秒），每次运行请使用新的输出目录；如需同时导出逐帧 PNG 与 `build.gif`，安装 Pillow（`python -m pip install Pillow`）并去掉 `--live-only` 即可。详见 [播放参数与行为说明](references/progressive_pptx.md)。
+`--duration` 控制目标构建时长（秒），`--cursors` 控制演示光标数（范围 2–30，纵向路线图推荐 6 个更清爽不叠字）；每次运行请使用新的输出目录。如需同时导出逐帧 PNG 与 `build.gif`，安装 Pillow（`python -m pip install Pillow`）并去掉 `--live-only` 即可。详见 [播放参数与行为说明](references/progressive_pptx.md)。
 
 ## 核心能力
 
@@ -104,7 +112,7 @@ python scripts/progressive_pptx.py `
 - **操作系统**：Windows（PowerPoint COM 自动化依赖 Windows 桌面环境）
 - **软件依赖**：已安装 Microsoft PowerPoint、PowerShell
 - **Agent 客户端**：支持本地 Skill 加载与 PowerShell 执行的 Agent（如 Antigravity、Codex、Claude Code 等）
-- **Python**：Python 3.10+（场景编译、设计库与 101 项单元测试仅依赖标准库）
+- **Python**：Python 3.10+（场景编译、设计库与 104 项单元测试仅依赖标准库）
 
 ## 快速安装
 
@@ -156,7 +164,7 @@ Copy-Item -Recurse -Force .\* $target
 - `assets/examples/`：内置可编辑示例工程（`reconstruction_workflow/`、`photonion_exterior/`、`instrument_reconstruction/`、`complex_diagram/`、`template_showcase/`）。
 - `docs/` & `references/`：科研设计语言指南、语义形状选型指南、Diagram Graph 与 COM 规范文档。
 - `scripts/`：场景验证、布局引擎、设计顾问、OOXML 校验与原生 PowerPoint COM 渲染/逐组件播放脚本。
-- `tests/`：101 项标准库单元测试与 Windows/PowerPoint 桌面回归测试。
+- `tests/`：104 项标准库单元测试与 Windows/PowerPoint 桌面回归测试。
 
 ## 进阶技术文档与测试验证
 
@@ -172,7 +180,7 @@ Agent 视觉/语义解析 → Scene / Route-Spec JSON → route_layout.py / scen
 本地测试命令：
 
 ```powershell
-# 101 项离线单元测试（Linux/Windows 通用，GitHub Actions 已接入 Python 3.10 & 3.12）
+# 104 项离线单元测试（Linux/Windows 通用，GitHub Actions 已接入 Python 3.10 & 3.12）
 python -m unittest discover -s tests -v
 
 # Windows + PowerPoint 实机 COM 回归测试

@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$PlanPath,
     [Parameter(Mandatory=$true)][string]$OutputPath,
-    [switch]$ExportPdf
+    [switch]$ExportPdf,
+    [switch]$Overwrite
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'native_arrows.ps1')
@@ -14,7 +15,9 @@ $receipt = [IO.Path]::ChangeExtension($OutputPath, '.render.json')
 $pdfPath = [IO.Path]::ChangeExtension($OutputPath, '.pdf')
 $checkPaths = @($OutputPath,$preview,$receipt)
 if($ExportPdf){ $checkPaths += $pdfPath }
-foreach($p in $checkPaths) { if(Test-Path -LiteralPath $p) { throw "Refusing overwrite: $p" } }
+if(-not $Overwrite) {
+    foreach($p in $checkPaths) { if(Test-Path -LiteralPath $p) { throw "Refusing overwrite: $p (pass -Overwrite or choose a new output filename)" } }
+}
 foreach($g in $plan.groups) {
     if($g.native) {
         if((Get-FileHash -LiteralPath $g.native.path -Algorithm SHA256).Hash.ToLower() -ne $g.native.sha256) { throw 'Native reference changed after compilation' }

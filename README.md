@@ -72,21 +72,29 @@ This Photonion exterior illustration contains 39 named components, including the
 
 Exterior proportions and small panel features are illustrative. The original photograph supplied the visual reference, and scientific interpretation was reviewed by the Agent.
 
-### Sequential COM construction
+### Sequential COM construction & multi-cursor swarm
 
-Watch this Photonion instrument build up in a new PowerPoint slide. PowerPoint COM adds one native component group or shape at each step, following the source slide's object order. `--batch-size 1` keeps each component group and its complete text together.
+Watch any generated native PowerPoint figure build up smoothly inside a new PowerPoint slide with zero-flicker native reveal (exact coordinates, Z-order, and bound connectors stay intact throughout playback). `--batch-size 1` keeps each component group and its complete text together, and `--order` supports `source` (default), `top-to-bottom`, `left-to-right`, or `auto` workflow pacing.
 
-Use Windows with Microsoft PowerPoint installed and a logged-in desktop session. Run from the repository root. Install the playback dependency once, then start the live demonstration.
+Use Windows with Microsoft PowerPoint installed and a logged-in desktop session. Run from the repository root. Install the playback dependency once, then start either sequential or multi-cursor swarm playback:
 
 ```powershell
 python -m pip install pywin32
+
+# Sequential build (add --order top-to-bottom / left-to-right / auto for workflow order)
 python scripts/progressive_pptx.py `
   --source-pptx assets/examples/photonion_exterior/photonion.pptx `
   --output-dir build/photonion-progressive-001 `
   --mode progressive --batch-size 1 --duration 30 --live-only
+
+# Multi-cursor swarm mode (synchronized animated cursors building in waves; press Esc to stop)
+python scripts/progressive_pptx.py `
+  --source-pptx assets/examples/photonion_exterior/photonion.pptx `
+  --output-dir build/photonion-swarm-001 `
+  --mode swarm --order top-to-bottom --cursors 6 --duration 15 --live-only
 ```
 
-`--duration 30` sets the construction pacing target in seconds. COM copying and saving can add time. Choose a new output directory for each run, such as `build/photonion-progressive-002` on the next run. PowerPoint remains open for editing when construction finishes.
+`--duration` sets the construction pacing target in seconds and `--cursors` controls the number of synchronized presentation cursors (2–30; 6 works cleanly for vertical roadmaps). Choose a new output directory for each run, such as `build/photonion-progressive-002` on the next run. PowerPoint remains open for editing when construction finishes.
 
 The output directory contains the editable `progressive.pptx`, a clean `final.png`, the execution report `process.json` and the construction schedule `schedule.json`. To also export intermediate PNG frames and `build.gif`, install Pillow with `python -m pip install Pillow` and remove `--live-only`.
 
@@ -196,7 +204,7 @@ The templates cast PowerPoint COM line weights and freeform coordinates to `[sin
 - `scripts/reconstruction/`: COM-independent scene validation, Diagram Graph, template layout engine, design library, AI design advisor, playback planner, and OOXML verifier.
 - `scripts/render_instrument.ps1` & `scripts/render_diagram.ps1`: native PowerPoint COM renderers.
 - `scripts/progressive_pptx.py`: sequential and multi-cursor swarm live PowerPoint construction.
-- `tests/`: 101 standard-library unit tests and Windows/PowerPoint integration regressions.
+- `tests/`: 104 standard-library unit tests and Windows/PowerPoint integration regressions.
 
 ## Advanced Technical Details & Validation
 

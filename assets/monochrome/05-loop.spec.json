@@ -1,0 +1,189 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "校准回路与独立验证",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "tier_x",
+      "type": "row",
+      "gap": 34,
+      "gap_before": 34,
+      "nodes": [
+        {
+          "id": "x1",
+          "text": "参考仪器读数",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 220
+        },
+        {
+          "id": "x2",
+          "text": "待校传感器读数",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 220
+        },
+        {
+          "id": "x3",
+          "text": "温度与相对湿度",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 220
+        }
+      ]
+    },
+    {
+      "id": "tier_prep",
+      "type": "hub",
+      "node": {
+        "id": "prep",
+        "text": "共址数据质控与时间配准",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 368
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_fit",
+      "type": "hub",
+      "node": {
+        "id": "fit",
+        "text": "拟合温湿度补偿参数",
+        "font_size": 16,
+        "fill": "FFFFFF",
+        "bold": false,
+        "width": 326
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_cv",
+      "type": "hub",
+      "node": {
+        "id": "cv",
+        "text": "分时段交叉验证",
+        "font_size": 16,
+        "fill": "F1F1F1",
+        "bold": true,
+        "subtitle": "检查残差与湿度的关系",
+        "subtitle_color": "414141",
+        "subtitle_font_size": 14,
+        "width": 326
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_lock",
+      "type": "hub",
+      "node": {
+        "id": "lock",
+        "text": "达到预设标准后锁定模型",
+        "font_size": 16,
+        "fill": "FFFFFF",
+        "bold": false,
+        "width": 326
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_eval",
+      "type": "hub",
+      "node": {
+        "id": "eval",
+        "text": "使用留出站点进行独立评估",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 389
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_r",
+      "type": "row",
+      "gap": 34,
+      "gap_before": 44,
+      "nodes": [
+        {
+          "id": "r1",
+          "text": "适用湿度范围",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 235
+        },
+        {
+          "id": "r2",
+          "text": "误差区间",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 235
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "merge-prep",
+      "type": "bus_merge",
+      "sources": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "target": "prep"
+    },
+    {
+      "id": "prep-to-fit",
+      "type": "direct",
+      "source": "prep",
+      "target": "fit"
+    },
+    {
+      "id": "fit-to-cv",
+      "type": "direct",
+      "source": "fit",
+      "target": "cv"
+    },
+    {
+      "id": "cv-to-lock",
+      "type": "direct",
+      "source": "cv",
+      "target": "lock"
+    },
+    {
+      "id": "lock-to-eval",
+      "type": "direct",
+      "source": "lock",
+      "target": "eval"
+    },
+    {
+      "id": "cv-to-fit",
+      "type": "feedback",
+      "source": "cv",
+      "target": "fit",
+      "side": "right",
+      "label": "调整参数"
+    },
+    {
+      "id": "split-eval",
+      "type": "bus_split",
+      "source": "eval",
+      "targets": [
+        "r1",
+        "r2"
+      ]
+    }
+  ],
+  "description": "低成本颗粒物传感器的现场校准"
+}

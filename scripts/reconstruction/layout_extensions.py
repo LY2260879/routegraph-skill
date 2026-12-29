@@ -31,6 +31,12 @@ SPECIAL_SHAPE_SAFE_AREA: dict[str, tuple[float, float, float, float, float, floa
     "merge_node": (1.00, 1.00, 0.0, 0.0, 0.0, 0.0, 34.0, 34.0),
 }
 
+from stencils import NATIVE
+for _kind, _entry in NATIVE.items():
+    _area = _entry["text_safe_area"]
+    SPECIAL_SHAPE_SAFE_AREA[_kind] = (1 / _area["width_ratio"], 1 / _area["height_ratio"],
+                                      *_area["extra_padding_pt"], *_entry["min_size_pt"])
+
 SUPPORTED_VECTOR_ICONS = {
     "icon-vector-data",
     "icon-vector-doc",

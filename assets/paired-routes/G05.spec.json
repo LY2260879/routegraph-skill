@@ -1,0 +1,272 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "低成本颗粒物传感器现场校准",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "参数迭代与独立验证",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "参考仪器读数",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n112",
+          "text": "传感器读数",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n113",
+          "text": "温度与湿度",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n121",
+          "text": "剔除异常记录并进行时间配准",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "拟合温湿度补偿参数",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "分时段交叉验证并检查残差",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n231",
+          "text": "达到预设标准后锁定模型",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "留出站点的参考值",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n312",
+          "text": "留出站点的校准值",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n321",
+          "text": "评估样本外误差与适用湿度范围",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　共址观测",
+      "nodes": [
+        "n111",
+        "n112",
+        "n113",
+        "n121"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　参数校准",
+      "nodes": [
+        "n211",
+        "n221",
+        "n231"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        171.0,
+        44,
+        171.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　独立评估",
+      "nodes": [
+        "n311",
+        "n312",
+        "n321"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "mergen121",
+      "type": "bus_merge",
+      "sources": [
+        "n111",
+        "n112",
+        "n113"
+      ],
+      "target": "n121"
+    },
+    {
+      "id": "n211-n221",
+      "type": "direct",
+      "source": "n211",
+      "target": "n221"
+    },
+    {
+      "id": "n221-n211",
+      "type": "feedback",
+      "source": "n221",
+      "target": "n211",
+      "side": "right",
+      "label": "调整参数",
+      "channel_x": 695
+    },
+    {
+      "id": "n221-n231",
+      "type": "direct",
+      "source": "n221",
+      "target": "n231"
+    },
+    {
+      "id": "mergen321",
+      "type": "bus_merge",
+      "sources": [
+        "n311",
+        "n312"
+      ],
+      "target": "n321"
+    }
+  ]
+}

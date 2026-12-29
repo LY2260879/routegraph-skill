@@ -1,0 +1,185 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "双向校准与独立验证",
+  "show_title": true,
+  "layout_mode": "stencil_grid",
+  "template": "academic-monochrome",
+  "visual_style": "academic-blue-accent",
+  "legend": {
+    "enabled": false
+  },
+  "grid": {
+    "columns": 3,
+    "rows": 3,
+    "cell": [
+      180,
+      84
+    ],
+    "gap": [
+      82,
+      52
+    ],
+    "min_width": 152,
+    "min_height": 58
+  },
+  "tiers": [
+    {
+      "id": "row0",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "ref",
+          "cell": [
+            0,
+            0
+          ],
+          "stencil": "sci.monitor",
+          "text": "参考仪器"
+        },
+        {
+          "id": "refdata",
+          "cell": [
+            1,
+            0
+          ],
+          "stencil": "cylinder",
+          "text": "参考读数"
+        },
+        {
+          "id": "test",
+          "cell": [
+            2,
+            0
+          ],
+          "stencil": "sci.dataset",
+          "text": "验证样本"
+        }
+      ]
+    },
+    {
+      "id": "row1",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "model",
+          "cell": [
+            1,
+            1
+          ],
+          "stencil": "sci.model",
+          "text": "拟合校准"
+        },
+        {
+          "id": "check",
+          "cell": [
+            2,
+            1
+          ],
+          "stencil": "sci.metrics",
+          "text": "独立验证"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "sensor",
+          "cell": [
+            0,
+            2
+          ],
+          "stencil": "sci.monitor",
+          "text": "待校仪器"
+        },
+        {
+          "id": "raw",
+          "cell": [
+            1,
+            2
+          ],
+          "stencil": "cylinder",
+          "text": "原始读数"
+        },
+        {
+          "id": "release",
+          "cell": [
+            2,
+            2
+          ],
+          "stencil": "display",
+          "text": "校准结果"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ref-to-refdata",
+      "type": "direct",
+      "source": "ref",
+      "target": "refdata",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "sensor-to-raw",
+      "type": "direct",
+      "source": "sensor",
+      "target": "raw",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "refdata-to-model",
+      "type": "direct",
+      "source": "refdata",
+      "target": "model",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight"
+    },
+    {
+      "id": "raw-to-model",
+      "type": "direct",
+      "source": "raw",
+      "target": "model",
+      "source_port": "top",
+      "target_port": "bottom",
+      "connector_type": "straight"
+    },
+    {
+      "id": "model-to-check",
+      "type": "direct",
+      "source": "model",
+      "target": "check",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "test-to-check",
+      "type": "direct",
+      "source": "test",
+      "target": "check",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight"
+    },
+    {
+      "id": "check-to-release",
+      "type": "direct",
+      "source": "check",
+      "target": "release",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "城市热岛的时空差异与不确定性",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "多面板实图插槽",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "统一研究边界、观测时期与质量控制标准",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "空间异质性",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n212",
+          "text": "日内变化",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n213",
+          "text": "稳健性检验",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "(a) 温度分布图",
+          "width": 216,
+          "height": 115,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055,
+          "stroke_dash": "dash",
+          "card_style": "plain",
+          "subtitle": "插入真实地图",
+          "subtitle_color": "4D695F",
+          "subtitle_font_size": 13
+        },
+        {
+          "id": "n222",
+          "text": "(b) 日变化曲线",
+          "width": 216,
+          "height": 115,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055,
+          "stroke_dash": "dash",
+          "card_style": "plain",
+          "subtitle": "插入真实时序图",
+          "subtitle_color": "4D695F",
+          "subtitle_font_size": 13
+        },
+        {
+          "id": "n223",
+          "text": "(c) 区间估计图",
+          "width": 216,
+          "height": 115,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055,
+          "stroke_dash": "dash",
+          "card_style": "plain",
+          "subtitle": "插入真实区间图",
+          "subtitle_color": "4D695F",
+          "subtitle_font_size": 13
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n231",
+          "text": "定位高温集聚区",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n232",
+          "text": "识别高温时段",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n233",
+          "text": "比较估计区间",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "综合解释热岛的时空差异与不确定性",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　统一范围",
+      "nodes": [
+        "n111"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        171.0,
+        44,
+        171.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　分项证据",
+      "nodes": [
+        "n211",
+        "n212",
+        "n213",
+        "n221",
+        "n222",
+        "n223",
+        "n231",
+        "n232",
+        "n233"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　综合解释",
+      "nodes": [
+        "n311"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        171.0,
+        44,
+        171.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "n211-n221",
+      "type": "direct",
+      "source": "n211",
+      "target": "n221"
+    },
+    {
+      "id": "n212-n222",
+      "type": "direct",
+      "source": "n212",
+      "target": "n222"
+    },
+    {
+      "id": "n213-n223",
+      "type": "direct",
+      "source": "n213",
+      "target": "n223"
+    },
+    {
+      "id": "n221-n231",
+      "type": "direct",
+      "source": "n221",
+      "target": "n231"
+    },
+    {
+      "id": "n222-n232",
+      "type": "direct",
+      "source": "n222",
+      "target": "n232"
+    },
+    {
+      "id": "n223-n233",
+      "type": "direct",
+      "source": "n223",
+      "target": "n233"
+    }
+  ]
+}

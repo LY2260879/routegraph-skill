@@ -1,0 +1,228 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "三条证据链汇聚",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "tier_q",
+      "type": "hub",
+      "node": {
+        "id": "q",
+        "text": "识别区域臭氧高值过程的主要影响因素",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 460
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_m",
+      "type": "columns",
+      "column_gap": 56,
+      "gap_before": 46,
+      "row_gap": 26,
+      "divider": false,
+      "columns": [
+        {
+          "id": "m1",
+          "width": 222,
+          "nodes": [
+            {
+              "id": "m11",
+              "text": "地面观测",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "m12",
+              "text": "筛选高值时段",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "m13",
+              "text": "刻画日变化",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "width": 222,
+          "nodes": [
+            {
+              "id": "m21",
+              "text": "边界层气象",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "m22",
+              "text": "识别静稳天气",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "m23",
+              "text": "估计通风条件",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "width": 222,
+          "nodes": [
+            {
+              "id": "m31",
+              "text": "区域输送",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "m32",
+              "text": "计算后向轨迹",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "m33",
+              "text": "识别潜在源区",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tier_joint",
+      "type": "hub",
+      "node": {
+        "id": "joint",
+        "text": "逐过程对齐三类证据",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "subtitle": "检验结果的一致性与差异",
+        "subtitle_color": "414141",
+        "subtitle_font_size": 14,
+        "width": 378
+      },
+      "gap_before": 46
+    },
+    {
+      "id": "tier_test",
+      "type": "hub",
+      "node": {
+        "id": "test",
+        "text": "在独立污染过程中复核",
+        "font_size": 16,
+        "fill": "FFFFFF",
+        "bold": false,
+        "width": 308
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_out",
+      "type": "hub",
+      "node": {
+        "id": "out",
+        "text": "形成分类型的过程诊断结果",
+        "font_size": 16,
+        "fill": "F1F1F1",
+        "bold": true,
+        "width": 346
+      },
+      "gap_before": 34
+    }
+  ],
+  "connections": [
+    {
+      "id": "split-q",
+      "type": "bus_split",
+      "source": "q",
+      "targets": [
+        "m11",
+        "m21",
+        "m31"
+      ]
+    },
+    {
+      "id": "m11-to-m12",
+      "type": "direct",
+      "source": "m11",
+      "target": "m12"
+    },
+    {
+      "id": "m12-to-m13",
+      "type": "direct",
+      "source": "m12",
+      "target": "m13"
+    },
+    {
+      "id": "m21-to-m22",
+      "type": "direct",
+      "source": "m21",
+      "target": "m22"
+    },
+    {
+      "id": "m22-to-m23",
+      "type": "direct",
+      "source": "m22",
+      "target": "m23"
+    },
+    {
+      "id": "m31-to-m32",
+      "type": "direct",
+      "source": "m31",
+      "target": "m32"
+    },
+    {
+      "id": "m32-to-m33",
+      "type": "direct",
+      "source": "m32",
+      "target": "m33"
+    },
+    {
+      "id": "merge-joint",
+      "type": "bus_merge",
+      "sources": [
+        "m13",
+        "m23",
+        "m33"
+      ],
+      "target": "joint"
+    },
+    {
+      "id": "joint-to-test",
+      "type": "direct",
+      "source": "joint",
+      "target": "test"
+    },
+    {
+      "id": "test-to-out",
+      "type": "direct",
+      "source": "test",
+      "target": "out"
+    }
+  ],
+  "description": "区域臭氧污染的过程诊断"
+}

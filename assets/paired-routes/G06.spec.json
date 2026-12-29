@@ -1,0 +1,273 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "区域降水订正与外部检验",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "跨区域参数传递",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "训练区站点与格点降水",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n112",
+          "text": "验证区格点降水",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "估计训练区偏差",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n212",
+          "text": "统一验证区降水单位",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "拟合分位数映射",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n222",
+          "text": "匹配季节与分区",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n231",
+          "text": "冻结订正参数",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n232",
+          "text": "应用订正参数",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "验证区独立站点观测",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n312",
+          "text": "订正后格点降水",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n321",
+          "text": "检验不同降水等级的订正效果",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　样本划分",
+      "nodes": [
+        "n111",
+        "n112"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　区域订正",
+      "nodes": [
+        "n211",
+        "n212",
+        "n221",
+        "n222",
+        "n231",
+        "n232"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　独立检验",
+      "nodes": [
+        "n311",
+        "n312",
+        "n321"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "n211-n221",
+      "type": "direct",
+      "source": "n211",
+      "target": "n221"
+    },
+    {
+      "id": "n212-n222",
+      "type": "direct",
+      "source": "n212",
+      "target": "n222"
+    },
+    {
+      "id": "n221-n231",
+      "type": "direct",
+      "source": "n221",
+      "target": "n231"
+    },
+    {
+      "id": "n222-n232",
+      "type": "direct",
+      "source": "n222",
+      "target": "n232"
+    },
+    {
+      "id": "n231-n232",
+      "type": "direct",
+      "source": "n231",
+      "target": "n232",
+      "label": "传递参数"
+    },
+    {
+      "id": "mergen321",
+      "type": "bus_merge",
+      "sources": [
+        "n311",
+        "n312"
+      ],
+      "target": "n321"
+    }
+  ]
+}

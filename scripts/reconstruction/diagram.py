@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 from scene import bbox, number, vector
+from stencils import NATIVE
 
 SIDES = {"top": 1, "left": 2, "bottom": 3, "right": 4}
 SHAPE_SITES = {
@@ -54,6 +55,9 @@ CONNECTABLE_NODE_KINDS = {
     "note",
     "junction",
 }
+EDITABLE_NODE_KINDS.update(NATIVE)
+CONNECTABLE_NODE_KINDS.update(NATIVE)
+SHAPE_SITES.update({k: v["connection_sites"] for k, v in NATIVE.items()})
 ARROWS = {"none": 1, "triangle": 2, "open": 3, "stealth": 4, "diamond": 5, "oval": 6}
 ARROW_SIZES = {"sm": 1, "med": 2, "lg": 3}
 DASHES = {"solid": 1, "round_dot": 3, "dash": 4, "dash_dot": 5, "long_dash": 7}
@@ -76,7 +80,10 @@ def port(node, name):
               "bottom": [x+w*fraction, y+h], "right": [x+w, y+h*fraction]}
     # Exact PowerPoint COM midpoint site coordinates for slanted / wavy shapes
     if fraction == .5:
-        if kind == "parallelogram":
+        if kind in NATIVE and side in NATIVE[kind]["port_offsets"]:
+            u, v = NATIVE[kind]["port_offsets"][side]
+            points[side] = [x + w*u, y + h*v]
+        elif kind == "parallelogram":
             if side == "left":
                 points["left"] = [x + w * 0.10, y + h * 0.5]
             elif side == "right":

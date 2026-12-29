@@ -1,0 +1,206 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "低成本颗粒物传感器现场校准",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "参数迭代与独立验证",
+  "template": "horizontal-chevron",
+  "visual_style": "academic-blue-accent",
+  "title_font_size": 24,
+  "stage_gap": 14,
+  "card_gap": 19,
+  "chevron_height": 52,
+  "auto_chain_stage_nodes": false,
+  "stages": [
+    {
+      "id": "s1",
+      "title": "01  共址观测",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b11",
+          "text": "同步采样",
+          "subtitle": "对齐参考仪器与传感器",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b12",
+          "text": "环境记录",
+          "subtitle": "同步温度与湿度",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b13",
+          "text": "数据质控",
+          "subtitle": "剔除异常记录",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "02  模型校准",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b21",
+          "text": "参数拟合",
+          "subtitle": "估计温湿度补偿项",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b22",
+          "text": "交叉验证",
+          "subtitle": "按时间分块评估",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b23",
+          "text": "迭代调整",
+          "subtitle": "根据验证误差修正",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "03  参数锁定",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b31",
+          "text": "残差检查",
+          "subtitle": "检验湿度相关偏差",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b32",
+          "text": "达标判定",
+          "subtitle": "采用预设误差标准",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b33",
+          "text": "固定参数",
+          "subtitle": "停止调整模型",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "04  外部验证",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b41",
+          "text": "留出站点",
+          "subtitle": "独立评估校准值",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b42",
+          "text": "误差区间",
+          "subtitle": "刻画预测不确定性",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b43",
+          "text": "适用边界",
+          "subtitle": "报告湿度范围",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 109.67,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "双栏对照与统一评价",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "tier_d",
+      "type": "hub",
+      "node": {
+        "id": "d",
+        "text": "统一评测样本与缺测掩码",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 378
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_a",
+      "type": "columns",
+      "column_gap": 100,
+      "gap_before": 46,
+      "row_gap": 26,
+      "divider": true,
+      "columns": [
+        {
+          "id": "a1",
+          "width": 286,
+          "nodes": [
+            {
+              "id": "a11",
+              "text": "方法 A   /   时间插值",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "a12",
+              "text": "邻近时刻观测值",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "a13",
+              "text": "生成插值结果",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "a14",
+              "text": "计算缺测时段误差",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "width": 286,
+          "nodes": [
+            {
+              "id": "a21",
+              "text": "方法 B   /   空间估计",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "a22",
+              "text": "邻近站点观测值",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "a23",
+              "text": "生成空间估计结果",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "a24",
+              "text": "计算缺测时段误差",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tier_pair",
+      "type": "hub",
+      "node": {
+        "id": "pair",
+        "text": "按相同站点和时刻配对比较",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 388
+      },
+      "gap_before": 46
+    },
+    {
+      "id": "tier_z",
+      "type": "row",
+      "gap": 34,
+      "gap_before": 44,
+      "nodes": [
+        {
+          "id": "z1",
+          "text": "平均绝对误差",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 206
+        },
+        {
+          "id": "z2",
+          "text": "系统偏差",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 206
+        },
+        {
+          "id": "z3",
+          "text": "分季节稳定性",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 206
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "split-d",
+      "type": "bus_split",
+      "source": "d",
+      "targets": [
+        "a11",
+        "a21"
+      ]
+    },
+    {
+      "id": "a11-to-a12",
+      "type": "direct",
+      "source": "a11",
+      "target": "a12"
+    },
+    {
+      "id": "a12-to-a13",
+      "type": "direct",
+      "source": "a12",
+      "target": "a13"
+    },
+    {
+      "id": "a13-to-a14",
+      "type": "direct",
+      "source": "a13",
+      "target": "a14"
+    },
+    {
+      "id": "a21-to-a22",
+      "type": "direct",
+      "source": "a21",
+      "target": "a22"
+    },
+    {
+      "id": "a22-to-a23",
+      "type": "direct",
+      "source": "a22",
+      "target": "a23"
+    },
+    {
+      "id": "a23-to-a24",
+      "type": "direct",
+      "source": "a23",
+      "target": "a24"
+    },
+    {
+      "id": "merge-pair",
+      "type": "bus_merge",
+      "sources": [
+        "a14",
+        "a24"
+      ],
+      "target": "pair"
+    },
+    {
+      "id": "split-pair",
+      "type": "bus_split",
+      "source": "pair",
+      "targets": [
+        "z1",
+        "z2",
+        "z3"
+      ]
+    }
+  ],
+  "description": "两种缺测填补方法的公平比较"
+}

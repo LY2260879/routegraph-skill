@@ -1,0 +1,213 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "实图插槽与综合解释",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "tier_study",
+      "type": "hub",
+      "node": {
+        "id": "study",
+        "text": "统一研究范围与观测时期",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 370
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_b",
+      "type": "row",
+      "gap": 36,
+      "gap_before": 54,
+      "nodes": [
+        {
+          "id": "b1",
+          "text": "空间异质性",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "width": 249
+        },
+        {
+          "id": "b2",
+          "text": "时间变化",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "width": 249
+        },
+        {
+          "id": "b3",
+          "text": "稳健性检验",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "width": 249
+        }
+      ]
+    },
+    {
+      "id": "tier_p",
+      "type": "row",
+      "gap": 36,
+      "gap_before": 34,
+      "nodes": [
+        {
+          "id": "p1",
+          "text": "(a)  温度分布图",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "subtitle": "(替换为地图)",
+          "subtitle_color": "414141",
+          "subtitle_font_size": 14,
+          "width": 249,
+          "height": 144,
+          "stroke_dash": "dash",
+          "stroke": "686868",
+          "stroke_width": 1.0
+        },
+        {
+          "id": "p2",
+          "text": "(b)  日变化曲线",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "subtitle": "(替换为时序图)",
+          "subtitle_color": "414141",
+          "subtitle_font_size": 14,
+          "width": 249,
+          "height": 144,
+          "stroke_dash": "dash",
+          "stroke": "686868",
+          "stroke_width": 1.0
+        },
+        {
+          "id": "p3",
+          "text": "(c)  分组估计",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "subtitle": "(替换为区间图)",
+          "subtitle_color": "414141",
+          "subtitle_font_size": 14,
+          "width": 249,
+          "height": 144,
+          "stroke_dash": "dash",
+          "stroke": "686868",
+          "stroke_width": 1.0
+        }
+      ]
+    },
+    {
+      "id": "tier_r",
+      "type": "row",
+      "gap": 36,
+      "gap_before": 34,
+      "nodes": [
+        {
+          "id": "r1",
+          "text": "定位高温集聚区",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 249
+        },
+        {
+          "id": "r2",
+          "text": "识别高温时段",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 249
+        },
+        {
+          "id": "r3",
+          "text": "比较估计区间",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 249
+        }
+      ]
+    },
+    {
+      "id": "tier_join",
+      "type": "hub",
+      "node": {
+        "id": "join",
+        "text": "综合解释热岛的时空差异与不确定性",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 455
+      },
+      "gap_before": 46
+    }
+  ],
+  "connections": [
+    {
+      "id": "split-study",
+      "type": "bus_split",
+      "source": "study",
+      "targets": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    {
+      "id": "b1-to-p1",
+      "type": "direct",
+      "source": "b1",
+      "target": "p1"
+    },
+    {
+      "id": "p1-to-r1",
+      "type": "direct",
+      "source": "p1",
+      "target": "r1"
+    },
+    {
+      "id": "b2-to-p2",
+      "type": "direct",
+      "source": "b2",
+      "target": "p2"
+    },
+    {
+      "id": "p2-to-r2",
+      "type": "direct",
+      "source": "p2",
+      "target": "r2"
+    },
+    {
+      "id": "b3-to-p3",
+      "type": "direct",
+      "source": "b3",
+      "target": "p3"
+    },
+    {
+      "id": "p3-to-r3",
+      "type": "direct",
+      "source": "p3",
+      "target": "r3"
+    },
+    {
+      "id": "merge-join",
+      "type": "bus_merge",
+      "sources": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "target": "join"
+    }
+  ],
+  "description": "城市热岛研究的多面板证据"
+}

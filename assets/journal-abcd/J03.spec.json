@@ -1,0 +1,192 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "template": "academic-monochrome",
+  "title": "Energy demand scenarios",
+  "show_title": false,
+  "legend": {
+    "enabled": false
+  },
+  "journal": {
+    "profile": "journal-abcd",
+    "headings": [
+      "Train a baseline model\nusing pre-retrofit data",
+      "Estimate demand without\nthe retrofit during follow-up",
+      "Refit the demand model\nusing all available periods",
+      "Compare scenarios under\nidentical weather conditions"
+    ],
+    "labels": {
+      "B.context": "Baseline scenario",
+      "B.result": "Δ Power demand",
+      "D.result": "Δ Adjusted demand",
+      "A.relation": "~",
+      "C.relation": "~"
+    }
+  },
+  "tiers": [
+    {
+      "type": "row",
+      "id": "labels",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "A1",
+          "text": "Occupancy"
+        },
+        {
+          "id": "A2",
+          "text": "Weather variables"
+        },
+        {
+          "id": "A3",
+          "text": "Calendar effects"
+        },
+        {
+          "id": "C1",
+          "text": "Occupancy"
+        },
+        {
+          "id": "C2",
+          "text": "Weather variables"
+        },
+        {
+          "id": "C3",
+          "text": "Calendar effects"
+        },
+        {
+          "id": "A4",
+          "text": "Power demand"
+        },
+        {
+          "id": "C4",
+          "text": "Baseline estimate"
+        },
+        {
+          "id": "MA",
+          "text": "XGBoost"
+        },
+        {
+          "id": "MC",
+          "text": "XGBoost"
+        },
+        {
+          "id": "B1",
+          "text": "Baseline demand"
+        },
+        {
+          "id": "B2",
+          "text": "Metered demand"
+        },
+        {
+          "id": "D1",
+          "text": "No retrofit"
+        },
+        {
+          "id": "D2",
+          "text": "With retrofit"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "features-A",
+      "source": "MA",
+      "target": "A.port",
+      "type": "direct",
+      "source_port": "top",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "meaning": "model"
+    },
+    {
+      "id": "response-A",
+      "source": "MA",
+      "target": "A4",
+      "type": "direct",
+      "source_port": "bottom",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "meaning": "model"
+    },
+    {
+      "id": "features-C",
+      "source": "MC",
+      "target": "C.port",
+      "type": "direct",
+      "source_port": "top",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "meaning": "model"
+    },
+    {
+      "id": "response-C",
+      "source": "MC",
+      "target": "C4",
+      "type": "direct",
+      "source_port": "bottom",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "meaning": "model"
+    },
+    {
+      "id": "transfer-A-B",
+      "source": "MA",
+      "target": "B1",
+      "type": "direct",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight",
+      "meaning": "counterfactual"
+    },
+    {
+      "id": "transfer-B-C",
+      "source": "B1",
+      "target": "C4",
+      "type": "direct",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "elbow",
+      "meaning": "counterfactual"
+    },
+    {
+      "id": "transfer-C-D",
+      "source": "MC",
+      "target": "D.fork",
+      "type": "direct",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight",
+      "meaning": "trunk"
+    },
+    {
+      "id": "split-upper",
+      "source": "D.fork",
+      "target": "D1",
+      "type": "direct",
+      "source_port": "top",
+      "target_port": "left",
+      "connector_type": "elbow",
+      "meaning": "counterfactual"
+    },
+    {
+      "id": "split-lower",
+      "source": "D.fork",
+      "target": "D2",
+      "type": "direct",
+      "source_port": "bottom",
+      "target_port": "left",
+      "connector_type": "elbow",
+      "meaning": "counterfactual"
+    },
+    {
+      "id": "context-B",
+      "source": "B.in",
+      "target": "B.out",
+      "type": "direct",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight",
+      "meaning": "context"
+    }
+  ]
+}

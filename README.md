@@ -34,7 +34,23 @@ This example shows the reference-to-output workflow, including local correction 
 
 [Template registry & specification](references/template_library.md) · [Design selection guide](references/design_selection_guide.md) · [Visio design research](docs/visio_scientific_roadmap_design_research.md)
 
-Beyond reference reconstruction, RouteGraph provides a decoupled **12 Visio-inspired design resource libraries (77 native PowerPoint primitives) × 7 layout templates × 7 visual style presets** system on the same PowerPoint COM pipeline (`pictures == 0`, no second drawing engine). One semantic `route-spec` can switch cleanly between strict journal monochrome (`academic-monochrome`) and presentation-ready Visio-style layouts (`modular-zoned`, `horizontal-chevron`, `research-swimlane`, `iterative-feedback`, `hierarchical-tree`, `input-process-output`) while keeping every shape and bound connector 100% editable.
+### Copyable PowerPoint stencils
+
+[12-slide native gallery](assets/stencils/RouteGraph-Stencils.pptx) · [Component guide](references/stencils.md) · [Eight route patterns](assets/stencils/patterns/)
+
+Search the 28 native geometries and 8 grouped research components with `python -X utf8 scripts/reconstruction/stencils.py --list`. Use `--pattern fusion --out build/fusion.spec.json` to create an editable route spec. Specialized layouts require compatible input structures.
+
+### Research route galleries
+
+| Gallery | Contents | Editable slides |
+|---|---|---|
+| [Monochrome](assets/monochrome/) | Eight research structures and six reusable blocks | [Monochrome deck](assets/monochrome/RouteGraph-Monochrome.pptx) |
+| [Matched green and blue routes](assets/paired-routes/) | Eight topics shown as vertical modules and horizontal stages | [Green deck](assets/paired-routes/Academic-Green-Modular.pptx) · [Blue deck](assets/paired-routes/Horizontal-Chevron-Blue.pptx) |
+| [Journal A–D](assets/journal-abcd/) | Two fits and two scenario comparisons, illustrated with energy demand | [Four-panel figure](assets/journal-abcd/Journal-ABCD.pptx) |
+
+After downloading the repository, open RouteGraph-Monochrome.html or RouteGraph-Paired.html in its gallery folder to browse and download individual slides offline. Check freeform bus and feedback endpoints after moving green nodes.
+
+Beyond reference reconstruction, RouteGraph provides a decoupled **12 Visio-inspired design resource libraries (93 design resources) × 7 layout templates × 7 visual style presets** system on the same PowerPoint COM pipeline (`pictures == 0`, no second drawing engine). One semantic `route-spec` can switch cleanly between strict journal monochrome (`academic-monochrome`) and presentation-ready Visio-style layouts (`modular-zoned`, `horizontal-chevron`, `research-swimlane`, `iterative-feedback`, `hierarchical-tree`, `input-process-output`) while keeping every shape and bound connector 100% editable.
 
 <details>
 <summary>Cross-domain native PPT generalization (6 disciplines) & CLI quick start</summary>

@@ -1,4 +1,9 @@
 *.pptx
+!assets/stencils/RouteGraph-Stencils.pptx
+!assets/monochrome/RouteGraph-Monochrome.pptx
+!assets/paired-routes/Academic-Green-Modular.pptx
+!assets/paired-routes/Horizontal-Chevron-Blue.pptx
+!assets/journal-abcd/Journal-ABCD.pptx
 !assets/examples/instrument_reconstruction/legacy_reference.pptx
 !assets/examples/reconstruction_workflow/workflow.pptx
 !assets/examples/photonion_exterior/photonion.pptx

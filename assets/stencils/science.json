@@ -1,0 +1,154 @@
+[
+  {
+    "id": "sci.monitor",
+    "name": "站点观测",
+    "keywords": [
+      "采样",
+      "传感器",
+      "sampling",
+      "station"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-station",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.dataset",
+    "name": "数据集",
+    "keywords": [
+      "构建",
+      "数据库",
+      "database"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-data",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.literature",
+    "name": "文献筛选",
+    "keywords": [
+      "综述",
+      "paper",
+      "review"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-doc",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.model",
+    "name": "模型训练",
+    "keywords": [
+      "算法",
+      "learning",
+      "training"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-model",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.metrics",
+    "name": "性能评估",
+    "keywords": [
+      "评估",
+      "指标",
+      "validation"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-trend",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.attribution",
+    "name": "贡献分解",
+    "keywords": [
+      "归因",
+      "SHAP"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-pie",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.objective",
+    "name": "目标函数",
+    "keywords": [
+      "优化",
+      "目标",
+      "target"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-target",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  },
+  {
+    "id": "sci.iteration",
+    "name": "迭代更新",
+    "keywords": [
+      "反馈",
+      "循环",
+      "loop"
+    ],
+    "node": {
+      "kind": "round_rect",
+      "corner_radius": 0.12,
+      "card_style": "plain",
+      "icon": {
+        "id": "icon-vector-loop",
+        "size_pt": 20,
+        "native_group": true
+      }
+    }
+  }
+]

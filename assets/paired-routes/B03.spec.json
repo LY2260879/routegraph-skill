@@ -1,0 +1,199 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "区域臭氧高值过程诊断",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "多条证据链汇聚",
+  "template": "horizontal-chevron",
+  "visual_style": "academic-blue-accent",
+  "title_font_size": 24,
+  "stage_gap": 14,
+  "card_gap": 19,
+  "chevron_height": 52,
+  "auto_chain_stage_nodes": false,
+  "stages": [
+    {
+      "id": "s1",
+      "title": "01  过程筛选",
+      "width": 350.6666666666667,
+      "nodes": [
+        {
+          "id": "b11",
+          "text": "浓度序列",
+          "subtitle": "识别臭氧高值时段",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b12",
+          "text": "时间窗口",
+          "subtitle": "确定过程起止",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b13",
+          "text": "样本整理",
+          "subtitle": "统一站点与时区",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b14",
+          "text": "独立样本",
+          "subtitle": "留出其他污染过程",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "02  并行诊断",
+      "width": 350.6666666666667,
+      "nodes": [
+        {
+          "id": "b21",
+          "text": "地面观测",
+          "subtitle": "刻画臭氧日变化",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b22",
+          "text": "边界层气象",
+          "subtitle": "识别静稳天气",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b23",
+          "text": "通风能力",
+          "subtitle": "估计边界层通风条件",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b24",
+          "text": "区域输送",
+          "subtitle": "追踪潜在源区",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "03  综合检验",
+      "width": 350.6666666666667,
+      "nodes": [
+        {
+          "id": "b31",
+          "text": "对齐证据",
+          "subtitle": "逐过程匹配",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b32",
+          "text": "比较解释",
+          "subtitle": "检查不同证据的一致性",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b33",
+          "text": "独立验证",
+          "subtitle": "复核其他过程",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b34",
+          "text": "诊断结果",
+          "subtitle": "按过程类型归纳",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77.5,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "connections": []
+}

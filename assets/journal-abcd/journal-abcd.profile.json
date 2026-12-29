@@ -1,0 +1,401 @@
+{
+  "id": "journal-abcd",
+  "canvas": [
+    1325,
+    321
+  ],
+  "latin_font": "Arial",
+  "east_asian_font": "微软雅黑",
+  "heading_font": 19,
+  "panel_letter_font": 20,
+  "result_font": 17.5,
+  "heading_bounds": [
+    [
+      83,
+      273
+    ],
+    [
+      409,
+      315
+    ],
+    [
+      743,
+      290
+    ],
+    [
+      1044,
+      277
+    ]
+  ],
+  "panels": [
+    [
+      "A",
+      96,
+      103,
+      164,
+      173,
+      "E6EAF0"
+    ],
+    [
+      "B",
+      438,
+      125,
+      229,
+      128,
+      "ECEAFE"
+    ],
+    [
+      "C",
+      743,
+      114,
+      164,
+      171,
+      "E6EAF0"
+    ],
+    [
+      "D",
+      1078,
+      130,
+      210,
+      128,
+      "FEF5EF"
+    ]
+  ],
+  "styles": {
+    "feature": [
+      "DCE4F0",
+      "7F7F7F",
+      "000000",
+      13.2
+    ],
+    "model": [
+      "FFFFFF",
+      "0875D5",
+      "000000",
+      17
+    ],
+    "target": [
+      "B6C7E5",
+      "4770CE",
+      "000000",
+      16
+    ],
+    "scenario": [
+      "B9C8E7",
+      "818181",
+      "7026AA",
+      15
+    ],
+    "actual": [
+      "B9C8E7",
+      "818181",
+      "000000",
+      15.5
+    ],
+    "transfer": [
+      "91CFE4",
+      "056FA8",
+      "7026AA",
+      13
+    ],
+    "alternative": [
+      "FFF3C7",
+      "C3920C",
+      "7026AA",
+      15
+    ],
+    "baseline": [
+      "FFF3C7",
+      "C3920C",
+      "000000",
+      15
+    ]
+  },
+  "items": {
+    "A1": [
+      "feature",
+      105,
+      114,
+      144,
+      29
+    ],
+    "A2": [
+      "feature",
+      105,
+      153,
+      144,
+      29
+    ],
+    "A3": [
+      "feature",
+      105,
+      192,
+      144,
+      29
+    ],
+    "C1": [
+      "feature",
+      753,
+      123,
+      144,
+      29
+    ],
+    "C2": [
+      "feature",
+      753,
+      162,
+      144,
+      29
+    ],
+    "C3": [
+      "feature",
+      753,
+      201,
+      144,
+      29
+    ],
+    "A4": [
+      "target",
+      105,
+      233,
+      144,
+      29
+    ],
+    "MA": [
+      "model",
+      281,
+      149.5,
+      103,
+      35
+    ],
+    "B1": [
+      "scenario",
+      460,
+      147,
+      187,
+      40
+    ],
+    "B2": [
+      "actual",
+      460,
+      206,
+      187,
+      38
+    ],
+    "C4": [
+      "transfer",
+      753,
+      242,
+      144,
+      30
+    ],
+    "MC": [
+      "model",
+      927,
+      174.5,
+      103,
+      35
+    ],
+    "D1": [
+      "alternative",
+      1095,
+      143,
+      181,
+      44
+    ],
+    "D2": [
+      "baseline",
+      1095,
+      205,
+      181,
+      39
+    ]
+  },
+  "labels": {
+    "A.relation": [
+      260,
+      148,
+      21,
+      37,
+      21,
+      "000000",
+      false
+    ],
+    "C.relation": [
+      906,
+      176,
+      21,
+      35,
+      21,
+      "000000",
+      false
+    ],
+    "B.context": [
+      433,
+      92,
+      242,
+      26,
+      17,
+      "7026AA",
+      true
+    ],
+    "B.result": [
+      388,
+      276,
+      334,
+      31,
+      17.5,
+      "000000",
+      true
+    ],
+    "D.result": [
+      1046,
+      277,
+      274,
+      31,
+      17.5,
+      "000000",
+      true
+    ]
+  },
+  "anchors": {
+    "A.port": [
+      260,
+      115
+    ],
+    "C.port": [
+      906,
+      135
+    ],
+    "D.fork": [
+      1063,
+      192
+    ],
+    "B.in": [
+      554,
+      122
+    ],
+    "B.out": [
+      554,
+      146.5
+    ]
+  },
+  "edges": [
+    {
+      "id": "features-A",
+      "source": "MA",
+      "source_port": "top",
+      "target": "A.port",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "relation": "model"
+    },
+    {
+      "id": "response-A",
+      "source": "MA",
+      "source_port": "bottom",
+      "target": "A4",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "relation": "model"
+    },
+    {
+      "id": "features-C",
+      "source": "MC",
+      "source_port": "top",
+      "target": "C.port",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "relation": "model"
+    },
+    {
+      "id": "response-C",
+      "source": "MC",
+      "source_port": "bottom",
+      "target": "C4",
+      "target_port": "right",
+      "connector_type": "elbow",
+      "relation": "model"
+    },
+    {
+      "id": "transfer-A-B",
+      "source": "MA",
+      "source_port": "right",
+      "target": "B1",
+      "target_port": "left",
+      "connector_type": "straight",
+      "relation": "counterfactual"
+    },
+    {
+      "id": "transfer-B-C",
+      "source": "B1",
+      "source_port": "right",
+      "target": "C4",
+      "target_port": "left",
+      "connector_type": "elbow",
+      "relation": "counterfactual"
+    },
+    {
+      "id": "transfer-C-D",
+      "source": "MC",
+      "source_port": "right",
+      "target": "D.fork",
+      "target_port": "left",
+      "connector_type": "straight",
+      "relation": "trunk"
+    },
+    {
+      "id": "split-upper",
+      "source": "D.fork",
+      "source_port": "top",
+      "target": "D1",
+      "target_port": "left",
+      "connector_type": "elbow",
+      "relation": "counterfactual"
+    },
+    {
+      "id": "split-lower",
+      "source": "D.fork",
+      "source_port": "bottom",
+      "target": "D2",
+      "target_port": "left",
+      "connector_type": "elbow",
+      "relation": "counterfactual"
+    },
+    {
+      "id": "context-B",
+      "source": "B.in",
+      "source_port": "bottom",
+      "target": "B.out",
+      "target_port": "top",
+      "connector_type": "straight",
+      "relation": "context"
+    }
+  ],
+  "edge_styles": {
+    "model": [
+      "416FCE",
+      "solid",
+      1.85,
+      "triangle"
+    ],
+    "counterfactual": [
+      "7027A4",
+      "dash",
+      2.25,
+      "triangle"
+    ],
+    "trunk": [
+      "7027A4",
+      "dash",
+      2.25,
+      "none"
+    ],
+    "context": [
+      "000000",
+      "solid",
+      2.2,
+      "stealth"
+    ]
+  }
+}

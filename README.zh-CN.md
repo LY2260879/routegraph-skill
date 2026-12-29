@@ -34,7 +34,23 @@ https://github.com/user-attachments/assets/ccf11fa2-99a4-4179-bff0-14cf036f52a4
 
 [模板注册表与规范](references/template_library.md) · [设计选型指南](references/design_selection_guide.md) · [Visio 科学路线图设计研究](docs/visio_scientific_roadmap_design_research.md)
 
-除了参考图复刻，RouteGraph 在同一套 PowerPoint COM 管线上提供了解耦的 **12 个 Visio 风格设计资源库（77 个原生 PPT 原语） × 7 套布局模板 × 7 套视觉风格预设**（`pictures == 0`，无第二套绘图引擎）。同一份语义化的 `route-spec` 可以零改写内容，在严格的期刊黑白规范（`academic-monochrome`）与汇报级 Visio 布局（`modular-zoned`、`horizontal-chevron`、`research-swimlane`、`iterative-feedback`、`hierarchical-tree`、`input-process-output`）之间自由切换，同时保持所有节点与绑定连线 100% 可编辑。
+### 可复制的原生组件图册
+
+[下载 12 页可编辑图册](assets/stencils/RouteGraph-Stencils.pptx) · [查询组件与模板](references/stencils.md) · [8 套流程源文件](assets/stencils/patterns/)
+
+前 4 页有 28 种原生形状和 8 个科研组合组件。后 8 页包含多源汇聚、并行分析、实验对照、异常复核、分级筛选、参数迭代、跨环节交接和仪器校准。用 `python -X utf8 scripts/reconstruction/stencils.py --search 存储` 检索组件。
+
+### 科研技术路线图库
+
+| 图库 | 适用场景 | 可编辑图册 |
+|---|---|---|
+| [黑白灰](assets/monochrome/) | 8 套研究结构与 6 组可复用构件 | [黑白灰 PPT](assets/monochrome/RouteGraph-Monochrome.pptx) |
+| [绿蓝同题对照](assets/paired-routes/) | 8 个主题，每个主题分别演示纵向分区和横向阶段 | [绿色 PPT](assets/paired-routes/Academic-Green-Modular.pptx) · [蓝色 PPT](assets/paired-routes/Horizontal-Chevron-Blue.pptx) |
+| [期刊四联图](assets/journal-abcd/) | 两次拟合及两组情景比较，含建筑节能示例 | [四联图 PPT](assets/journal-abcd/Journal-ABCD.pptx) |
+
+下载仓库后，在浏览器中打开图库目录下的 RouteGraph-Monochrome.html 或 RouteGraph-Paired.html 可离线选择单页。移动绿色版节点后，请复核复杂汇流线与回路线的端点。
+
+除了参考图复刻，RouteGraph 在同一套 PowerPoint COM 管线上提供了解耦的 **12 个 Visio 风格设计资源库（93 项设计资源） × 7 套布局模板 × 7 套视觉风格预设**（`pictures == 0`，无第二套绘图引擎）。同一份语义化的 `route-spec` 可以零改写内容，在严格的期刊黑白规范（`academic-monochrome`）与汇报级 Visio 布局（`modular-zoned`、`horizontal-chevron`、`research-swimlane`、`iterative-feedback`、`hierarchical-tree`、`input-process-output`）之间自由切换，同时保持所有节点与绑定连线 100% 可编辑。
 
 <details>
 <summary>6 学科跨领域原生 PPT 泛化效果 & CLI 快速体验命令</summary>

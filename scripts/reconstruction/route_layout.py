@@ -193,6 +193,8 @@ def _make_box_node(
         "font_east_asian": str(node_spec.get("font_east_asian", typo["east_asian_font"])),
         "z_order": int(node_spec.get("z_order", z_order)),
     }
+    if "stencil" in node_spec:
+        node["stencil"] = node_spec["stencil"]
     if app["fill"] is not None:
         node["fill"] = str(app["fill"])
     if app["stroke"] is not None:
@@ -283,6 +285,8 @@ def compile_route_spec(
     if spec.get("schema_version") != "routegraph.route-spec.v1":
         raise ValueError("Expected schema_version 'routegraph.route-spec.v1'")
 
+    from stencils import expand_stencils
+    spec = expand_stencils(spec)
     tpl_id = template_id or spec.get("template") or "academic-monochrome"
     eff_vstyle = visual_style_id or spec.get("visual_style")
     eff_resources = deep_merge(spec.get("design_resources", {}), design_resources or {})
@@ -579,7 +583,19 @@ def compile_route_spec(
     def _make_node_for_ext(nspec: dict[str, Any], box: list[float], plain: str, rich: list[dict[str, Any]], tfs: float, role: str) -> tuple[dict[str, Any], dict[str, Any]]:
         return _make_box_node(nspec, box, plain, rich, tfs, cfg, role=role)
 
-    if layout_mode == "horizontal_chevron" and spec.get("stages"):
+    if layout_mode == "stencil_grid":
+        from stencils import grid_boxes
+        boxes, canvas_w, canvas_h = grid_boxes(spec, compiled_nodes, node_needed_size)
+        for nid, box in boxes.items():
+            plain, rich, tfs, nspec = compiled_nodes[nid]
+            node, app = _make_box_node(nspec, box, plain, rich, tfs, cfg, role=node_roles[nid])
+            nodes.append(node)
+            node_map[nid] = node
+            attach_node_ornaments(node, app, cfg, panels, nodes, groups)
+            attach_node_icon(node, normalize_icon_spec(nspec.get("icon")), cfg, nodes, edges, groups)
+        if has_title:
+            texts.append(_make_text_item("grid-title", spec["title"], [24, 8, canvas_w-48, 40], 20, cfg, align=2))
+    elif layout_mode == "horizontal_chevron" and spec.get("stages"):
         ext = compile_horizontal_chevron_layout(spec, cfg, metrics, compiled_nodes, node_needed_size, _make_node_for_ext, _make_text_item)
         canvas_w, canvas_h = ext["canvas_w"], ext["canvas_h"]
         nodes, node_map, panels, texts, edges, groups = ext["nodes"], ext["node_map"], ext["panels"], ext["texts"], ext["edges"], ext["groups"]
@@ -1208,7 +1224,7 @@ def compile_route_spec(
             aligned_v = sp in {"top", "bottom"} and tp in {"top", "bottom"} and abs(scx - tcx) < 0.5
             aligned_h = sp in {"left", "right"} and tp in {"left", "right"} and abs(scy - tcy) < 0.5
             label_y_ref = (scy + tcy) / 2.0
-            if aligned_v or aligned_h:
+            if aligned_v or aligned_h or (layout_mode == "stencil_grid" and conn.get("connector_type") == "straight"):
                 edges.append(_edge_obj(cid, src_id, sp, tgt_id, tp, kind="connector", connector_type="straight", style_key=style_key, style_override=style_ov, meaning=meaning))
             elif sp in {"left", "right"} and tp in {"left", "right"}:
                 ov_top = max(sbox[1], tbox[1])

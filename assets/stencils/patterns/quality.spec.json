@@ -1,0 +1,151 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "样品质控与异常复核",
+  "show_title": true,
+  "layout_mode": "stencil_grid",
+  "template": "academic-monochrome",
+  "visual_style": "academic-blue-accent",
+  "legend": {
+    "enabled": false
+  },
+  "grid": {
+    "columns": 3,
+    "rows": 3,
+    "cell": [
+      180,
+      84
+    ],
+    "gap": [
+      82,
+      52
+    ],
+    "min_width": 152,
+    "min_height": 58
+  },
+  "tiers": [
+    {
+      "id": "row0",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "rules",
+          "cell": [
+            1,
+            0
+          ],
+          "stencil": "predefined_process",
+          "text": "质控规则"
+        }
+      ]
+    },
+    {
+      "id": "row1",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "in",
+          "cell": [
+            0,
+            1
+          ],
+          "stencil": "manual_input",
+          "text": "样品登记"
+        },
+        {
+          "id": "gate",
+          "cell": [
+            1,
+            1
+          ],
+          "stencil": "diamond",
+          "text": "合格？"
+        },
+        {
+          "id": "pass",
+          "cell": [
+            2,
+            1
+          ],
+          "stencil": "cylinder",
+          "text": "入库"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "check",
+          "cell": [
+            1,
+            2
+          ],
+          "stencil": "manual_operation",
+          "text": "复核"
+        },
+        {
+          "id": "fail",
+          "cell": [
+            2,
+            2
+          ],
+          "stencil": "document",
+          "text": "异常报告"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "in-to-gate",
+      "type": "direct",
+      "source": "in",
+      "target": "gate",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "rules-to-gate",
+      "type": "direct",
+      "source": "rules",
+      "target": "gate",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight"
+    },
+    {
+      "id": "gate-to-pass",
+      "type": "direct",
+      "source": "gate",
+      "target": "pass",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight",
+      "label": "是"
+    },
+    {
+      "id": "gate-to-check",
+      "type": "direct",
+      "source": "gate",
+      "target": "check",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight",
+      "label": "否"
+    },
+    {
+      "id": "check-to-fail",
+      "type": "direct",
+      "source": "check",
+      "target": "fail",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    }
+  ]
+}

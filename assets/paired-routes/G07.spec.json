@@ -1,0 +1,290 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "极端气温与城市用电负荷响应",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "多因素建模与留出检验",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "逐小时气温",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n112",
+          "text": "历史用电负荷",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n113",
+          "text": "节假日信息",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n121",
+          "text": "构建温度暴露指标",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n122",
+          "text": "估计典型负荷",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n123",
+          "text": "编码日历效应",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "估计温度滞后响应",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n212",
+          "text": "拟合基线用电负荷",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "构建联合负荷响应模型",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "固定参数并预测留出年份",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n321",
+          "text": "峰值负荷增量",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n322",
+          "text": "预测误差",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n323",
+          "text": "极端高温期表现",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　驱动因素",
+      "nodes": [
+        "n111",
+        "n112",
+        "n113",
+        "n121",
+        "n122",
+        "n123"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　响应建模",
+      "nodes": [
+        "n211",
+        "n212",
+        "n221"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　样本外检验",
+      "nodes": [
+        "n311",
+        "n321",
+        "n322",
+        "n323"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "n111-n121",
+      "type": "direct",
+      "source": "n111",
+      "target": "n121"
+    },
+    {
+      "id": "n112-n122",
+      "type": "direct",
+      "source": "n112",
+      "target": "n122"
+    },
+    {
+      "id": "n113-n123",
+      "type": "direct",
+      "source": "n113",
+      "target": "n123"
+    },
+    {
+      "id": "mergen221",
+      "type": "bus_merge",
+      "sources": [
+        "n211",
+        "n212"
+      ],
+      "target": "n221"
+    },
+    {
+      "id": "splitn311",
+      "type": "bus_split",
+      "source": "n311",
+      "targets": [
+        "n321",
+        "n322",
+        "n323"
+      ]
+    }
+  ]
+}

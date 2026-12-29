@@ -7,6 +7,7 @@ import zipfile
 
 from diagram import ARROWS, ARROW_SIZES, DASHES, digest, validate
 from layout_extensions import SPECIAL_SHAPE_SAFE_AREA
+from stencils import NATIVE
 from verify import NS, EMU, inspect_pptx, native_bounds
 
 OOXML_ARROWS = {"none": "none", "triangle": "triangle", "open": "arrow", "stealth": "stealth", "diamond": "diamond", "oval": "oval"}
@@ -348,6 +349,10 @@ def verify(scene, plan, receipt, pptx):
         shape = shapes.get(name)
         if shape is None:
             continue
+        if item.get("kind") in NATIVE:
+            geom = shape.find("p:spPr/a:prstGeom", NS)
+            if geom is None or geom.get("prst") != NATIVE[item["kind"]]["ooxml_preset"]:
+                errors.append(f"{name}: wrong native stencil geometry")
         actual_b = shape_bounds.get(name, native_bounds(shape))
         if max(abs(a-b) for a, b in zip(actual_b, item["box"])) > 1.5 and not item.get("rotation"):
             errors.append(f"{name}: bounds differ from plan")

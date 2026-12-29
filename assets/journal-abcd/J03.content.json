@@ -1,0 +1,37 @@
+{
+  "title": "Energy demand scenarios",
+  "headings": [
+    "Train a baseline model\nusing pre-retrofit data",
+    "Estimate demand without\nthe retrofit during follow-up",
+    "Refit the demand model\nusing all available periods",
+    "Compare scenarios under\nidentical weather conditions"
+  ],
+  "features": [
+    "Occupancy",
+    "Weather variables",
+    "Calendar effects"
+  ],
+  "response": [
+    "Power demand"
+  ],
+  "models": [
+    "XGBoost",
+    "XGBoost"
+  ],
+  "first_comparison": [
+    "Baseline demand",
+    "Metered demand"
+  ],
+  "transferred_response": [
+    "Baseline estimate"
+  ],
+  "second_comparison": [
+    "No retrofit",
+    "With retrofit"
+  ],
+  "scenario": "Baseline scenario",
+  "differences": [
+    "Δ Power demand",
+    "Δ Adjusted demand"
+  ]
+}

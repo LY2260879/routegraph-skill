@@ -83,6 +83,22 @@ function RG-DiagramShape($slide,$item) {
         $shape=$builder.ConvertToShape()
     } else {
         $type=switch($item.kind){
+            alternate_process {62}
+            internal_storage {66}
+            manual_input {71}
+            manual_operation {72}
+            offpage {74}
+            punched_card {75}
+            punched_tape {76}
+            extract {81}
+            merge {82}
+            stored_data {83}
+            delay {84}
+            sequential_storage {85}
+            magnetic_disk {86}
+            direct_storage {87}
+            display {88}
+            offline_storage {139}
             round_rect {5}
             pill {69}
             diamond {4}

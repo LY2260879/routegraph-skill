@@ -1,0 +1,303 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "颗粒物污染过程的反事实分析",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "共享模型与双情景比较",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "PM_{2.5} 小时浓度",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n112",
+          "text": "气象观测",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n113",
+          "text": "排放代理变量",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n121",
+          "text": "按站点和小时匹配多源记录",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "按时段分块训练 XGBoost 响应模型",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "历史气象重采样",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n222",
+          "text": "实际气象条件",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n231",
+          "text": "反事实浓度预测",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n232",
+          "text": "实际情景浓度预测",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "计算同一时刻的配对预测差值",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n321",
+          "text": "过程平均差值",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n322",
+          "text": "逐小时变化",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n323",
+          "text": "不确定性区间",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　观测整合",
+      "nodes": [
+        "n111",
+        "n112",
+        "n113",
+        "n121"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　情景模拟",
+      "nodes": [
+        "n211",
+        "n221",
+        "n222",
+        "n231",
+        "n232"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　差异评估",
+      "nodes": [
+        "n311",
+        "n321",
+        "n322",
+        "n323"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "mergen121",
+      "type": "bus_merge",
+      "sources": [
+        "n111",
+        "n112",
+        "n113"
+      ],
+      "target": "n121"
+    },
+    {
+      "id": "splitn211",
+      "type": "bus_split",
+      "source": "n211",
+      "targets": [
+        "n221",
+        "n222"
+      ]
+    },
+    {
+      "id": "n221-n231",
+      "type": "direct",
+      "source": "n221",
+      "target": "n231"
+    },
+    {
+      "id": "n222-n232",
+      "type": "direct",
+      "source": "n222",
+      "target": "n232"
+    },
+    {
+      "id": "splitn311",
+      "type": "bus_split",
+      "source": "n311",
+      "targets": [
+        "n321",
+        "n322",
+        "n323"
+      ]
+    }
+  ]
+}

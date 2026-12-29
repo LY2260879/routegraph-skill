@@ -2,6 +2,16 @@
 
 All notable changes to the RouteGraph Skill are documented in this file.
 
+## [0.5.0] — 2026-12-29
+
+### Editable research galleries and stencils
+
+- Browse eight monochrome routes, six reusable blocks and eight matched green/blue pairs. The two offline HTML galleries include single-slide downloads.
+- Fill the Journal A–D content form for a four-panel methods figure. The public example covers building energy demand.
+- Search 28 native geometries and eight grouped scientific components. The new stencil field and grid layout support eight workflow patterns.
+- Keep the seven existing layout templates, visual presets and defaults. Complex bus and feedback paths may use editable freeforms. Check their endpoints after moving nodes.
+- Test stencil handling, gallery builds and journal topology alongside the existing scene tests.
+
 ## [0.4.0] — 2026-12-22
 
 ### Added — Branding, Bilingual Documentation & Demo Walkthrough

@@ -34,6 +34,8 @@ SHAPE_KINDS = {
     "chevron",
     "pentagon",
 }
+from stencils import NATIVE
+SHAPE_KINDS.update(NATIVE)
 SEMANTIC_NODE_KINDS = SHAPE_KINDS
 SIZING_MODES = {"content_driven", "canvas_fill"}
 ROW_COORD_MODES = {"uniform_max", "per_node"}

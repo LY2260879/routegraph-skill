@@ -1,0 +1,154 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "模型验证与参数迭代",
+  "show_title": true,
+  "layout_mode": "stencil_grid",
+  "template": "academic-monochrome",
+  "visual_style": "academic-blue-accent",
+  "legend": {
+    "enabled": false
+  },
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell": [
+      180,
+      84
+    ],
+    "gap": [
+      82,
+      52
+    ],
+    "min_width": 152,
+    "min_height": 58
+  },
+  "tiers": [
+    {
+      "id": "row0",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "data",
+          "cell": [
+            0,
+            0
+          ],
+          "stencil": "sci.dataset",
+          "text": "训练样本"
+        },
+        {
+          "id": "fit",
+          "cell": [
+            1,
+            0
+          ],
+          "stencil": "sci.model",
+          "text": "模型训练"
+        },
+        {
+          "id": "score",
+          "cell": [
+            2,
+            0
+          ],
+          "stencil": "sci.metrics",
+          "text": "验证评估"
+        }
+      ]
+    },
+    {
+      "id": "row1",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "goal",
+          "cell": [
+            2,
+            1
+          ],
+          "stencil": "diamond",
+          "text": "达标？"
+        },
+        {
+          "id": "update",
+          "cell": [
+            1,
+            1
+          ],
+          "stencil": "sci.iteration",
+          "text": "更新参数"
+        },
+        {
+          "id": "out",
+          "cell": [
+            3,
+            1
+          ],
+          "stencil": "document",
+          "text": "最终报告"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "data-to-fit",
+      "type": "direct",
+      "source": "data",
+      "target": "fit",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "fit-to-score",
+      "type": "direct",
+      "source": "fit",
+      "target": "score",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "score-to-goal",
+      "type": "direct",
+      "source": "score",
+      "target": "goal",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight"
+    },
+    {
+      "id": "goal-to-out",
+      "type": "direct",
+      "source": "goal",
+      "target": "out",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight",
+      "label": "是"
+    },
+    {
+      "id": "goal-to-update",
+      "type": "direct",
+      "source": "goal",
+      "target": "update",
+      "source_port": "left",
+      "target_port": "right",
+      "connector_type": "straight",
+      "label": "否"
+    },
+    {
+      "id": "update-to-fit",
+      "type": "direct",
+      "source": "update",
+      "target": "fit",
+      "source_port": "top",
+      "target_port": "bottom",
+      "connector_type": "straight",
+      "style_key": "dashed"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "区域降水订正与外部检验",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "跨区域参数传递",
+  "template": "horizontal-chevron",
+  "visual_style": "academic-blue-accent",
+  "title_font_size": 24,
+  "stage_gap": 14,
+  "card_gap": 19,
+  "chevron_height": 52,
+  "auto_chain_stage_nodes": false,
+  "stages": [
+    {
+      "id": "s1",
+      "title": "01  划分样本",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b11",
+          "text": "训练区数据",
+          "subtitle": "匹配站点与格点",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b12",
+          "text": "验证区数据",
+          "subtitle": "独立保留站点观测",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "02  训练区拟合",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b21",
+          "text": "估计偏差",
+          "subtitle": "按季节与分区统计",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b22",
+          "text": "分位数映射",
+          "subtitle": "拟合并冻结参数",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "03  跨区应用",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b31",
+          "text": "数据匹配",
+          "subtitle": "统一单位与分区",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b32",
+          "text": "参数传递",
+          "subtitle": "订正验证区格点降水",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "04  独立检验",
+      "width": 259.5,
+      "nodes": [
+        {
+          "id": "b41",
+          "text": "参考观测",
+          "subtitle": "提取留出站点真值",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b42",
+          "text": "分级评估",
+          "subtitle": "比较各降水等级误差",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 174.0,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "connections": []
+}

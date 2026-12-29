@@ -1,0 +1,278 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "横向机制框架",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "r0",
+      "role": "default",
+      "type": "row",
+      "nodes": [
+        {
+          "id": "t",
+          "text": "逐小时气温",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            0,
+            0
+          ],
+          "width": 180,
+          "height": 58
+        },
+        {
+          "id": "x",
+          "text": "构建温度暴露指标",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "cell": [
+            1,
+            0
+          ],
+          "width": 210,
+          "height": 58
+        },
+        {
+          "id": "lag",
+          "text": "估计滞后响应",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            2,
+            0
+          ],
+          "width": 202,
+          "height": 58
+        },
+        {
+          "id": "peak",
+          "text": "峰值增量",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            3,
+            0
+          ],
+          "width": 164,
+          "height": 58
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "role": "default",
+      "type": "row",
+      "nodes": [
+        {
+          "id": "l",
+          "text": "历史用电负荷",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            0,
+            1
+          ],
+          "width": 180,
+          "height": 58
+        },
+        {
+          "id": "base",
+          "text": "拟合基线负荷",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "cell": [
+            1,
+            1
+          ],
+          "width": 210,
+          "height": 58
+        },
+        {
+          "id": "core",
+          "text": "联合响应模型",
+          "font_size": 16,
+          "fill": "E3E3E3",
+          "bold": true,
+          "cell": [
+            2,
+            1
+          ],
+          "width": 202,
+          "height": 66
+        },
+        {
+          "id": "pred",
+          "text": "负荷预测",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "cell": [
+            3,
+            1
+          ],
+          "width": 164,
+          "height": 58
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "role": "default",
+      "type": "row",
+      "nodes": [
+        {
+          "id": "h",
+          "text": "节假日信息",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            0,
+            2
+          ],
+          "width": 180,
+          "height": 58
+        },
+        {
+          "id": "season",
+          "text": "控制日历效应",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "cell": [
+            1,
+            2
+          ],
+          "width": 210,
+          "height": 58
+        },
+        {
+          "id": "valid",
+          "text": "留出年份检验",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            2,
+            2
+          ],
+          "width": 202,
+          "height": 58
+        },
+        {
+          "id": "err",
+          "text": "预测误差",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "cell": [
+            3,
+            2
+          ],
+          "width": 164,
+          "height": 58
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "t-to-x",
+      "type": "direct",
+      "source": "t",
+      "target": "x"
+    },
+    {
+      "id": "x-to-lag",
+      "type": "direct",
+      "source": "x",
+      "target": "lag"
+    },
+    {
+      "id": "lag-to-peak",
+      "type": "direct",
+      "source": "lag",
+      "target": "peak"
+    },
+    {
+      "id": "l-to-base",
+      "type": "direct",
+      "source": "l",
+      "target": "base"
+    },
+    {
+      "id": "base-to-core",
+      "type": "direct",
+      "source": "base",
+      "target": "core"
+    },
+    {
+      "id": "core-to-pred",
+      "type": "direct",
+      "source": "core",
+      "target": "pred"
+    },
+    {
+      "id": "h-to-season",
+      "type": "direct",
+      "source": "h",
+      "target": "season"
+    },
+    {
+      "id": "season-to-base",
+      "type": "direct",
+      "source": "season",
+      "target": "base"
+    },
+    {
+      "id": "lag-to-core",
+      "type": "direct",
+      "source": "lag",
+      "target": "core"
+    },
+    {
+      "id": "core-to-valid",
+      "type": "direct",
+      "source": "core",
+      "target": "valid"
+    },
+    {
+      "id": "valid-to-err",
+      "type": "direct",
+      "source": "valid",
+      "target": "err"
+    }
+  ],
+  "layout_mode": "stencil_grid",
+  "grid": {
+    "columns": 4,
+    "rows": 3,
+    "cell": [
+      212,
+      86
+    ],
+    "gap": [
+      48,
+      68
+    ],
+    "min_width": 70,
+    "min_height": 38,
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "description": "极端气温与城市用电负荷"
+}

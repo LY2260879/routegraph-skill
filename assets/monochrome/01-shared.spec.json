@@ -1,0 +1,249 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "多源输入与共享模型",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "tier_s",
+      "type": "row",
+      "gap": 34,
+      "gap_before": 34,
+      "nodes": [
+        {
+          "id": "s1",
+          "text": "PM_{2.5} 小时浓度",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 218
+        },
+        {
+          "id": "s2",
+          "text": "地面气象观测",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 218
+        },
+        {
+          "id": "s3",
+          "text": "再分析气象场",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 218
+        }
+      ]
+    },
+    {
+      "id": "tier_model",
+      "type": "hub",
+      "node": {
+        "id": "model",
+        "text": "构建浓度响应模型",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "subtitle": "按时间分块训练并检验泛化误差",
+        "subtitle_color": "414141",
+        "subtitle_font_size": 14,
+        "width": 396
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_c",
+      "type": "columns",
+      "column_gap": 86,
+      "gap_before": 46,
+      "row_gap": 26,
+      "divider": false,
+      "columns": [
+        {
+          "id": "c1",
+          "width": 277,
+          "nodes": [
+            {
+              "id": "c11",
+              "text": "历史气象情景",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "c12",
+              "text": "重采样与特征重组",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "c13",
+              "text": "反事实浓度估计",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "width": 277,
+          "nodes": [
+            {
+              "id": "c21",
+              "text": "实际气象情景",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "c22",
+              "text": "逐小时特征匹配",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "c23",
+              "text": "实际情景浓度估计",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tier_delta",
+      "type": "hub",
+      "node": {
+        "id": "delta",
+        "text": "计算配对情景的预测浓度差",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 368
+      },
+      "gap_before": 34
+    },
+    {
+      "id": "tier_o",
+      "type": "row",
+      "gap": 34,
+      "gap_before": 44,
+      "nodes": [
+        {
+          "id": "o1",
+          "text": "过程平均差值",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 210
+        },
+        {
+          "id": "o2",
+          "text": "时段差异",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 210
+        },
+        {
+          "id": "o3",
+          "text": "不确定性区间",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 210
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "merge-model",
+      "type": "bus_merge",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "target": "model"
+    },
+    {
+      "id": "split-model",
+      "type": "bus_split",
+      "source": "model",
+      "targets": [
+        "c11",
+        "c21"
+      ]
+    },
+    {
+      "id": "c11-to-c12",
+      "type": "direct",
+      "source": "c11",
+      "target": "c12"
+    },
+    {
+      "id": "c12-to-c13",
+      "type": "direct",
+      "source": "c12",
+      "target": "c13"
+    },
+    {
+      "id": "c21-to-c22",
+      "type": "direct",
+      "source": "c21",
+      "target": "c22"
+    },
+    {
+      "id": "c22-to-c23",
+      "type": "direct",
+      "source": "c22",
+      "target": "c23"
+    },
+    {
+      "id": "model-to-c13",
+      "type": "peripheral",
+      "source": "model",
+      "target": "c13",
+      "side": "left",
+      "label": "共享模型"
+    },
+    {
+      "id": "model-to-c23",
+      "type": "peripheral",
+      "source": "model",
+      "target": "c23",
+      "side": "right",
+      "label": "共享模型"
+    },
+    {
+      "id": "merge-delta",
+      "type": "bus_merge",
+      "sources": [
+        "c13",
+        "c23"
+      ],
+      "target": "delta"
+    },
+    {
+      "id": "split-delta",
+      "type": "bus_split",
+      "source": "delta",
+      "targets": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    }
+  ],
+  "description": "污染过程中的颗粒物浓度变化"
+}

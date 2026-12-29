@@ -20,3 +20,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate scenes, geometry, patches and native fixture
         run: python -B -m unittest discover -s tests -v
+      - name: Compile optional galleries and verify the four-panel profile
+        run: |
+          python -B -X utf8 assets/monochrome/compile_gallery.py build/monochrome --backend heuristic
+          python -B -X utf8 assets/paired-routes/compile_pairs.py build/paired --backend heuristic
+          python -B -X utf8 assets/journal-abcd/test_journal.py
+          python -B -X utf8 assets/journal-abcd/compile_journal.py build/journal --backend heuristic --content assets/journal-abcd/J03.content.json

@@ -1,0 +1,160 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "双路实验与对照分析",
+  "show_title": true,
+  "layout_mode": "stencil_grid",
+  "template": "academic-monochrome",
+  "visual_style": "academic-blue-accent",
+  "legend": {
+    "enabled": false
+  },
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell": [
+      180,
+      84
+    ],
+    "gap": [
+      82,
+      52
+    ],
+    "min_width": 152,
+    "min_height": 58
+  },
+  "tiers": [
+    {
+      "id": "row0",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "a",
+          "cell": [
+            0,
+            0
+          ],
+          "stencil": "sci.dataset",
+          "text": "实验组"
+        },
+        {
+          "id": "ma",
+          "cell": [
+            1,
+            0
+          ],
+          "stencil": "predefined_process",
+          "text": "干预处理"
+        },
+        {
+          "id": "ya",
+          "cell": [
+            2,
+            0
+          ],
+          "stencil": "sci.metrics",
+          "text": "实验指标"
+        },
+        {
+          "id": "diff",
+          "cell": [
+            3,
+            0
+          ],
+          "stencil": "sci.attribution",
+          "text": "效应估计"
+        }
+      ]
+    },
+    {
+      "id": "row1",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "b",
+          "cell": [
+            0,
+            1
+          ],
+          "stencil": "sci.dataset",
+          "text": "对照组"
+        },
+        {
+          "id": "mb",
+          "cell": [
+            1,
+            1
+          ],
+          "stencil": "predefined_process",
+          "text": "基线处理"
+        },
+        {
+          "id": "yb",
+          "cell": [
+            2,
+            1
+          ],
+          "stencil": "sci.metrics",
+          "text": "对照指标"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "a-to-ma",
+      "type": "direct",
+      "source": "a",
+      "target": "ma",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "b-to-mb",
+      "type": "direct",
+      "source": "b",
+      "target": "mb",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "ma-to-ya",
+      "type": "direct",
+      "source": "ma",
+      "target": "ya",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "mb-to-yb",
+      "type": "direct",
+      "source": "mb",
+      "target": "yb",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "ya-to-diff",
+      "type": "direct",
+      "source": "ya",
+      "target": "diff",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "yb-to-diff",
+      "type": "direct",
+      "source": "yb",
+      "target": "diff",
+      "source_port": "right",
+      "target_port": "bottom",
+      "connector_type": "straight"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "站点缺测数据填补方法比较",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "双栏对照与统一评测",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "筛选观测完整的站点与时段",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n121",
+          "text": "建立相同的缺测掩码和评测样本",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "时间插值法",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n212",
+          "text": "空间估计法",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "邻近时刻观测值",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n222",
+          "text": "邻近站点观测值",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n231",
+          "text": "生成插值结果",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n232",
+          "text": "生成空间估计结果",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "按相同站点和时刻配对比较",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n321",
+          "text": "平均绝对误差",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n322",
+          "text": "系统偏差",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n323",
+          "text": "分季节稳定性",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　统一基准",
+      "nodes": [
+        "n111",
+        "n121"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        171.0,
+        44,
+        171.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　对照方法",
+      "nodes": [
+        "n211",
+        "n212",
+        "n221",
+        "n222",
+        "n231",
+        "n232"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　配对评价",
+      "nodes": [
+        "n311",
+        "n321",
+        "n322",
+        "n323"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "n111-n121",
+      "type": "direct",
+      "source": "n111",
+      "target": "n121"
+    },
+    {
+      "id": "n211-n221",
+      "type": "direct",
+      "source": "n211",
+      "target": "n221"
+    },
+    {
+      "id": "n212-n222",
+      "type": "direct",
+      "source": "n212",
+      "target": "n222"
+    },
+    {
+      "id": "n221-n231",
+      "type": "direct",
+      "source": "n221",
+      "target": "n231"
+    },
+    {
+      "id": "n222-n232",
+      "type": "direct",
+      "source": "n222",
+      "target": "n232"
+    },
+    {
+      "id": "splitn311",
+      "type": "bus_split",
+      "source": "n311",
+      "targets": [
+        "n321",
+        "n322",
+        "n323"
+      ]
+    }
+  ]
+}

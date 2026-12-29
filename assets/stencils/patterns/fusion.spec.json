@@ -1,0 +1,131 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "多源观测与数据融合",
+  "show_title": true,
+  "layout_mode": "stencil_grid",
+  "template": "academic-monochrome",
+  "visual_style": "academic-blue-accent",
+  "legend": {
+    "enabled": false
+  },
+  "grid": {
+    "columns": 3,
+    "rows": 3,
+    "cell": [
+      180,
+      84
+    ],
+    "gap": [
+      82,
+      52
+    ],
+    "min_width": 152,
+    "min_height": 58
+  },
+  "tiers": [
+    {
+      "id": "row0",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "ground",
+          "cell": [
+            0,
+            0
+          ],
+          "stencil": "sci.monitor",
+          "text": "地面观测"
+        }
+      ]
+    },
+    {
+      "id": "row1",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "sat",
+          "cell": [
+            0,
+            1
+          ],
+          "stencil": "sci.dataset",
+          "text": "卫星反演"
+        },
+        {
+          "id": "join",
+          "cell": [
+            1,
+            1
+          ],
+          "stencil": "hexagon",
+          "text": "时空对齐"
+        },
+        {
+          "id": "out",
+          "cell": [
+            2,
+            1
+          ],
+          "stencil": "cylinder",
+          "text": "融合数据集"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "met",
+          "cell": [
+            0,
+            2
+          ],
+          "stencil": "magnetic_disk",
+          "text": "气象再分析"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ground-to-join",
+      "type": "direct",
+      "source": "ground",
+      "target": "join",
+      "source_port": "right",
+      "target_port": "top",
+      "connector_type": "straight"
+    },
+    {
+      "id": "sat-to-join",
+      "type": "direct",
+      "source": "sat",
+      "target": "join",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "met-to-join",
+      "type": "direct",
+      "source": "met",
+      "target": "join",
+      "source_port": "right",
+      "target_port": "bottom",
+      "connector_type": "straight"
+    },
+    {
+      "id": "join-to-out",
+      "type": "direct",
+      "source": "join",
+      "target": "out",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    }
+  ]
+}

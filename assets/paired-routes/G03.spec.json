@@ -1,0 +1,347 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "区域臭氧高值过程诊断",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "多条证据链汇聚",
+  "template": "modular-zoned",
+  "visual_style": "academic-green-accent",
+  "title_font_size": 21,
+  "tiers": [
+    {
+      "id": "r11",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n111",
+          "text": "臭氧小时浓度",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n112",
+          "text": "气象场",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n113",
+          "text": "气团轨迹",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n121",
+          "text": "确定统一的高值过程窗口",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n211",
+          "text": "地面观测",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n212",
+          "text": "边界层气象",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n213",
+          "text": "区域输送",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n221",
+          "text": "筛选高值时段",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n222",
+          "text": "识别静稳天气",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n223",
+          "text": "计算后向轨迹",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "type": "row",
+      "role": "default",
+      "gap_before": 21,
+      "gap": 33,
+      "nodes": [
+        {
+          "id": "n231",
+          "text": "刻画日变化",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n232",
+          "text": "估计通风条件",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n233",
+          "text": "识别潜在源区",
+          "width": 216,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "type": "row",
+      "role": "default",
+      "gap_before": 90,
+      "gap": 0,
+      "nodes": [
+        {
+          "id": "n311",
+          "text": "按污染过程对齐三类证据",
+          "width": 448,
+          "height": 41,
+          "font_size": 16,
+          "highlight": true,
+          "corner_radius": 0.055
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "type": "row",
+      "role": "default",
+      "gap_before": 32,
+      "gap": 100,
+      "nodes": [
+        {
+          "id": "n321",
+          "text": "检验解释一致性",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        },
+        {
+          "id": "n322",
+          "text": "在独立过程中复核",
+          "width": 307,
+          "height": 39,
+          "font_size": 15.5,
+          "highlight": false,
+          "corner_radius": 0.055
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone1",
+      "title": "阶段一　过程筛选",
+      "nodes": [
+        "n111",
+        "n112",
+        "n113",
+        "n121"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone2",
+      "title": "阶段二　并行分析",
+      "nodes": [
+        "n211",
+        "n212",
+        "n213",
+        "n221",
+        "n222",
+        "n223",
+        "n231",
+        "n232",
+        "n233"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    },
+    {
+      "id": "zone3",
+      "title": "阶段三　综合判断",
+      "nodes": [
+        "n311",
+        "n321",
+        "n322"
+      ],
+      "header_style": "top_banner",
+      "header_height": 28,
+      "padding": [
+        38.0,
+        44,
+        38.0,
+        16
+      ],
+      "stroke_dash": "solid",
+      "stroke_width": 0.9
+    }
+  ],
+  "connections": [
+    {
+      "id": "mergen121",
+      "type": "bus_merge",
+      "sources": [
+        "n111",
+        "n112",
+        "n113"
+      ],
+      "target": "n121"
+    },
+    {
+      "id": "n211-n221",
+      "type": "direct",
+      "source": "n211",
+      "target": "n221"
+    },
+    {
+      "id": "n212-n222",
+      "type": "direct",
+      "source": "n212",
+      "target": "n222"
+    },
+    {
+      "id": "n213-n223",
+      "type": "direct",
+      "source": "n213",
+      "target": "n223"
+    },
+    {
+      "id": "n221-n231",
+      "type": "direct",
+      "source": "n221",
+      "target": "n231"
+    },
+    {
+      "id": "n222-n232",
+      "type": "direct",
+      "source": "n222",
+      "target": "n232"
+    },
+    {
+      "id": "n223-n233",
+      "type": "direct",
+      "source": "n223",
+      "target": "n233"
+    },
+    {
+      "id": "splitn311",
+      "type": "bus_split",
+      "source": "n311",
+      "targets": [
+        "n321",
+        "n322"
+      ]
+    }
+  ]
+}

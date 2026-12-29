@@ -1,0 +1,142 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "现场采样与实验室交接",
+  "show_title": true,
+  "layout_mode": "stencil_grid",
+  "template": "academic-monochrome",
+  "visual_style": "academic-blue-accent",
+  "legend": {
+    "enabled": false
+  },
+  "grid": {
+    "columns": 3,
+    "rows": 2,
+    "cell": [
+      180,
+      84
+    ],
+    "gap": [
+      82,
+      52
+    ],
+    "min_width": 152,
+    "min_height": 58
+  },
+  "tiers": [
+    {
+      "id": "row0",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "start",
+          "cell": [
+            0,
+            0
+          ],
+          "stencil": "sci.monitor",
+          "text": "现场采样"
+        },
+        {
+          "id": "record",
+          "cell": [
+            1,
+            0
+          ],
+          "stencil": "punched_card",
+          "text": "样品编号"
+        },
+        {
+          "id": "wait",
+          "cell": [
+            2,
+            0
+          ],
+          "stencil": "delay",
+          "text": "冷链转运"
+        }
+      ]
+    },
+    {
+      "id": "row1",
+      "type": "row",
+      "role": "default",
+      "nodes": [
+        {
+          "id": "lab",
+          "cell": [
+            2,
+            1
+          ],
+          "stencil": "manual_input",
+          "text": "接收登记"
+        },
+        {
+          "id": "test",
+          "cell": [
+            1,
+            1
+          ],
+          "stencil": "manual_operation",
+          "text": "实验检测"
+        },
+        {
+          "id": "end",
+          "cell": [
+            0,
+            1
+          ],
+          "stencil": "document",
+          "text": "检测报告"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "start-to-record",
+      "type": "direct",
+      "source": "start",
+      "target": "record",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "record-to-wait",
+      "type": "direct",
+      "source": "record",
+      "target": "wait",
+      "source_port": "right",
+      "target_port": "left",
+      "connector_type": "straight"
+    },
+    {
+      "id": "wait-to-lab",
+      "type": "direct",
+      "source": "wait",
+      "target": "lab",
+      "source_port": "bottom",
+      "target_port": "top",
+      "connector_type": "straight"
+    },
+    {
+      "id": "lab-to-test",
+      "type": "direct",
+      "source": "lab",
+      "target": "test",
+      "source_port": "left",
+      "target_port": "right",
+      "connector_type": "straight"
+    },
+    {
+      "id": "test-to-end",
+      "type": "direct",
+      "source": "test",
+      "target": "end",
+      "source_port": "left",
+      "target_port": "right",
+      "connector_type": "straight"
+    }
+  ]
+}

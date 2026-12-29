@@ -1,0 +1,871 @@
+{
+  "name": "RouteGraph Monochrome",
+  "base": "academic-monochrome",
+  "templates": [
+    {
+      "name": "多源输入与共享模型",
+      "topic": "污染过程中的颗粒物浓度变化",
+      "spec": "01-shared.spec.json",
+      "layout": "vertical_flow"
+    },
+    {
+      "name": "左栏阶段与右侧任务矩阵",
+      "topic": "城市热暴露与人群差异",
+      "spec": "02-phases.spec.json",
+      "layout": "stencil_grid"
+    },
+    {
+      "name": "三条证据链汇聚",
+      "topic": "区域臭氧污染的过程诊断",
+      "spec": "03-evidence.spec.json",
+      "layout": "vertical_flow"
+    },
+    {
+      "name": "双栏对照与统一评价",
+      "topic": "两种缺测填补方法的公平比较",
+      "spec": "04-paired.spec.json",
+      "layout": "vertical_flow"
+    },
+    {
+      "name": "校准回路与独立验证",
+      "topic": "低成本颗粒物传感器的现场校准",
+      "spec": "05-loop.spec.json",
+      "layout": "vertical_flow"
+    },
+    {
+      "name": "并行建模与跨栏传递",
+      "topic": "区域降水订正与外部检验",
+      "spec": "06-transfer.spec.json",
+      "layout": "vertical_flow"
+    },
+    {
+      "name": "横向机制框架",
+      "topic": "极端气温与城市用电负荷",
+      "spec": "07-mechanism.spec.json",
+      "layout": "stencil_grid"
+    },
+    {
+      "name": "实图插槽与综合解释",
+      "topic": "城市热岛研究的多面板证据",
+      "spec": "08-panels.spec.json",
+      "layout": "vertical_flow"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "三源输入与统一处理",
+      "source_page": 1,
+      "spec": {
+        "schema_version": "routegraph.route-spec.v1",
+        "title": "三源输入与统一处理",
+        "template": "academic-monochrome",
+        "legend": {
+          "enabled": false
+        },
+        "show_title": false,
+        "tiers": [
+          {
+            "id": "tier_s",
+            "type": "row",
+            "gap": 34,
+            "gap_before": 34,
+            "nodes": [
+              {
+                "id": "s1",
+                "text": "PM_{2.5} 小时浓度",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "width": 218
+              },
+              {
+                "id": "s2",
+                "text": "地面气象观测",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "width": 218
+              },
+              {
+                "id": "s3",
+                "text": "再分析气象场",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "width": 218
+              }
+            ]
+          },
+          {
+            "id": "tier_model",
+            "type": "hub",
+            "node": {
+              "id": "model",
+              "text": "构建浓度响应模型",
+              "font_size": 16,
+              "fill": "E3E3E3",
+              "bold": true,
+              "subtitle": "按时间分块训练并检验泛化误差",
+              "subtitle_color": "414141",
+              "subtitle_font_size": 14,
+              "width": 396
+            },
+            "gap_before": 34
+          }
+        ],
+        "connections": [
+          {
+            "id": "merge-model",
+            "type": "bus_merge",
+            "sources": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "target": "model"
+          }
+        ]
+      }
+    },
+    {
+      "name": "三列并行与证据汇聚",
+      "source_page": 3,
+      "spec": {
+        "schema_version": "routegraph.route-spec.v1",
+        "title": "三列并行与证据汇聚",
+        "template": "academic-monochrome",
+        "legend": {
+          "enabled": false
+        },
+        "show_title": false,
+        "tiers": [
+          {
+            "id": "tier_q",
+            "type": "hub",
+            "node": {
+              "id": "q",
+              "text": "识别区域臭氧高值过程的主要影响因素",
+              "font_size": 16,
+              "fill": "E3E3E3",
+              "bold": true,
+              "width": 460
+            },
+            "gap_before": 34
+          },
+          {
+            "id": "tier_m",
+            "type": "columns",
+            "column_gap": 56,
+            "gap_before": 46,
+            "row_gap": 26,
+            "divider": false,
+            "columns": [
+              {
+                "id": "m1",
+                "width": 222,
+                "nodes": [
+                  {
+                    "id": "m11",
+                    "text": "地面观测",
+                    "font_size": 16,
+                    "fill": "F1F1F1",
+                    "bold": true
+                  },
+                  {
+                    "id": "m12",
+                    "text": "筛选高值时段",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  },
+                  {
+                    "id": "m13",
+                    "text": "刻画日变化",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  }
+                ]
+              },
+              {
+                "id": "m2",
+                "width": 222,
+                "nodes": [
+                  {
+                    "id": "m21",
+                    "text": "边界层气象",
+                    "font_size": 16,
+                    "fill": "F1F1F1",
+                    "bold": true
+                  },
+                  {
+                    "id": "m22",
+                    "text": "识别静稳天气",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  },
+                  {
+                    "id": "m23",
+                    "text": "估计通风条件",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  }
+                ]
+              },
+              {
+                "id": "m3",
+                "width": 222,
+                "nodes": [
+                  {
+                    "id": "m31",
+                    "text": "区域输送",
+                    "font_size": 16,
+                    "fill": "F1F1F1",
+                    "bold": true
+                  },
+                  {
+                    "id": "m32",
+                    "text": "计算后向轨迹",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  },
+                  {
+                    "id": "m33",
+                    "text": "识别潜在源区",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tier_joint",
+            "type": "hub",
+            "node": {
+              "id": "joint",
+              "text": "逐过程对齐三类证据",
+              "font_size": 16,
+              "fill": "E3E3E3",
+              "bold": true,
+              "subtitle": "检验结果的一致性与差异",
+              "subtitle_color": "414141",
+              "subtitle_font_size": 14,
+              "width": 378
+            },
+            "gap_before": 46
+          }
+        ],
+        "connections": [
+          {
+            "id": "split-q",
+            "type": "bus_split",
+            "source": "q",
+            "targets": [
+              "m11",
+              "m21",
+              "m31"
+            ]
+          },
+          {
+            "id": "m11-to-m12",
+            "type": "direct",
+            "source": "m11",
+            "target": "m12"
+          },
+          {
+            "id": "m12-to-m13",
+            "type": "direct",
+            "source": "m12",
+            "target": "m13"
+          },
+          {
+            "id": "m21-to-m22",
+            "type": "direct",
+            "source": "m21",
+            "target": "m22"
+          },
+          {
+            "id": "m22-to-m23",
+            "type": "direct",
+            "source": "m22",
+            "target": "m23"
+          },
+          {
+            "id": "m31-to-m32",
+            "type": "direct",
+            "source": "m31",
+            "target": "m32"
+          },
+          {
+            "id": "m32-to-m33",
+            "type": "direct",
+            "source": "m32",
+            "target": "m33"
+          },
+          {
+            "id": "merge-joint",
+            "type": "bus_merge",
+            "sources": [
+              "m13",
+              "m23",
+              "m33"
+            ],
+            "target": "joint"
+          }
+        ]
+      }
+    },
+    {
+      "name": "平行任务与跨栏传递",
+      "source_page": 6,
+      "spec": {
+        "schema_version": "routegraph.route-spec.v1",
+        "title": "平行任务与跨栏传递",
+        "template": "academic-monochrome",
+        "legend": {
+          "enabled": false
+        },
+        "show_title": false,
+        "tiers": [
+          {
+            "id": "tier_k",
+            "type": "columns",
+            "column_gap": 150,
+            "gap_before": 46,
+            "row_gap": 26,
+            "divider": false,
+            "columns": [
+              {
+                "id": "k1",
+                "width": 312,
+                "nodes": [
+                  {
+                    "id": "k11",
+                    "text": "估计区域偏差",
+                    "font_size": 16,
+                    "fill": "F1F1F1",
+                    "bold": true
+                  },
+                  {
+                    "id": "k12",
+                    "text": "拟合分位数映射",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  },
+                  {
+                    "id": "k13",
+                    "text": "冻结订正参数",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  }
+                ]
+              },
+              {
+                "id": "k2",
+                "width": 312,
+                "nodes": [
+                  {
+                    "id": "k21",
+                    "text": "统一降水量单位",
+                    "font_size": 16,
+                    "fill": "F1F1F1",
+                    "bold": true
+                  },
+                  {
+                    "id": "k22",
+                    "text": "匹配季节与分区",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  },
+                  {
+                    "id": "k23",
+                    "text": "应用订正参数",
+                    "font_size": 16,
+                    "fill": "FFFFFF",
+                    "bold": false
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "k11-to-k12",
+            "type": "direct",
+            "source": "k11",
+            "target": "k12"
+          },
+          {
+            "id": "k12-to-k13",
+            "type": "direct",
+            "source": "k12",
+            "target": "k13"
+          },
+          {
+            "id": "k21-to-k22",
+            "type": "direct",
+            "source": "k21",
+            "target": "k22"
+          },
+          {
+            "id": "k22-to-k23",
+            "type": "direct",
+            "source": "k22",
+            "target": "k23"
+          },
+          {
+            "id": "k13-to-k23",
+            "type": "direct",
+            "source": "k13",
+            "target": "k23",
+            "label": "传递参数"
+          }
+        ]
+      }
+    },
+    {
+      "name": "带标签校准回路",
+      "source_page": 5,
+      "spec": {
+        "schema_version": "routegraph.route-spec.v1",
+        "title": "带标签校准回路",
+        "template": "academic-monochrome",
+        "legend": {
+          "enabled": false
+        },
+        "show_title": false,
+        "tiers": [
+          {
+            "id": "tier_fit",
+            "type": "hub",
+            "node": {
+              "id": "fit",
+              "text": "拟合温湿度补偿参数",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false,
+              "width": 326
+            },
+            "gap_before": 34
+          },
+          {
+            "id": "tier_cv",
+            "type": "hub",
+            "node": {
+              "id": "cv",
+              "text": "分时段交叉验证",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true,
+              "subtitle": "检查残差与湿度的关系",
+              "subtitle_color": "414141",
+              "subtitle_font_size": 14,
+              "width": 326
+            },
+            "gap_before": 34
+          },
+          {
+            "id": "tier_lock",
+            "type": "hub",
+            "node": {
+              "id": "lock",
+              "text": "达到预设标准后锁定模型",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false,
+              "width": 326
+            },
+            "gap_before": 34
+          }
+        ],
+        "connections": [
+          {
+            "id": "fit-to-cv",
+            "type": "direct",
+            "source": "fit",
+            "target": "cv"
+          },
+          {
+            "id": "cv-to-lock",
+            "type": "direct",
+            "source": "cv",
+            "target": "lock"
+          },
+          {
+            "id": "cv-to-fit",
+            "type": "feedback",
+            "source": "cv",
+            "target": "fit",
+            "side": "right",
+            "label": "调整参数"
+          }
+        ]
+      }
+    },
+    {
+      "name": "阶段与任务矩阵",
+      "source_page": 2,
+      "spec": {
+        "schema_version": "routegraph.route-spec.v1",
+        "title": "阶段与任务矩阵",
+        "template": "academic-monochrome",
+        "legend": {
+          "enabled": false
+        },
+        "show_title": false,
+        "layout_mode": "stencil_grid",
+        "grid": {
+          "columns": 4,
+          "rows": 2,
+          "cell": [
+            208,
+            78
+          ],
+          "gap": [
+            42,
+            38
+          ],
+          "min_width": 70,
+          "min_height": 38,
+          "margins": [
+            28,
+            28,
+            28,
+            28
+          ]
+        },
+        "tiers": [
+          {
+            "id": "r0",
+            "role": "default",
+            "type": "row",
+            "nodes": [
+              {
+                "id": "n00",
+                "text": "问题界定",
+                "font_size": 16,
+                "fill": "E3E3E3",
+                "bold": true,
+                "cell": [
+                  0,
+                  0
+                ],
+                "width": 178,
+                "height": 60
+              },
+              {
+                "id": "n01",
+                "text": "城市热暴露差异",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "cell": [
+                  1,
+                  0
+                ],
+                "width": 204,
+                "height": 60
+              },
+              {
+                "id": "n02",
+                "text": "确定研究区与时间窗",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "cell": [
+                  2,
+                  0
+                ],
+                "width": 204,
+                "height": 60
+              },
+              {
+                "id": "n03",
+                "text": "提出待检验假设",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "cell": [
+                  3,
+                  0
+                ],
+                "width": 204,
+                "height": 60
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "role": "default",
+            "type": "row",
+            "nodes": [
+              {
+                "id": "n10",
+                "text": "数据准备",
+                "font_size": 16,
+                "fill": "E3E3E3",
+                "bold": true,
+                "cell": [
+                  0,
+                  1
+                ],
+                "width": 178,
+                "height": 60
+              },
+              {
+                "id": "n11",
+                "text": "地表温度与人口栅格",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "cell": [
+                  1,
+                  1
+                ],
+                "width": 204,
+                "height": 60
+              },
+              {
+                "id": "n12",
+                "text": "统一空间分辨率",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "cell": [
+                  2,
+                  1
+                ],
+                "width": 204,
+                "height": 60
+              },
+              {
+                "id": "n13",
+                "text": "构建日尺度样本",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "cell": [
+                  3,
+                  1
+                ],
+                "width": 204,
+                "height": 60
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "n01-to-n02",
+            "type": "direct",
+            "source": "n01",
+            "target": "n02"
+          },
+          {
+            "id": "n02-to-n03",
+            "type": "direct",
+            "source": "n02",
+            "target": "n03"
+          },
+          {
+            "id": "n11-to-n12",
+            "type": "direct",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "n12-to-n13",
+            "type": "direct",
+            "source": "n12",
+            "target": "n13"
+          },
+          {
+            "id": "n00-to-n10",
+            "type": "direct",
+            "source": "n00",
+            "target": "n10"
+          }
+        ]
+      }
+    },
+    {
+      "name": "三联实图插槽",
+      "source_page": 8,
+      "spec": {
+        "schema_version": "routegraph.route-spec.v1",
+        "title": "三联实图插槽",
+        "template": "academic-monochrome",
+        "legend": {
+          "enabled": false
+        },
+        "show_title": false,
+        "tiers": [
+          {
+            "id": "tier_b",
+            "type": "row",
+            "gap": 36,
+            "gap_before": 54,
+            "nodes": [
+              {
+                "id": "b1",
+                "text": "空间异质性",
+                "font_size": 16,
+                "fill": "F1F1F1",
+                "bold": true,
+                "width": 249
+              },
+              {
+                "id": "b2",
+                "text": "时间变化",
+                "font_size": 16,
+                "fill": "F1F1F1",
+                "bold": true,
+                "width": 249
+              },
+              {
+                "id": "b3",
+                "text": "稳健性检验",
+                "font_size": 16,
+                "fill": "F1F1F1",
+                "bold": true,
+                "width": 249
+              }
+            ]
+          },
+          {
+            "id": "tier_p",
+            "type": "row",
+            "gap": 36,
+            "gap_before": 34,
+            "nodes": [
+              {
+                "id": "p1",
+                "text": "(a)  温度分布图",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "subtitle": "(替换为地图)",
+                "subtitle_color": "414141",
+                "subtitle_font_size": 14,
+                "width": 249,
+                "height": 144,
+                "stroke_dash": "dash",
+                "stroke": "686868",
+                "stroke_width": 1.0
+              },
+              {
+                "id": "p2",
+                "text": "(b)  日变化曲线",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "subtitle": "(替换为时序图)",
+                "subtitle_color": "414141",
+                "subtitle_font_size": 14,
+                "width": 249,
+                "height": 144,
+                "stroke_dash": "dash",
+                "stroke": "686868",
+                "stroke_width": 1.0
+              },
+              {
+                "id": "p3",
+                "text": "(c)  分组估计",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "subtitle": "(替换为区间图)",
+                "subtitle_color": "414141",
+                "subtitle_font_size": 14,
+                "width": 249,
+                "height": 144,
+                "stroke_dash": "dash",
+                "stroke": "686868",
+                "stroke_width": 1.0
+              }
+            ]
+          },
+          {
+            "id": "tier_r",
+            "type": "row",
+            "gap": 36,
+            "gap_before": 34,
+            "nodes": [
+              {
+                "id": "r1",
+                "text": "定位高温集聚区",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "width": 249
+              },
+              {
+                "id": "r2",
+                "text": "识别高温时段",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "width": 249
+              },
+              {
+                "id": "r3",
+                "text": "比较估计区间",
+                "font_size": 16,
+                "fill": "FFFFFF",
+                "bold": false,
+                "width": 249
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "b1-to-p1",
+            "type": "direct",
+            "source": "b1",
+            "target": "p1"
+          },
+          {
+            "id": "p1-to-r1",
+            "type": "direct",
+            "source": "p1",
+            "target": "r1"
+          },
+          {
+            "id": "b2-to-p2",
+            "type": "direct",
+            "source": "b2",
+            "target": "p2"
+          },
+          {
+            "id": "p2-to-r2",
+            "type": "direct",
+            "source": "p2",
+            "target": "r2"
+          },
+          {
+            "id": "b3-to-p3",
+            "type": "direct",
+            "source": "b3",
+            "target": "p3"
+          },
+          {
+            "id": "p3-to-r3",
+            "type": "direct",
+            "source": "p3",
+            "target": "r3"
+          }
+        ]
+      }
+    }
+  ]
+}

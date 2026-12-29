@@ -1,0 +1,197 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "并行建模与跨栏传递",
+  "template": "academic-monochrome",
+  "legend": {
+    "enabled": false
+  },
+  "show_title": false,
+  "tiers": [
+    {
+      "id": "tier_p",
+      "type": "row",
+      "gap": 150,
+      "gap_before": 34,
+      "nodes": [
+        {
+          "id": "p1",
+          "text": "训练区站点与格点降水",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "width": 312
+        },
+        {
+          "id": "p2",
+          "text": "验证区格点降水",
+          "font_size": 16,
+          "fill": "F1F1F1",
+          "bold": true,
+          "width": 312
+        }
+      ]
+    },
+    {
+      "id": "tier_k",
+      "type": "columns",
+      "column_gap": 150,
+      "gap_before": 46,
+      "row_gap": 26,
+      "divider": false,
+      "columns": [
+        {
+          "id": "k1",
+          "width": 312,
+          "nodes": [
+            {
+              "id": "k11",
+              "text": "估计区域偏差",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "k12",
+              "text": "拟合分位数映射",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "k13",
+              "text": "冻结订正参数",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "id": "k2",
+          "width": 312,
+          "nodes": [
+            {
+              "id": "k21",
+              "text": "统一降水量单位",
+              "font_size": 16,
+              "fill": "F1F1F1",
+              "bold": true
+            },
+            {
+              "id": "k22",
+              "text": "匹配季节与分区",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            },
+            {
+              "id": "k23",
+              "text": "应用订正参数",
+              "font_size": 16,
+              "fill": "FFFFFF",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tier_y",
+      "type": "row",
+      "gap": 150,
+      "gap_before": 34,
+      "nodes": [
+        {
+          "id": "y1",
+          "text": "验证区独立站点观测",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 312
+        },
+        {
+          "id": "y2",
+          "text": "订正后格点降水",
+          "font_size": 16,
+          "fill": "FFFFFF",
+          "bold": false,
+          "width": 312
+        }
+      ]
+    },
+    {
+      "id": "tier_diag",
+      "type": "hub",
+      "node": {
+        "id": "diag",
+        "text": "检验不同降水等级的订正效果",
+        "font_size": 16,
+        "fill": "E3E3E3",
+        "bold": true,
+        "width": 398
+      },
+      "gap_before": 46
+    }
+  ],
+  "connections": [
+    {
+      "id": "p1-to-k11",
+      "type": "direct",
+      "source": "p1",
+      "target": "k11"
+    },
+    {
+      "id": "k11-to-k12",
+      "type": "direct",
+      "source": "k11",
+      "target": "k12"
+    },
+    {
+      "id": "k12-to-k13",
+      "type": "direct",
+      "source": "k12",
+      "target": "k13"
+    },
+    {
+      "id": "p2-to-k21",
+      "type": "direct",
+      "source": "p2",
+      "target": "k21"
+    },
+    {
+      "id": "k21-to-k22",
+      "type": "direct",
+      "source": "k21",
+      "target": "k22"
+    },
+    {
+      "id": "k22-to-k23",
+      "type": "direct",
+      "source": "k22",
+      "target": "k23"
+    },
+    {
+      "id": "k23-to-y2",
+      "type": "direct",
+      "source": "k23",
+      "target": "y2"
+    },
+    {
+      "id": "k13-to-k23",
+      "type": "direct",
+      "source": "k13",
+      "target": "k23",
+      "label": "传递参数"
+    },
+    {
+      "id": "merge-diag",
+      "type": "bus_merge",
+      "sources": [
+        "y1",
+        "y2"
+      ],
+      "target": "diag"
+    }
+  ],
+  "description": "区域降水订正与外部检验"
+}

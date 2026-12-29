@@ -1,0 +1,169 @@
+{
+  "schema_version": "routegraph.route-spec.v1",
+  "title": "城市热岛的时空差异与不确定性",
+  "show_title": true,
+  "legend": {
+    "enabled": false
+  },
+  "design_resources": {
+    "marker": "marker-none"
+  },
+  "description": "多面板实图插槽",
+  "template": "horizontal-chevron",
+  "visual_style": "academic-blue-accent",
+  "title_font_size": 24,
+  "stage_gap": 14,
+  "card_gap": 19,
+  "chevron_height": 52,
+  "auto_chain_stage_nodes": false,
+  "stages": [
+    {
+      "id": "s1",
+      "title": "01  空间证据",
+      "width": 350.6666666666667,
+      "nodes": [
+        {
+          "id": "b11",
+          "text": "空间异质性",
+          "subtitle": "统一研究边界",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b12",
+          "text": "(a) 温度分布图",
+          "subtitle": "插入真实地图",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 175,
+          "space_before": 7,
+          "highlight": false,
+          "stroke_dash": "dash",
+          "card_style": "plain",
+          "fill": "FFFFFF"
+        },
+        {
+          "id": "b13",
+          "text": "空间解释",
+          "subtitle": "定位高温集聚区",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "02  时间证据",
+      "width": 350.6666666666667,
+      "nodes": [
+        {
+          "id": "b21",
+          "text": "日内变化",
+          "subtitle": "统一观测时期",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b22",
+          "text": "(b) 日变化曲线",
+          "subtitle": "插入真实时序图",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 175,
+          "space_before": 7,
+          "highlight": false,
+          "stroke_dash": "dash",
+          "card_style": "plain",
+          "fill": "FFFFFF"
+        },
+        {
+          "id": "b23",
+          "text": "时间解释",
+          "subtitle": "识别高温时段",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "03  稳健性证据",
+      "width": 350.6666666666667,
+      "nodes": [
+        {
+          "id": "b31",
+          "text": "分组估计",
+          "subtitle": "统一质控标准",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77,
+          "space_before": 7,
+          "highlight": false
+        },
+        {
+          "id": "b32",
+          "text": "(c) 区间估计图",
+          "subtitle": "插入真实区间图",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 175,
+          "space_before": 7,
+          "highlight": false,
+          "stroke_dash": "dash",
+          "card_style": "plain",
+          "fill": "FFFFFF"
+        },
+        {
+          "id": "b33",
+          "text": "综合判断",
+          "subtitle": "结合时空差异解释区间",
+          "font_size": 17,
+          "subtitle_font_size": 14.5,
+          "subtitle_color": "415C7E",
+          "bold": true,
+          "corner_radius": 0.045,
+          "height": 77,
+          "space_before": 7,
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "connections": []
+}
